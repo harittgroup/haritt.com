@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T10:39:41.181198Z",
+ "updated": "2026-11-29T10:42:20.594932Z",
  "sites": {
   "haritt.com": {
    "reindexed": 3,
@@ -109,7 +109,7 @@
     {
      "u": "https://haritt.com/playbooks/category/career/",
      "v": "NEUTRAL",
-     "c": "Discovered - currently not indexed",
+     "c": "URL is unknown to Google",
      "t": "",
      "f": "PAGE_FETCH_STATE_UNSPECIFIED",
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -138,17 +138,17 @@
    "indexnow": "pinged 200",
    "property": "sc-domain:haritt.com",
    "perf": {
-    "from": "2026-10-30",
-    "to": "2026-11-26",
+    "from": "2026-10-31",
+    "to": "2026-11-27",
     "clicks": 9,
     "impressions": 277,
     "ctr": 3.2,
-    "pos": 5.4,
+    "pos": 5.3,
     "queries": [
      {
       "q": "haritt",
       "c": 7,
-      "i": 184,
+      "i": 185,
       "p": 3.5
      },
      {
@@ -190,7 +190,7 @@
      {
       "u": "https://haritt.com/ai/",
       "c": 0,
-      "i": 11
+      "i": 12
      },
      {
       "u": "https://haritt.com/brand/",
@@ -224,7 +224,7 @@
     {
      "u": "https://developers.haritt.com/services/",
      "v": "NEUTRAL",
-     "c": "URL is unknown to Google",
+     "c": "Discovered - currently not indexed",
      "t": "",
      "f": "PAGE_FETCH_STATE_UNSPECIFIED",
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -304,7 +304,7 @@
     {
      "u": "https://developers.haritt.com/services/marketplace-selling/",
      "v": "NEUTRAL",
-     "c": "Discovered - currently not indexed",
+     "c": "URL is unknown to Google",
      "t": "",
      "f": "PAGE_FETCH_STATE_UNSPECIFIED",
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -385,7 +385,7 @@
     {
      "u": "https://developers.haritt.com/work/hv-verse/",
      "v": "NEUTRAL",
-     "c": "URL is unknown to Google",
+     "c": "Discovered - currently not indexed",
      "t": "",
      "f": "PAGE_FETCH_STATE_UNSPECIFIED",
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -397,7 +397,7 @@
     {
      "u": "https://developers.haritt.com/work/haritt-group/",
      "v": "NEUTRAL",
-     "c": "URL is unknown to Google",
+     "c": "Discovered - currently not indexed",
      "t": "",
      "f": "PAGE_FETCH_STATE_UNSPECIFIED",
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -458,17 +458,17 @@
    "indexnow": "key file missing on site",
    "property": "sc-domain:haritt.com",
    "perf": {
-    "from": "2026-10-30",
-    "to": "2026-11-26",
+    "from": "2026-10-31",
+    "to": "2026-11-27",
     "clicks": 6,
     "impressions": 157,
     "ctr": 3.8,
-    "pos": 5.8,
+    "pos": 6.0,
     "queries": [
      {
       "q": "haritt",
       "c": 1,
-      "i": 53,
+      "i": 51,
       "p": 3.6
      },
      {
@@ -648,7 +648,7 @@
      "u": "https://thehvverse.com/terms/",
      "v": "PASS",
      "c": "Submitted and indexed",
-     "t": "2026-11-16T16:14:08Z",
+     "t": "2026-11-16T20:23:30Z",
      "f": "SUCCESSFUL",
      "r": "ALLOWED",
      "i": "INDEXING_ALLOWED",
@@ -673,12 +673,12 @@
    "indexnow": "pinged 200",
    "property": "sc-domain:thehvverse.com",
    "perf": {
-    "from": "2026-10-30",
-    "to": "2026-11-26",
-    "clicks": 4,
-    "impressions": 221,
-    "ctr": 1.8,
-    "pos": 8.7,
+    "from": "2026-10-31",
+    "to": "2026-11-27",
+    "clicks": 3,
+    "impressions": 218,
+    "ctr": 1.4,
+    "pos": 9.1,
     "queries": [
      {
       "q": "hv hunt",
@@ -695,8 +695,8 @@
      {
       "q": "h-verse",
       "c": 0,
-      "i": 1,
-      "p": 62
+      "i": 3,
+      "p": 56.3
      },
      {
       "q": "hv ai",
@@ -713,14 +713,14 @@
      {
       "q": "hv assessment",
       "c": 0,
-      "i": 2,
-      "p": 6
+      "i": 1,
+      "p": 10
      },
      {
       "q": "hv free",
       "c": 0,
-      "i": 1,
-      "p": 7
+      "i": 2,
+      "p": 6.5
      },
      {
       "q": "hv hunt vision",
@@ -753,19 +753,19 @@
       "i": 74
      },
      {
-      "u": "https://thehvverse.com/hv-reset/",
-      "c": 1,
-      "i": 8
-     },
-     {
       "u": "https://thehvverse.com/assess/",
       "c": 0,
       "i": 2
      },
      {
+      "u": "https://thehvverse.com/beta-lab/",
+      "c": 0,
+      "i": 1
+     },
+     {
       "u": "https://thehvverse.com/hv-assess/",
       "c": 0,
-      "i": 14
+      "i": 13
      }
     ]
    }
