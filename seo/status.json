@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T10:42:20.594932Z",
+ "updated": "2026-11-30T11:56:08.147446Z",
  "sites": {
   "haritt.com": {
    "reindexed": 3,
@@ -54,7 +54,7 @@
      "u": "https://haritt.com/playbooks/",
      "v": "PASS",
      "c": "Submitted and indexed",
-     "t": "2026-11-06T07:47:32Z",
+     "t": "2026-11-19T05:55:51Z",
      "f": "SUCCESSFUL",
      "r": "ALLOWED",
      "i": "INDEXING_ALLOWED",
@@ -109,7 +109,7 @@
     {
      "u": "https://haritt.com/playbooks/category/career/",
      "v": "NEUTRAL",
-     "c": "URL is unknown to Google",
+     "c": "Discovered - currently not indexed",
      "t": "",
      "f": "PAGE_FETCH_STATE_UNSPECIFIED",
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -138,18 +138,18 @@
    "indexnow": "pinged 200",
    "property": "sc-domain:haritt.com",
    "perf": {
-    "from": "2026-10-31",
-    "to": "2026-11-27",
-    "clicks": 9,
-    "impressions": 277,
-    "ctr": 3.2,
-    "pos": 5.3,
+    "from": "2026-11-01",
+    "to": "2026-11-28",
+    "clicks": 8,
+    "impressions": 262,
+    "ctr": 3.1,
+    "pos": 5.6,
     "queries": [
      {
       "q": "haritt",
       "c": 7,
       "i": 185,
-      "p": 3.5
+      "p": 3.4
      },
      {
       "q": "hairt",
@@ -179,8 +179,8 @@
     "pages": [
      {
       "u": "https://haritt.com/",
-      "c": 9,
-      "i": 118
+      "c": 8,
+      "i": 112
      },
      {
       "u": "https://haritt.com/about/",
@@ -190,12 +190,12 @@
      {
       "u": "https://haritt.com/ai/",
       "c": 0,
-      "i": 12
+      "i": 10
      },
      {
       "u": "https://haritt.com/brand/",
       "c": 0,
-      "i": 6
+      "i": 3
      },
      {
       "u": "https://haritt.com/contact/",
@@ -304,7 +304,7 @@
     {
      "u": "https://developers.haritt.com/services/marketplace-selling/",
      "v": "NEUTRAL",
-     "c": "URL is unknown to Google",
+     "c": "Discovered - currently not indexed",
      "t": "",
      "f": "PAGE_FETCH_STATE_UNSPECIFIED",
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -458,17 +458,17 @@
    "indexnow": "key file missing on site",
    "property": "sc-domain:haritt.com",
    "perf": {
-    "from": "2026-10-31",
-    "to": "2026-11-27",
+    "from": "2026-11-01",
+    "to": "2026-11-28",
     "clicks": 6,
-    "impressions": 157,
-    "ctr": 3.8,
-    "pos": 6.0,
+    "impressions": 151,
+    "ctr": 4.0,
+    "pos": 6.1,
     "queries": [
      {
       "q": "haritt",
       "c": 1,
-      "i": 51,
+      "i": 48,
       "p": 3.6
      },
      {
@@ -482,7 +482,7 @@
      {
       "u": "https://developers.haritt.com/",
       "c": 5,
-      "i": 97
+      "i": 91
      },
      {
       "u": "https://developers.haritt.com/faq/",
@@ -673,12 +673,12 @@
    "indexnow": "pinged 200",
    "property": "sc-domain:thehvverse.com",
    "perf": {
-    "from": "2026-10-31",
-    "to": "2026-11-27",
-    "clicks": 3,
-    "impressions": 218,
-    "ctr": 1.4,
-    "pos": 9.1,
+    "from": "2026-11-01",
+    "to": "2026-11-28",
+    "clicks": 1,
+    "impressions": 212,
+    "ctr": 0.5,
+    "pos": 10.0,
     "queries": [
      {
       "q": "hv hunt",
@@ -697,6 +697,12 @@
       "c": 0,
       "i": 3,
       "p": 56.3
+     },
+     {
+      "q": "hv",
+      "c": 0,
+      "i": 6,
+      "p": 8
      },
      {
       "q": "hv ai",
@@ -719,8 +725,8 @@
      {
       "q": "hv free",
       "c": 0,
-      "i": 2,
-      "p": 6.5
+      "i": 3,
+      "p": 9.7
      },
      {
       "q": "hv hunt vision",
@@ -733,29 +739,23 @@
       "c": 0,
       "i": 3,
       "p": 6.3
-     },
-     {
-      "q": "hv re",
-      "c": 0,
-      "i": 1,
-      "p": 16
      }
     ],
     "pages": [
      {
       "u": "https://thehvverse.com/hunt/",
-      "c": 2,
-      "i": 38
+      "c": 1,
+      "i": 36
      },
      {
       "u": "https://thehvverse.com/",
-      "c": 1,
-      "i": 74
+      "c": 0,
+      "i": 78
      },
      {
       "u": "https://thehvverse.com/assess/",
       "c": 0,
-      "i": 2
+      "i": 1
      },
      {
       "u": "https://thehvverse.com/beta-lab/",
@@ -765,7 +765,7 @@
      {
       "u": "https://thehvverse.com/hv-assess/",
       "c": 0,
-      "i": 13
+      "i": 11
      }
     ]
    }
