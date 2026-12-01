@@ -1,5 +1,5 @@
 {
- "updated_ist": "30 Nov 2026, 05:54 PM IST",
+ "updated_ist": "02 Dec 2026, 01:27 AM IST",
  "cloudflare": {
   "domains": [
    {
@@ -28,22 +28,22 @@
    "name": "System status",
    "repo": "developers-src",
    "result": "in_progress",
-   "t": "30 Nov, 05:54 PM",
-   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/46418290457"
+   "t": "02 Dec, 01:27 AM",
+   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/46732154474"
   },
   {
    "name": "Resend status",
    "repo": "developers-src",
    "result": "success",
-   "t": "30 Nov, 05:52 PM",
-   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/46417915176"
+   "t": "02 Dec, 01:27 AM",
+   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/46732076337"
   },
   {
    "name": "DMARC ramp",
    "repo": "developers-src",
    "result": "success",
-   "t": "29 Nov, 05:24 PM",
-   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/46259556494"
+   "t": "30 Nov, 07:08 PM",
+   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/46430344752"
   },
   {
    "name": "Firestore backup",
@@ -91,22 +91,36 @@
    "name": "SEO auto",
    "repo": "haritt.com",
    "result": "success",
-   "t": "30 Nov, 05:35 PM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46413790784"
-  },
-  {
-   "name": "Playbooks",
-   "repo": "haritt.com",
-   "result": "success",
-   "t": "30 Nov, 09:57 AM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46353254355"
+   "t": "02 Dec, 01:14 AM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46728337314"
   },
   {
    "name": "Resend sync",
    "repo": "haritt.com",
    "result": "success",
-   "t": "30 Nov, 06:04 AM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46329700601"
+   "t": "01 Dec, 02:08 PM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46608720625"
+  },
+  {
+   "name": "Playbooks",
+   "repo": "haritt.com",
+   "result": "success",
+   "t": "01 Dec, 12:41 PM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46596201588"
+  },
+  {
+   "name": "Content calendar reminder",
+   "repo": "haritt.com",
+   "result": "success",
+   "t": "01 Dec, 08:18 AM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46563759864"
+  },
+  {
+   "name": "Status pull",
+   "repo": "haritt.com",
+   "result": "success",
+   "t": "30 Nov, 06:52 PM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46427698943"
   },
   {
    "name": "Weekly changelog",
@@ -116,40 +130,19 @@
    "url": "https://github.com/harittgroup/haritt.com/actions/runs/46323358301"
   },
   {
-   "name": "Content calendar reminder",
-   "repo": "haritt.com",
-   "result": "success",
-   "t": "30 Nov, 02:15 AM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46308311144"
-  },
-  {
-   "name": "Status pull",
-   "repo": "haritt.com",
-   "result": "success",
-   "t": "29 Nov, 05:17 PM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46258957469"
-  },
-  {
    "name": "Build number",
    "repo": "haritt.com",
    "result": "success",
    "t": "26 Nov, 11:51 AM",
    "url": "https://github.com/harittgroup/haritt.com/actions/runs/45767640767"
-  },
-  {
-   "name": "Send Yash mail (one-off)",
-   "repo": "haritt.com",
-   "result": "success",
-   "t": "26 Nov, 11:51 AM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/45767593536"
   }
  ],
  "sites": [
   {
    "host": "haritt.com",
    "http": 200,
-   "ssl_days": 35,
-   "domain_days": 310,
+   "ssl_days": 34,
+   "domain_days": 309,
    "domain_date": "2027-10-07T09:02:59+00:00",
    "domain_start": "2026-10-07T09:02:59Z",
    "registrar": "Spaceship, Inc."
@@ -157,8 +150,8 @@
   {
    "host": "thehvverse.com",
    "http": 200,
-   "ssl_days": 47,
-   "domain_days": 322,
+   "ssl_days": 46,
+   "domain_days": 320,
    "domain_date": "2027-10-18T16:36:38+00:00",
    "domain_start": "2026-10-18T16:36:38Z",
    "registrar": "Spaceship, Inc."
@@ -166,17 +159,17 @@
   {
    "host": "developers.haritt.com",
    "http": 200,
-   "ssl_days": 40
+   "ssl_days": 39
   },
   {
    "host": "workspace.developers.haritt.com",
    "http": 200,
-   "ssl_days": 62
+   "ssl_days": 60
   },
   {
    "host": "portal.developers.haritt.com",
    "http": 200,
-   "ssl_days": 64
+   "ssl_days": 62
   }
  ],
  "scripts": [
