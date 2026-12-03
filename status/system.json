@@ -1,17 +1,17 @@
 {
- "updated_ist": "02 Dec 2026, 01:27 AM IST",
+ "updated_ist": "03 Dec 2026, 06:37 AM IST",
  "cloudflare": {
   "domains": [
    {
     "name": "haritt.com",
     "status": "active",
-    "dns": 22,
+    "dns": 23,
     "email_routing": null
    },
    {
     "name": "thehvverse.com",
     "status": "active",
-    "dns": 15,
+    "dns": 16,
     "email_routing": null
    }
   ],
@@ -28,22 +28,22 @@
    "name": "System status",
    "repo": "developers-src",
    "result": "in_progress",
-   "t": "02 Dec, 01:27 AM",
-   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/46732154474"
+   "t": "03 Dec, 06:37 AM",
+   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/47008897193"
   },
   {
    "name": "Resend status",
    "repo": "developers-src",
    "result": "success",
-   "t": "02 Dec, 01:27 AM",
-   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/46732076337"
+   "t": "03 Dec, 06:36 AM",
+   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/47008801137"
   },
   {
    "name": "DMARC ramp",
    "repo": "developers-src",
    "result": "success",
-   "t": "30 Nov, 07:08 PM",
-   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/46430344752"
+   "t": "02 Dec, 02:31 AM",
+   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/46744071715"
   },
   {
    "name": "Firestore backup",
@@ -91,36 +91,36 @@
    "name": "SEO auto",
    "repo": "haritt.com",
    "result": "success",
-   "t": "02 Dec, 01:14 AM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46728337314"
+   "t": "03 Dec, 06:24 AM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/47005816162"
   },
   {
    "name": "Resend sync",
    "repo": "haritt.com",
    "result": "success",
-   "t": "01 Dec, 02:08 PM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46608720625"
-  },
-  {
-   "name": "Playbooks",
-   "repo": "haritt.com",
-   "result": "success",
-   "t": "01 Dec, 12:41 PM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46596201588"
+   "t": "02 Dec, 08:43 PM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46911969240"
   },
   {
    "name": "Content calendar reminder",
    "repo": "haritt.com",
    "result": "success",
-   "t": "01 Dec, 08:18 AM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46563759864"
+   "t": "02 Dec, 04:32 PM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46867171243"
+  },
+  {
+   "name": "Playbooks",
+   "repo": "haritt.com",
+   "result": "success",
+   "t": "02 Dec, 10:23 AM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46812957754"
   },
   {
    "name": "Status pull",
    "repo": "haritt.com",
    "result": "success",
-   "t": "30 Nov, 06:52 PM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46427698943"
+   "t": "02 Dec, 02:21 AM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/46742384707"
   },
   {
    "name": "Weekly changelog",
@@ -128,21 +128,14 @@
    "result": "success",
    "t": "30 Nov, 04:57 AM",
    "url": "https://github.com/harittgroup/haritt.com/actions/runs/46323358301"
-  },
-  {
-   "name": "Build number",
-   "repo": "haritt.com",
-   "result": "success",
-   "t": "26 Nov, 11:51 AM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/45767640767"
   }
  ],
  "sites": [
   {
    "host": "haritt.com",
    "http": 200,
-   "ssl_days": 34,
-   "domain_days": 309,
+   "ssl_days": 33,
+   "domain_days": 308,
    "domain_date": "2027-10-07T09:02:59+00:00",
    "domain_start": "2026-10-07T09:02:59Z",
    "registrar": "Spaceship, Inc."
@@ -150,8 +143,8 @@
   {
    "host": "thehvverse.com",
    "http": 200,
-   "ssl_days": 46,
-   "domain_days": 320,
+   "ssl_days": 45,
+   "domain_days": 319,
    "domain_date": "2027-10-18T16:36:38+00:00",
    "domain_start": "2026-10-18T16:36:38Z",
    "registrar": "Spaceship, Inc."
@@ -159,17 +152,17 @@
   {
    "host": "developers.haritt.com",
    "http": 200,
-   "ssl_days": 39
+   "ssl_days": 38
   },
   {
    "host": "workspace.developers.haritt.com",
    "http": 200,
-   "ssl_days": 60
+   "ssl_days": 59
   },
   {
    "host": "portal.developers.haritt.com",
    "http": 200,
-   "ssl_days": 62
+   "ssl_days": 61
   }
  ],
  "scripts": [
@@ -204,13 +197,13 @@
  "dmarc": [
   {
    "domain": "haritt.com",
-   "policy": "none",
-   "pct": "100"
+   "policy": "quarantine",
+   "pct": "25"
   },
   {
    "domain": "thehvverse.com",
-   "policy": "none",
-   "pct": "100"
+   "policy": "quarantine",
+   "pct": "25"
   }
  ]
 }
