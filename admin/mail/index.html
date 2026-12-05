@@ -144,6 +144,29 @@ body.tm-full #tm .xs,body.tm-full #tm .xtt p{display:none}body.tm-full #tm .xhd{
 @media(max-width:1100px){#wr{grid-template-columns:minmax(0,1fr)}#wr .pvw{position:static}}
 @media(max-width:640px){#wr .fm{padding:14px 14px 16px!important}#wr .fr>span,#wr .fc>.f>b{flex-basis:58px}#wr .g2{grid-template-columns:1fr}#wr .tpl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px}#wr .tpl button{white-space:nowrap}#wr .snd{flex:1;justify-content:center}#wr .fc>.f{align-items:flex-start}}
 
+
+.tp[data-p="sent"] .sbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.tp .seg{display:inline-flex;background:var(--sb);border-radius:12px;padding:3px;gap:2px}.tp .seg button{all:unset;cursor:pointer;padding:7px 13px;border-radius:9px;font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap;transition:background .2s,color .2s}.tp .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}.tp .seg button i{font-style:normal;font-size:11.5px;font-weight:700;margin-left:3px;color:var(--faint)}
+.tp .srch{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px}.tp .srch svg{width:16px;height:16px;fill:none;stroke:var(--faint);stroke-width:2;flex:none}.tp .srch input{border:0!important;box-shadow:none!important;background:transparent!important;padding:9px 0;min-height:0}
+.tp .gh2{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--soft)}.tp .gh2 svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.tp .gh2:hover{color:var(--ink)}
+#mlList.lst2{padding:0;border-radius:18px;overflow:hidden}
+#mlList .dh{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding:14px 18px 6px}
+#mlList .mr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 18px;border-top:1px solid var(--line);cursor:pointer;transition:background .2s;animation:xpUp .4s cubic-bezier(.2,.8,.2,1) both}
+#mlList .dh+.mr{border-top:0}#mlList .mr:hover{background:var(--sb)}#mlList .mr.ld{opacity:.55;pointer-events:none}
+#mlList .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--accent);background:var(--accbg)}
+#mlList .mn{min-width:0}#mlList .mn b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mlList .mn small{display:block;color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mlList .tg2{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:6px;margin-right:6px;background:var(--sb);color:var(--faint);vertical-align:1px}
+#mlList .rt2{text-align:right}#mlList .rt2 em{display:block;font-style:normal;font-size:12.5px;color:var(--faint);margin-top:4px}
+.pill2{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}.pill2 i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill2.op{background:var(--okbg);color:var(--ok)}.pill2.sn{background:rgba(120,110,100,.12);color:var(--soft)}html.adm-dark .pill2.sn{background:rgba(255,255,255,.08)}.pill2.fl{background:var(--badbg,#FDECEA);color:var(--bad)}
+.pv{display:block!important;padding:0!important;background:transparent!important;pointer-events:none}.pv[hidden]{display:none!important}
+.pv::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .25s}.pv.on{pointer-events:auto}.pv.on::before{opacity:1}
+.pvb{position:absolute!important;top:0;right:0;bottom:0;width:min(600px,100%)!important;height:100%!important;border-radius:0!important;transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}.pv.on .pvb{transform:none;box-shadow:-20px 0 60px -30px rgba(0,0,0,.5)}
+.pvh{padding:16px 18px!important;align-items:flex-start!important}.pvh b{font-size:16px}.pvm{font-size:12.5px!important;margin-top:3px}
+.x2{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--soft);flex:none;font-size:14px}
+html:has(.pv.on){overflow:hidden}
+@media(max-width:640px){.tp .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}#mlList .mr{grid-template-columns:36px minmax(0,1fr);padding:12px 14px}#mlList .rt2{grid-column:2;text-align:left;display:flex;gap:8px;align-items:center}#mlList .rt2 em{margin:0}}
+
 </style>
 <!--hvx--><meta name="format-detection" content="telephone=no,email=no,address=no"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com"><link rel="preconnect" href="https://identitytoolkit.googleapis.com"><link rel="preconnect" href="https://www.google.com"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"><link rel="stylesheet" href="/admin/theme.css?v=13"><style id="admPre">body:not(.hvx-on) header.nav,body:not(.hvx-on) header.anav,body:not(.hvx-on) .top:has(.brand){visibility:hidden}html.adm-dark{background:#0E0F12}</style><script>try{var t=localStorage.getItem("hv-adm-theme");if(t==="dark")document.documentElement.classList.add("adm-dark")}catch(e){}</script><script src="/admin/nav.js?v=73" defer></script><!--/hvx--></head>
 <body>
@@ -178,10 +201,11 @@ body.tm-full #tm .xs,body.tm-full #tm .xtt p{display:none}body.tm-full #tm .xhd{
 <div class="card pvw"><div class="pvh"><b>Preview</b><div class="seg" id="pm"><button type="button" class="on" data-m="l">Light</button><button type="button" data-m="d">Gmail dark</button></div></div><div class="ml" id="ml"></div><p class="pvn">Live sketch. "Exact preview" shows the real email.</p></div></div>
     <div class="card" id="gmCard" hidden style="margin-bottom:12px"><div class="row" style="gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h2>Gmail Sent folder</h2><p id="gmTx" style="margin:2px 0 0;color:var(--soft);font-size:13px">Emails sent here from your own official ID also show in your Gmail "Sent" folder.</p></div><button class="btn sm" id="gmBtn" type="button">Connect Gmail</button></div></div>
     </div><div class="tp" data-p="sent" hidden>
-    <div class="card"><div class="row" style="margin-bottom:6px"><div style="flex:1"><h2>All sent emails</h2><p style="margin:2px 0 0;color:var(--soft);font-size:13px">Every email Haritt Group sent: from here, onboarding and codes. "Opened" shows when the person opened it (when their app loads images). Tap View to see exactly what was sent.</p></div><button class="btn ghost sm" id="mlRl">Refresh</button></div><div class="fl" id="mlFl" style="margin-top:10px"></div><div id="mlList"><div class="empty">Loading…</div></div></div>
+    <div class="sbar"><div class="seg" id="mlFl"></div><label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="mlQ" type="search" placeholder="Search by name, email or subject" autocomplete="off"></label><button class="gh2" id="mlRl" type="button" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
+    <div class="card lst2" id="mlList"><div class="empty">Loading…</div></div>
     </div><div class="tp" data-p="addresses" hidden><iframe class="tf" data-tm="1" title="Addresses" data-src="/admin/addresses/"></iframe></div><div class="tp" data-p="automatic" hidden><iframe class="tf" data-tm="1" title="Automatic emails" data-src="/admin/mailcenter/"></iframe></div>
   </section>
-<div class="pv" id="ivPv" hidden><div class="pvb"><div class="pvh"><div style="min-width:0;flex:1"><b id="ivPvS"></b><div id="ivPvM" class="pvm"></div></div><button class="btn ghost sm" id="ivPvX">Close</button></div><iframe id="ivPvF" title="Email preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div></div>
+<div class="pv" id="ivPv" hidden><div class="pvb"><div class="pvh"><div style="min-width:0;flex:1"><b id="ivPvS"></b><div id="ivPvM" class="pvm"></div></div><button class="x2" id="ivPvX" type="button" aria-label="Close">✕</button></div><iframe id="ivPvF" title="Email preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div></div>
 </main>
 <div class="toast" id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -278,21 +302,32 @@ body.tm-full #tm .xs,body.tm-full #tm .xtt p{display:none}body.tm-full #tm .xhd{
     if (v.cs) return one("To: ", v) + Object.keys(v.cs).map(function (k) { var c = v.cs[k]; return "<br>" + one("Own copy " + esc(c.e) + ": ", c); }).join("");
     if (v.src !== "script") return ""; return v.cc ? (v.seen ? "<span class='mseen op'>Opened by someone (To or CC) " + fmt(v.seen) + (v.seenN > 1 ? " · " + v.seenN + " times" : "") + "</span>" : "<span class='mseen'>Not opened yet</span>") : one("", v).replace(">opened", ">Opened").replace(">not", ">Not"); }
   function paintSent() {
-    var F = [["all", "All"], ["me", "Sent from here"], ["ob", "Onboarding"], ["code", "Codes"], ["other", "Other"]], n = { all: ML.rows.length, me: 0, ob: 0, code: 0, other: 0 };
+    var F = [["all", "All"], ["me", "Written"], ["ob", "Onboarding"], ["code", "Codes"], ["other", "Other"]], n = { all: ML.rows.length, me: 0, ob: 0, code: 0, other: 0 };
     ML.rows.forEach(function (v) { n[grp(v)]++; }); ML.f = ML.f || "all";
-    $("mlFl").innerHTML = F.map(function (f) { return "<button data-mf='" + f[0] + "' class='" + (ML.f === f[0] ? "on" : "") + "'>" + f[1] + " " + n[f[0]] + "</button>"; }).join("");
-    var rows = ML.rows.filter(function (v) { return ML.f === "all" || grp(v) === ML.f; });
-    $("mlList").innerHTML = rows.length ? rows.map(function (v) { var st = ML.st[v.status] || v.status || "Sent"; return "<div class='iv'><div class='mn'><b>" + esc(v.subject || "(no subject)") + "</b><div class='sb'><span class='tg2'>" + (v.k === "compose" ? "Written" : "Automatic") + "</span>To " + esc(v.to) + (v.cc ? (v.cs ? " · Own copy to " : " · CC ") + esc(v.cc) : "") + "</div><div class='sb'>From " + esc(v.from) + (v.sb ? " <span class='sby'>Sent by " + esc(v.sb) + "</span>" : "") + " · " + fmt(v.at) + "</div><div class='sb'>" + seenTx(v) + "</div></div><div class='rt'><span class='kd'>" + esc(st) + "</span><button class='btn ghost sm' data-iv='" + esc(v.id) + "'>View</button></div></div>"; }).join("") : '<div class="empty">Nothing here yet.</div>';
+    $("mlFl").innerHTML = F.map(function (f) { return "<button type='button' data-mf='" + f[0] + "' class='" + (ML.f === f[0] ? "on" : "") + "'>" + f[1] + " <i>" + n[f[0]] + "</i></button>"; }).join("");
+    var q = ($("mlQ").value || "").trim().toLowerCase();
+    var rows = ML.rows.filter(function (v) { return (ML.f === "all" || grp(v) === ML.f) && (!q || ((v.subject || "") + " " + (v.to || "") + " " + (v.from || "") + " " + (v.cc || "")).toLowerCase().indexOf(q) >= 0); })
+      .sort(function (a, b) { return (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0); });
+    var today = new Date().toDateString(), yd = new Date(Date.now() - 864e5).toDateString(), last = "", out = "";
+    var ini = function (t) { t = String(t || "").split(",")[0].replace(/.*</, "").replace(/@.*/, ""); var p = t.split(/[\s._-]+/).filter(Boolean); return ((p[0] || "?")[0] + (p[1] ? p[1][0] : "")).toUpperCase(); };
+    var nm = function (f) { f = String(f || ""); var m = f.match(/^\s*"?([^"<]+?)"?\s*</); return m ? m[1] : f; };
+    rows.forEach(function (v, k) { var d = new Date(v.at), ds = isNaN(d) ? "" : d.toDateString(), h = ds === today ? "Today" : ds === yd ? "Yesterday" : isNaN(d) ? "Earlier" : d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear();
+      if (h !== last) { out += "<div class='dh'>" + h + "</div>"; last = h; }
+      var bad = /bounced|failed|complained/.test(v.status || ""), op = v.seen || v.status === "opened" || v.status === "clicked", st = bad ? (ML.st[v.status] || "Failed") : op ? "Opened" : (ML.st[v.status] || "Sent");
+      var tm = isNaN(d) ? "" : (d.getHours() % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0") + (d.getHours() < 12 ? " AM" : " PM");
+      out += "<div class='mr' data-iv='" + esc(v.id) + "' style='animation-delay:" + Math.min(k, 12) * .03 + "s'><span class='av'>" + esc(ini(v.to)) + "</span><div class='mn'><b>" + esc(v.subject || "(no subject)") + "</b><small><span class='tg2'>" + (v.k === "compose" ? "Written" : "Automatic") + "</span>To " + esc(String(v.to || "").split(",").join(", ")) + " · from " + esc(nm(v.from)) + (v.sb ? " · " + esc(v.sb) : "") + "</small></div><div class='rt2'><span class='pill2 " + (bad ? "fl" : op ? "op" : "sn") + "'><i></i>" + esc(st) + "</span><em>" + tm + "</em></div></div>"; });
+    $("mlList").innerHTML = out || '<div class="empty">Nothing here yet.</div>';
   }
+  $("mlQ").addEventListener("input", function () { clearTimeout(ML.qt); ML.qt = setTimeout(paintSent, 150); });
   $("mlFl").onclick = function (ev) { var b = ev.target.closest("[data-mf]"); if (!b) return; ML.f = b.dataset.mf; paintSent(); };
   $("mlRl").onclick = loadSent;
   $("mlList").onclick = async function (ev) {
     var t = ev.target.closest("[data-iv]"); if (!t) return; var v = ML.rows.filter(function (x) { return x.id === t.dataset.iv; })[0] || {};
-    t.disabled = true; t.textContent = "Opening…"; var r = await admin("mail_view", { id: t.dataset.iv }); t.disabled = false; t.textContent = "View";
+    t.classList.add("ld"); var r = await admin("mail_view", { id: t.dataset.iv }); t.classList.remove("ld");
     if (!r.ok || !r.html) { toast(r.error === "gone" ? "This email is too old to show. Only the details are kept." : "Couldn't open this email.", true); return; }
-    $("ivPvS").textContent = v.subject || ""; $("ivPvM").textContent = "From " + (v.from || "") + " · To " + (v.to || "") + (v.cc ? (v.cs ? " · Own copy to " : " · CC ") + v.cc : "") + " · " + fmt(v.at); $("ivPvF").srcdoc = r.html; $("ivPv").hidden = false;
+    $("ivPvS").textContent = v.subject || ""; $("ivPvM").textContent = "From " + (v.from || "") + " · To " + (v.to || "") + (v.cc ? (v.cs ? " · Own copy to " : " · CC ") + v.cc : "") + " · " + fmt(v.at); $("ivPvF").srcdoc = r.html; $("ivPv").hidden = false; requestAnimationFrame(function () { $("ivPv").classList.add("on"); });
   };
-  $("ivPvX").onclick = function () { $("ivPv").hidden = true; $("ivPvF").srcdoc = ""; };
+  $("ivPvX").onclick = function () { var p = $("ivPv"); p.classList.remove("on"); setTimeout(function () { p.hidden = true; $("ivPvF").srcdoc = ""; }, 280); };
   $("ivPv").onclick = function (ev) { if (ev.target === this) $("ivPvX").onclick(); };
   /* Gmail Sent: mails from your own ID are copied into your own Gmail "Sent" folder (Gmail API insert with your Google sign-in; the token lasts about an hour, kept only in this tab). */
   var GM = { busy: false, wait: 0 };
@@ -443,7 +478,7 @@ body.tm-full #tm .xs,body.tm-full #tm .xtt p{display:none}body.tm-full #tm .xhd{
       var b = body(), e = check(b); if (e) { toast(ERR[e], true); return; }
       var bt = this; bt.disabled = true; bt.textContent = "Loading…"; var r = await admin("compose", Object.assign({ preview: true }, b)); bt.disabled = false; bt.textContent = "Exact preview";
       if (!r.ok || !r.html) { toast(ERR[r.error] || "Couldn't make the preview (" + esc(em(r)) + ").", true); return; }
-      $("ivPvS").textContent = b.subject; $("ivPvM").textContent = "From " + r.from + " · To " + r.to + (r.cc ? " · CC " + r.cc : ""); $("ivPvF").srcdoc = r.html; $("ivPv").hidden = false;
+      $("ivPvS").textContent = b.subject; $("ivPvM").textContent = "From " + r.from + " · To " + r.to + (r.cc ? " · CC " + r.cc : ""); $("ivPvF").srcdoc = r.html; $("ivPv").hidden = false; requestAnimationFrame(function () { $("ivPv").classList.add("on"); });
     };
     $("cmSend").onclick = async function () {
       var b = body(), e = check(b), bt = this; if (e) { toast(ERR[e], true); return; }
