@@ -414,12 +414,12 @@ function finalHtml_(d) {
 function mail_(to, sub, text, o) {
   o = o || {}; to = rcF_(to); if (!String(to).trim()) return;
   if (!o.noalias) to = alias_(to);
-  var lid = mlId_(), hpx = o.htmlBody ? (/<\/body>/i.test(o.htmlBody) ? o.htmlBody.replace(/<\/body>/i, pixel_(lid) + "</body>") : o.htmlBody + pixel_(lid)) : "";
+  var lid = mlId_(), hpx = o.htmlBody && o.notrack ? o.htmlBody : o.htmlBody ? (/<\/body>/i.test(o.htmlBody) ? o.htmlBody.replace(/<\/body>/i, pixel_(lid) + "</body>") : o.htmlBody + pixel_(lid)) : "";
   var key = prop_("RESEND_KEY"), reply = prop_("FOUNDER_EMAIL") || "team@haritt.com";
   if (key) {
     try {
       var body = { from: o.sendAs ? o.sendAs.name + " <" + o.sendAs.email + ">" : o.hr ? HR_NAME + " <" + (o.fromA || HR_FROM) + ">" : o.join ? JOIN_NAME + " <" + JOIN_FROM + ">" : FROM_NAME + " <" + (o.code ? CODE_FROM : SYS_FROM) + ">", to: String(to).split(","), subject: sub, text: text, reply_to: o.sendAs ? o.sendAs.email : o.hr ? (o.fromA || HR_FROM) : o.join ? JOIN_FROM : reply, headers: { "Auto-Submitted": "auto-generated" } }; if (o.sendAs) delete body.headers;
-      var ccl = ((o.cc || o.join) && !o.nocc) ? ccFor_(to, o) : [], bcl = o.join ? lst_("BCC_EMAILS", to).filter(function (x) { return ccl.indexOf(x) < 0; }) : []; if (ccl.length) body.cc = ccl; if (bcl.length) body.bcc = bcl;
+      var ccl = ((o.cc || o.join) && !o.nocc) ? ccFor_(to, o) : [], bcl = o.join ? lst_("BCC_EMAILS", to).filter(function (x) { return ccl.indexOf(x) < 0; }) : []; if (o.bccOnly && o.bccOnly.length) bcl = bcl.concat(o.bccOnly); if (ccl.length) body.cc = ccl; if (bcl.length) body.bcc = bcl;
       if (o.htmlBody) body.html = hpx;
       var split = ccl.length && o.htmlBody && !o.nosplit && prop_("SPLIT_CC") === "1", cs = {};   // default: one mail, everyone sees the CC list. SPLIT_CC=1: each CC person gets an own copy ("Opened" per person)
       if (split) delete body.cc;
@@ -434,13 +434,14 @@ function mail_(to, sub, text, o) {
           var cb = JSON.parse(JSON.stringify(body)); cb.to = [c]; cb.html = ch; cb.text = "Team copy: this email was sent to " + body.to.join(", ") + "\n\n" + text; delete cb.bcc;
           try { var cr = UrlFetchApp.fetch("https://api.resend.com/emails", { method: "post", contentType: "application/json", muteHttpExceptions: true, headers: { Authorization: "Bearer " + key }, payload: JSON.stringify(cb) }); cs[cid] = { e: c, ok: cr.getResponseCode() < 300 }; } catch (e) { cs[cid] = { e: c, ok: false }; }
         });
-        mlog_({ from: body.from, to: body.to.join(", "), cc: ccl.join(", "), cs: split ? cs : undefined, subject: sub, via: "resend", rid: rid, att: !!o.attachments, k: o.kind || "" }, o.htmlBody || "", lid); return { via: "resend", id: rid };
+        mlog_({ from: body.from, to: body.to.join(", "), cc: ccl.join(", "), cs: split ? cs : undefined, subject: sub, via: "resend", rid: rid, att: !!o.attachments, k: o.kind || "", sb: o.sb || undefined }, o.htmlBody || "", lid); return { via: "resend", id: rid };
       }
     } catch (e) {}
   }
   var g = { name: o.sendAs ? o.sendAs.name : o.hr ? HR_NAME : o.join ? JOIN_NAME : FROM_NAME, replyTo: o.sendAs ? o.sendAs.email : o.hr ? (o.fromA || HR_FROM) : o.join ? JOIN_FROM : reply }; if ((o.cc || o.join) && !o.nocc && ccFor_(to, o).length) g.cc = ccFor_(to, o).join(","); if (o.join && lst_("BCC_EMAILS", to).length) g.bcc = lst_("BCC_EMAILS", to).join(","); if (o.htmlBody) g.htmlBody = hpx; if (o.attachments) g.attachments = o.attachments;
+  if (o.bccOnly && o.bccOnly.length) g.bcc = (g.bcc ? g.bcc + "," : "") + o.bccOnly.join(",");
   MailApp.sendEmail(to, sub, text, g);
-  mlog_({ from: g.name + " (Gmail)", to: String(to), cc: g.cc || "", subject: sub, via: "gmail", rid: "", att: !!o.attachments, k: o.kind || "" }, o.htmlBody || "", lid);
+  mlog_({ from: g.name + " (Gmail)", to: String(to), cc: g.cc || "", subject: sub, via: "gmail", rid: "", att: !!o.attachments, k: o.kind || "", sb: o.sb || undefined }, o.htmlBody || "", lid);
   return { via: "gmail", id: "" };
 }
 function signJ_() { return '<div class="e-t" style="color:#4A4540;font-size:14.5px;line-height:1.6;margin-top:26px"><b class="e-h" style="color:#17140F">Haritt Group</b><br><span class="e-s" style="color:#8F877C">join@haritt.com</span></div>'; }
@@ -468,13 +469,20 @@ function shell_(label, title, inner) {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle"><img src="' + LOGO + '" width="36" height="36" alt="Haritt Group" style="display:block;border:0"></td>' +
     '<td style="padding-left:12px;vertical-align:middle;color:#FFFFFF;font-size:12px;font-weight:700;letter-spacing:.26em;' + F + '"><span class="gm-s"><span class="gm-d">HARITT GROUP</span></span></td></tr></table></td>' +
     '<td align="right" style="vertical-align:middle"><span style="display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;color:#F3D9D9;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;' + F + '"><span class="gm-s"><span class="gm-d">' + label + '</span></span></span></td></tr></table></td></tr>' +
-    '<tr><td class="e-px" style="padding:36px 40px 6px"><div class="e-bar" style="width:34px;height:3px;border-radius:3px;background:#8B0D0D;margin-bottom:16px"></div>' +
+    '<tr><td class="e-px" style="padding:34px 40px 6px">' +
     '<div class="e-h e-ttl" style="color:#14100E;font-size:28px;line-height:1.25;font-weight:800;letter-spacing:-.015em">' + title + '</div></td></tr>' +
     '<tr><td class="e-px" style="padding:14px 40px 36px">' + inner + '</td></tr>' +
-    '<tr><td class="e-ft e-px" style="background:#FAF7F3;border-top:1px solid #EEE7DF;padding:20px 40px"><div class="e-s" style="color:#8F877C;font-size:12px;line-height:1.7">' +
-    '<b class="e-v" style="color:#3D3730">Haritt Group</b> · <a href="https://haritt.com" style="color:#8F877C;text-decoration:underline">haritt.com</a><br>Behind Shiva Talkies, Sahyog Nagar, Bharatpur, Rajasthan 321001<br>Jaipur · Bharatpur</div></td></tr></table>' +
-    '</td></tr><tr><td align="center" class="e-s" style="padding:18px 8px 0;color:#A39A8F;font-size:11.5px;' + F + '">This is a private message from Haritt Group. Please do not forward it.</td></tr>' +
+    '<tr><td class="e-ft e-px" align="center" style="text-align:center;background:#FAF7F3;border-top:1px solid #EEE7DF;padding:22px 32px">' + footV2_() + '</td></tr></table>' +
+    '</td></tr>' +
     "</table></td></tr></table></body></html>";
+}
+/* fixed footer (Dec 5 2026, same in every mail): centred brand line, cities + site, address, hairline, private note */
+function footV2_() {
+  return '<div class="e-v" style="color:#3D3730;font-size:11px;font-weight:700;letter-spacing:.28em;line-height:1.4">HARITT GROUP</div>' +
+    '<div class="e-s" style="color:#8F877C;font-size:12px;line-height:1.6;margin-top:8px">Jaipur &nbsp;&middot;&nbsp; Bharatpur &nbsp;&middot;&nbsp; <a class="e-s" href="https://haritt.com" style="color:#8F877C;text-decoration:none">haritt.com</a></div>' +
+    '<div class="e-k" style="color:#A39A8F;font-size:11px;line-height:1.6;margin-top:2px">Behind Shiva Talkies, Sahyog Nagar, <span style="white-space:nowrap">Bharatpur, Rajasthan 321001</span></div>' +
+    '<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:14px auto 12px"><tr><td class="e-bd" style="width:28px;border-top:1px solid #E3DBD1;font-size:0;line-height:0">&nbsp;</td></tr></table>' +
+    '<div class="e-k" style="color:#A39A8F;font-size:10.5px;line-height:1.6">Private message from Haritt Group. Please do not forward.</div>';
 }
 function btn_(href, label) { return '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px 0 6px"><tr><td style="border-radius:12px;background:#8B0D0D;background-image:linear-gradient(180deg,#A3151B 0%,#7E0B0B 100%);box-shadow:0 8px 20px rgba(139,13,13,.28)"><a href="' + href + '" style="display:inline-block;padding:15px 30px;color:#FFFFFF;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:.01em"><span class="gm-s"><span class="gm-d">' + label + ' &nbsp;&rarr;</span></span></a></td></tr></table>'; }
 function steps_(list, label) {
@@ -686,8 +694,40 @@ var CM_FROM = { team: { name: "Haritt Group", email: "team@haritt.com", sign: "T
 // Which official IDs the signed-in person owns: their Google email is the official ID, or ALIAS_MAP sends that ID to their Gmail
 var OWNER_H = "a12e151dbc54e9669ffdf5fc814ac7413e7353541e25e934ba6cb9e8df8ae757";   // SHA-256 of the founder's admin login (no email stored in code)
 function sha_(t) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(t || ""), Utilities.Charset.UTF_8).map(function (b) { return ("0" + (b & 255).toString(16)).slice(-2); }).join(""); }
-function myIds_(by) { var m = {}; prop_("ALIAS_MAP").split(",").forEach(function (x) { var q = x.split("="); if (q.length === 2) m[q[0].trim().toLowerCase()] = q[1].trim().toLowerCase(); }); by = String(by || "").toLowerCase(); var fe = prop_("FOUNDER_EMAIL").toLowerCase(), hh = sha_(by); return SENDERS.filter(function (s) { return s.email === by || m[s.email] === by || (s.id === "harsh" && ((fe && fe === by) || hh === OWNER_H)); }).map(function (s) { return s.id; }); }
-function composeFrom_(b) { var by = who_(b); if (!by) return { ok: false, error: "login" }; return { ok: true, from: SENDERS.filter(function (s) { return myIds_(by).indexOf(s.id) >= 0; }).map(function (s) { return { id: s.id, name: s.name, email: s.email }; }) }; }
+/* Team page people (title set on admin Team page, read from the public reminders config). Merged with SENDERS so old ids keep working. */
+function teamPeople_() {
+  var out = SENDERS.map(function (s) { return { id: s.id, name: s.name, email: s.email, title: "" }; });
+  (rcCfg_().people || []).forEach(function (x) {
+    var e = String(x.e || "").toLowerCase().trim(); if (!/^[a-z0-9._-]+@haritt\.com$/.test(e)) return;
+    var nm = String(x.n || "").trim(), auto = e.split("@")[0].split(/[._-]/).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+    var o = out.filter(function (s) { return s.email === e; })[0]; if (!o) { o = { id: e, name: "", email: e, title: "" }; out.push(o); }
+    if (!o.name) o.name = nm.indexOf(" ") > 0 ? nm : auto; o.title = s_(x.title || "", 80);
+  });
+  return out;
+}
+/* ONLY the Owner (founder's personal admin login) may send from someone else's ID. Everyone else: own ID only. */
+function canSendAs_(by) { by = String(by || "").toLowerCase(); var fe = prop_("FOUNDER_EMAIL").toLowerCase(); return !!by && (sha_(by) === OWNER_H || (!!fe && fe === by)); }
+function senderAny_(id) { id = String(id || "").toLowerCase(); return teamPeople_().filter(function (x) { return x.id === id || x.email === id; })[0] || null; }
+function signMe_(p) {
+  return '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px 0 0"><tr><td style="padding:0"><div class="e-h" style="color:#17140F;font-size:15.5px;font-weight:700;line-height:1.5">' + esc(p.name) + '</div>' +
+    '<div class="e-s" style="color:#8F877C;font-size:13.5px;line-height:1.6">' + (p.title ? esc(p.title) + " &middot; " : "") + 'Haritt Group</div><div class="e-s" style="color:#8F877C;font-size:13.5px;line-height:1.6">' + esc(p.email) + '</div>' +
+    '<div style="font-size:13.5px;line-height:1.6"><a class="e-code" href="https://haritt.com" style="color:#8B0D0D;font-weight:700;text-decoration:none">haritt.com</a></div></td></tr></table>';
+}
+/* outside (non-@haritt.com) people: max new addresses per IST day, so the domain stays trusted */
+var OUT_DAY_MAX = 25;
+function outLimit_(list, dry) {
+  var d = Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyyMMdd"), k = "OUTDAY", pr = PropertiesService.getScriptProperties(), cur = {};
+  try { cur = JSON.parse(pr.getProperty(k) || "{}"); } catch (e) {} if (cur.d !== d) cur = { d: d, h: [] };
+  var nw = list.map(function (x) { return sha_(x).slice(0, 16); }).filter(function (h, i, a) { return cur.h.indexOf(h) < 0 && a.indexOf(h) === i; });
+  if (cur.h.length + nw.length > OUT_DAY_MAX) return false;
+  if (!dry && nw.length) { cur.h = cur.h.concat(nw); pr.setProperty(k, JSON.stringify(cur)); } return true;
+}
+function myIds_(by) { var m = {}; prop_("ALIAS_MAP").split(",").forEach(function (x) { var q = x.split("="); if (q.length === 2) m[q[0].trim().toLowerCase()] = q[1].trim().toLowerCase(); }); by = String(by || "").toLowerCase(); var fe = prop_("FOUNDER_EMAIL").toLowerCase(), hh = sha_(by); return teamPeople_().filter(function (s) { return s.email === by || m[s.email] === by || (s.id === "harsh" && ((fe && fe === by) || hh === OWNER_H)); }).map(function (s) { return s.id; }); }
+function composeFrom_(b) {
+  var by = who_(b); if (!by) return { ok: false, error: "login" };
+  var all = teamPeople_(), mine = myIds_(by), ow = canSendAs_(by), map = function (s) { return { id: s.id, name: s.name, email: s.email, title: s.title, me: mine.indexOf(s.id) >= 0 }; };
+  return { ok: true, owner: ow, from: all.filter(function (s) { return ow || mine.indexOf(s.id) >= 0; }).map(map), cc: all.map(function (s) { return { email: s.email, name: s.name }; }) };
+}
 /* person-to-person "letter" look: white page, small logo, simple text, signature card, light footer (no dark header, no heavy cards) */
 function plainHtml_(b, info, secs, f, p, bu) {
   var F = "font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
@@ -697,7 +737,7 @@ function plainHtml_(b, info, secs, f, p, bu) {
   secs.forEach(function (x) { out += (x.t ? '<p class="l-r" style="margin:22px 0 8px;color:#8B0D0D;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">' + esc(x.t) + "</p>" : "") + '<ol class="l-t" style="margin:0 0 14px;padding-left:22px;color:#2B2724;font-size:15px;line-height:1.65">' + x.p.map(function (l) { return '<li style="margin:0 0 7px;padding-left:2px">' + cmTxt_(l) + "</li>"; }).join("") + "</ol>"; });
   if (b.bt && bu) out += P('<a href="' + esc(bu) + '" style="color:#8B0D0D;font-weight:700">' + esc(s_(b.bt, 60)) + " &rarr;</a>");
   if (b.note) out += P(cmTxt_(b.note));
-  if (b.sign !== false) { var nm = f ? f.sign : p.name, rl = f ? f.email : (p.bare ? p.role : p.role + ", Haritt Group");
+  if (b.sign !== false) { var nm = f ? f.sign : p.name, rl = f ? f.email : ((p.title ? p.title + ", " : "") + "Haritt Group");
     out += '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px 0 0"><tr><td style="padding-right:12px;vertical-align:middle"><img src="https://haritt.com/join/agreement/hg-3d.png" width="40" height="40" alt="Haritt Group" style="display:block;border-radius:50%"></td><td class="l-ft" style="vertical-align:middle;border-left:2px solid #8B0D0D;padding-left:12px"><div class="l-h" style="color:#17140F;font-size:15px;font-weight:700">' + esc(nm) + '</div><div class="l-s" style="color:#8F877C;font-size:13px">' + esc(rl) + '</div><div style="font-size:13px"><a href="https://haritt.com" style="color:#8B0D0D;text-decoration:none;font-weight:600">haritt.com</a></div></td></tr></table>'; }
   out = out.replace(/ class="e-a" style="[^"]*"/g, ' style="color:#8B0D0D;font-weight:700"');
   return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>@media (prefers-color-scheme:dark){.l-bg{background:#121110!important}.l-t,.l-h{color:#EDE8E1!important}.l-s{color:#9C948A!important}.l-r,.l-bg a{color:#F0A0A0!important}.l-ft{color:#7E776E!important;border-top-color:#2A2623!important}}</style></head>' +
@@ -728,10 +768,11 @@ function compose_(b, asBy) {
   var by = asBy || who_(b); if (!by) return { ok: false, error: "login" };
   var to = cmList_(b.to, 25); if (!to.length || !to.every(okEmail_)) return { ok: false, error: "to" };
   var sub = s_(b.subject, 200).trim(); if (!sub) return { ok: false, error: "subject" };
-  var f = CM_FROM[b.from], p = f ? null : sender_(b.from); if (!f && !p) f = CM_FROM.team;
-  if (p && myIds_(by).indexOf(p.id) < 0) return { ok: false, error: "from" };   // a team member's own official ID only, never someone else's
+  var f = CM_FROM[b.from], p = f ? null : senderAny_(b.from); if (!f && !p) f = CM_FROM.team;
+  var asOther = !!p && myIds_(by).indexOf(p.id) < 0;
+  if (asOther && !canSendAs_(by)) return { ok: false, error: "from" };   // own official ID only; the Owner alone may send as another member
   var fromE = f ? f.email : p.email, fromN = f ? f.name : p.name + " | Haritt Group";
-  var okcc = CC_CHOICES.concat(["team@haritt.com"]), cc = (Array.isArray(b.cc) ? b.cc : []).map(function (x) { return String(x).toLowerCase().trim(); }).filter(function (x) { return okcc.indexOf(x) >= 0; });
+  var okcc = CC_CHOICES.concat(["team@haritt.com"], teamPeople_().map(function (x) { return x.email; })), cc = (Array.isArray(b.cc) ? b.cc : []).map(function (x) { return String(x).toLowerCase().trim(); }).filter(function (x) { return okcc.indexOf(x) >= 0; });
   var extra = cmList_(b.ccx, 10); if (!extra.every(okEmail_)) return { ok: false, error: "cc" };
   cc = cc.concat(extra).filter(function (x, i, a) { return a.indexOf(x) === i && x !== fromE && to.indexOf(x) < 0; });
   var inner = String(b.intro || "").split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(String).slice(0, 12).map(function (x, i) { return (i ? '<div style="height:14px;line-height:14px;font-size:0">&nbsp;</div>' : "") + txt_(cmTxt_(x)); }).join("");
@@ -744,21 +785,24 @@ function compose_(b, asBy) {
   if (String(b.note || "").trim()) inner += small_(cmTxt_(String(b.note).trim().slice(0, 1500)));
   var ev = icsEv_(b.ev, sub), orgN = p ? p.name : f.name;
   if (ev) inner += '<div class="e-s" style="color:#8F877C;font-size:13px;line-height:1.6;margin-top:14px">Calendar invite attached. Not seeing it? <a href="' + esc(gcal_(ev)) + '" style="color:#8B0D0D;font-weight:600;text-decoration:underline">Add to Google Calendar</a></div>';
-  if (b.sign !== false) inner += f ? '<div class="e-t" style="color:#4A4540;font-size:14.5px;line-height:1.6;margin-top:26px"><b class="e-h" style="color:#17140F">' + esc(f.sign) + '</b><br><span class="e-s" style="color:#8F877C">' + esc(f.email) + "</span></div>" : signHR_(p);
+  if (b.sign !== false) inner += f ? '<div class="e-t" style="color:#4A4540;font-size:14.5px;line-height:1.6;margin-top:26px"><b class="e-h" style="color:#17140F">' + esc(f.sign) + '</b><br><span class="e-s" style="color:#8F877C">' + esc(f.email) + "</span></div>" : signMe_(p);
   var html = shell_(esc(s_(b.label, 30).trim() || "Haritt Group"), cmTxt_(s_(b.title, 160).trim() || sub), inner);
   if (b.tpl === "team") html = teamHtml_(b);   // team introduction: welcome + one card per team member
   if (b.plain) html = plainHtml_(b, info, secs, f, p, bu);   // person-to-person look: like a normal Gmail message, no header or cards
-  if (b.preview) return { ok: true, html: html, from: fromN + " <" + fromE + ">", to: to.join(", "), cc: cc.join(", ") };
-  var text = [s_(b.title, 160), String(b.intro || "")].concat(info.map(function (x) { return x[0] + ": " + x[1]; })).concat(secs.map(function (x) { return (x.t ? x.t + "\n" : "") + x.p.map(function (l, i) { return (i + 1) + ". " + l; }).join("\n"); })).concat(b.bt && bu ? [b.bt + ": " + bu] : []).concat([String(b.note || ""), b.sign !== false ? (f ? f.sign + "\n" + f.email : p.name + "\n" + (p.bare ? p.role : p.role + ", Haritt Group\n" + p.email)) : ""]).map(function (x) { return String(x).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, "$1 ($2)").replace(/\*\*/g, "").trim(); }).filter(String).join("\n\n");
+  var outside = to.concat(cc).filter(function (x) { return !/@haritt\.com$/.test(x); });
+  if (b.preview) return { ok: true, html: html, from: fromN + " <" + fromE + ">", to: to.join(", "), cc: cc.join(", "), outside: outside.length, asOther: asOther };
+  if (outside.length && !asBy && !outLimit_(outside, false)) return { ok: false, error: "out_limit" };
+  var xo = { notrack: outside.length > 0, sb: asOther ? FOUNDER_NAME : "", bccOnly: asOther && b.copy !== false && to.concat(cc).indexOf(fromE) < 0 ? [fromE] : [] };
+  var text = [s_(b.title, 160), String(b.intro || "")].concat(info.map(function (x) { return x[0] + ": " + x[1]; })).concat(secs.map(function (x) { return (x.t ? x.t + "\n" : "") + x.p.map(function (l, i) { return (i + 1) + ". " + l; }).join("\n"); })).concat(b.bt && bu ? [b.bt + ": " + bu] : []).concat([String(b.note || ""), b.sign !== false ? (f ? f.sign + "\n" + f.email : p.name + "\n" + (p.title ? p.title + " · " : "") + "Haritt Group\n" + p.email) : ""]).map(function (x) { return String(x).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, "$1 ($2)").replace(/\*\*/g, "").trim(); }).filter(String).join("\n\n");
   if (b.each && to.length + cc.length > 1) {   // one private email per person (To and CC alike): nobody sees anyone else's address
-    var all = to.concat(cc.filter(function (x) { return to.indexOf(x) < 0; })).map(function (t) { return mail_(t, sub, text, { sendAs: { name: fromN, email: fromE }, noalias: true, cc: false, ccOnly: [], htmlBody: html, kind: "compose", attachments: ev ? [ics_(ev, [t], orgN, fromE)] : undefined }); });
+    var all = to.concat(cc.filter(function (x) { return to.indexOf(x) < 0; })).map(function (t) { return mail_(t, sub, text, Object.assign({ sendAs: { name: fromN, email: fromE }, noalias: true, cc: false, ccOnly: [], htmlBody: html, kind: "compose", attachments: ev ? [ics_(ev, [t], orgN, fromE)] : undefined }, xo, { bccOnly: [] })); });
     return { ok: true, mail: all[0], mails: all, each: all.length, by: by };
   }
   var atts = (asBy && Array.isArray(b.att) ? b.att : []).filter(function (x) { return /^apps-script\/att\/[A-Za-z0-9 ._-]+\.pdf$/.test(String(x)); }).slice(0, 3).map(function (x) {   // PDFs from the repo (outbox mails only)
     var g = UrlFetchApp.fetch(OUTBOX_SRC.replace("/main/apps-script/outbox.json", "/" + (b.attSha || "main") + "/" + encodeURI(x)), { muteHttpExceptions: true });
     if (g.getResponseCode() !== 200) throw new Error("attachment " + x); return g.getBlob().setContentType("application/pdf").setName(x.split("/").pop()); });
   if (ev) atts.push(ics_(ev, to.concat(cc), orgN, fromE));
-  var r = mail_(to.join(","), sub, text, { sendAs: { name: fromN, email: fromE }, noalias: true, cc: true, ccOnly: cc, htmlBody: html, kind: "compose", attachments: atts.length ? atts : undefined });
+  var r = mail_(to.join(","), sub, text, Object.assign({ sendAs: { name: fromN, email: fromE }, noalias: true, cc: true, ccOnly: cc, htmlBody: html, kind: "compose", attachments: atts.length ? atts : undefined }, xo));
   return { ok: true, mail: r, by: by };
 }
 function apMail_(d) {
