@@ -1,158 +1,224 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Mail Center · design preview</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F9F9FB"><link rel="icon" href="/admin/haritt-icon.png" type="image/png">
+<script>if (window.top !== window.self) { var __ok = false; try { __ok = !!window.top.__hvxShell; } catch (e) {} if (!__ok) { try { window.top.location = window.location.href; } catch (e) { document.documentElement.style.display = "none"; } } }</script>
+<title>Send email mock · Haritt Admin</title><meta property="og:type" content="website"><meta property="og:title" content="Send email mock · Haritt Admin"><meta property="og:description" content="Haritt Group admin"><meta property="og:image" content="https://haritt.com/admin/infrastructure/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://haritt.com/admin/infrastructure/og.jpg?v=2"><!--hvx--><meta name="format-detection" content="telephone=no,email=no,address=no"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com"><link rel="preconnect" href="https://identitytoolkit.googleapis.com"><link rel="preconnect" href="https://www.google.com"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"><link rel="stylesheet" href="/admin/theme.css?v=13"><style id="admPre">body:not(.hvx-on) header.nav,body:not(.hvx-on) header.anav,body:not(.hvx-on) .top:has(.brand){visibility:hidden}html.adm-dark{background:#0E0F12}</style><script>try{var t=localStorage.getItem("hv-adm-theme");if(t==="dark")document.documentElement.classList.add("adm-dark")}catch(e){}</script><script src="/admin/nav.js?v=71" defer></script><!--/hvx--></head><body><style id="xpcss">
+#xp{max-width:980px;margin:0 auto;padding:22px 20px 110px}#xp *{box-sizing:border-box}
+@keyframes xpUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#xp .xhd{padding:22px 24px 0;border-radius:18px!important;overflow:visible;position:relative;z-index:25;animation:xpUp .5s var(--ease) both}
+#xp .xtop{display:flex;gap:16px;align-items:center;flex-wrap:wrap}#xp .xlogo{width:52px;height:52px;border-radius:50%;flex:none;box-shadow:0 6px 16px -8px rgba(139,13,13,.55)}
+#xp .xtt{flex:1;min-width:200px}#xp .xtt h1{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.2}#xp .xtt p{margin:4px 0 0;color:var(--soft);font-size:14.5px;line-height:1.5}
+#xp .xstat{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:99px;background:var(--okbg);color:var(--ok);font-size:13px;font-weight:700;white-space:nowrap}#xp .xstat i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:xpPing 2s infinite}#xp .xstat.bd{background:var(--badbg);color:var(--bad)}#xp .xstat.wn{background:var(--warnbg);color:var(--warn)}
+#xp .xs{display:grid;grid-template-columns:repeat(4,1fr);margin:20px -24px 0;border-top:1px solid var(--line)}
+#xp .xst{position:relative;padding:16px 24px 18px;border-left:1px solid var(--line);min-width:0;transition:background .2s;animation:xpUp .55s var(--ease) both}#xp .xst:first-child{border-left:0;border-bottom-left-radius:18px}#xp .xst:last-child{border-bottom-right-radius:18px}#xp .xst:hover{background:var(--sb)}
+#xp .xst:nth-child(2){animation-delay:.05s}#xp .xst:nth-child(3){animation-delay:.1s}#xp .xst:nth-child(4){animation-delay:.15s}
+#xp .xst .k{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}#xp .xst .k svg{width:15px;height:15px}
+#xp .xst b{display:block;margin-top:8px;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}#xp .xst b em{font-style:normal;font-size:14px;font-weight:600;color:var(--soft);letter-spacing:0;margin-left:4px}
+#xp .xst small{display:block;margin-top:5px;font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xp .xst.bd b{color:var(--bad)}#xp .xst.wn b{color:var(--warn)}#xp .xst.bd .k,#xp .xst.wn .k{color:inherit}
+#xp .alrt{display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:12px 16px;border-radius:14px;background:var(--badbg);color:var(--bad);font-size:14px;font-weight:600;animation:xpUp .5s var(--ease) both}#xp .alrt svg{width:18px;height:18px;flex:none}#xp .alrt span{flex:1;min-width:0}#xp .alrt.wn{background:var(--warnbg);color:var(--warn)}
+#xp .xtabs{display:flex;gap:8px;margin:20px 0 16px;position:relative;z-index:20}
+#xp .xtab{position:relative;border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:99px;padding:8px 18px;font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;white-space:nowrap;display:inline-flex;gap:8px;align-items:center;transition:background .2s var(--ease),color .2s,border-color .2s,transform .15s}
+#xp .xtab:hover{color:var(--ink);transform:translateY(-1px)}#xp .xtab.on{background:var(--accbg);color:var(--accent);border-color:var(--accln)}
+#xp .xtab i{font-style:normal;font-size:12px;font-weight:700;min-width:20px;padding:1px 6px;border-radius:99px;background:var(--sb);color:var(--faint)}#xp .xtab.on i{background:var(--card);color:var(--accent)}#xp .xtab i.bd{background:var(--badbg);color:var(--bad)}
+#xp [data-tip]{position:relative}
+#xp [data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:0;width:240px;white-space:normal;text-align:left;font-size:12.5px;font-weight:500;line-height:1.45;letter-spacing:0;text-transform:none;padding:10px 12px;border-radius:12px;background:var(--ink);color:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:40}
+#xp [data-tip]:hover::after,#xp [data-tip]:focus-visible::after{opacity:1;transform:none;transition-delay:.3s}
+#xp .tr[data-tip]::after,#xp .live[data-tip]::after,#xp .xstat[data-tip]::after,#xp .xs .xst:nth-child(n+3)[data-tip]::after{left:auto;right:0}#xp .xst[data-tip]::after{left:16px}#xp .xs .xst:nth-child(n+3)[data-tip]::after{right:16px}
+@media(hover:none){#xp [data-tip]:not(.qi)::after{display:none}}#xp .qi:focus::after{opacity:1;transform:none}@media(max-width:720px){#xp .qi[data-tip]::after{position:fixed;left:16px;right:16px;top:auto;bottom:20px;width:auto;font-size:14px;padding:14px 16px;border-radius:14px}}
+#xp .bi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .25s var(--ease)}#xp .row:hover .bi{transform:scale(1.06)}#xp .bi svg{width:21px;height:21px;fill:var(--ink)}#xp .b-cloudflare svg{fill:#F38020;width:24px;height:24px}#xp .b-spaceship svg{fill:#394EFF}html.adm-dark #xp .b-spaceship svg{fill:#8E9BFF}html.adm-dark #xp .bi{background:var(--raise)}#xp .ph .bi{width:34px;height:34px;border-radius:10px}#xp .ph .bi svg{width:18px;height:18px}#xp .ph .b-cloudflare svg{width:21px;height:21px}
+#xp .qi{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;vertical-align:-3px;border-radius:50%;color:var(--faint);cursor:help;outline:0;transition:color .15s,background .15s}#xp .qi svg{width:15px;height:15px}#xp .qi:hover,#xp .qi:focus{color:var(--accent);background:var(--accbg)}#xp .qi::after{font-weight:500!important}#xp .row:hover,#xp .pnl:hover,#xp .row:focus-within,#xp .pnl:focus-within{z-index:5}#xp .pnl{position:relative}#xp .mxb{border-radius:0 0 16px 16px}
+#xp .pane{display:none}#xp .pane.on{display:block;animation:xpUp .4s var(--ease) both}
+#xp .grp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px;font-size:15px;font-weight:600;color:var(--ink)}#xp .grp:first-child{margin-top:4px}#xp .grp small{font-size:12.5px;font-weight:500;color:var(--faint)}
+#xp .lst{display:grid;gap:10px}
+#xp .row{padding:0;overflow:visible;position:relative;border-radius:16px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .2s;animation:xpUp .5s var(--ease) both}
+#xp .row:hover{transform:translateY(-2px)}
+#xp .rh{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left}
+#xp .rt{flex:1;min-width:0}#xp .rt b{display:block;font-size:15px!important;line-height:1.35;overflow-wrap:anywhere}#xp .rt small{display:block;color:var(--soft);font-size:13px;line-height:1.45;margin-top:2px}
+#xp .rr{display:flex;align-items:center;gap:14px;flex:none}
+#xp .dl{text-align:right;min-width:72px}#xp .dl b{display:block;font-size:20px!important;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}#xp .dl small{font-size:11.5px;color:var(--faint)}
+#xp .pl{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--okbg);color:var(--ok)}
+#xp .pl.wn{background:var(--warnbg);color:var(--warn)}#xp .pl.bd{background:var(--badbg);color:var(--bad)}#xp .pl.n{background:var(--sb);color:var(--faint)}
+#xp .row.wn .dl b{color:var(--warn)}#xp .row.bd{border-color:var(--bad)!important}#xp .row.bd .dl b{color:var(--bad)}
+#xp .chv{width:18px;height:18px;color:var(--faint);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}#xp .row.open .chv{transform:rotate(180deg)}
+#xp .mx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--ease)}#xp .row.open .mx{grid-template-rows:1fr}#xp .mxi{overflow:hidden;min-height:0}
+#xp .mxb{margin:0 16px;padding:14px 0 16px;border-top:1px solid var(--line)}
+#xp .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px}#xp .cd div{background:var(--bg);border:1px solid var(--line);border-radius:12px;text-align:center;padding:8px 2px}#xp .cd b{display:block;font-size:20px!important;font-variant-numeric:tabular-nums;line-height:1.25}#xp .cd span{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+#xp .fc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 18px;margin-top:14px;font-size:13.5px}#xp .fc span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}#xp .fc b{font-size:13.5px!important;font-weight:600;color:var(--ink)}
+#xp .tl{margin-top:16px}#xp .tl small{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-top:6px}
+#xp .xbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}#xp .xbar i{display:block;height:100%;width:0;border-radius:9px;background:var(--ok);transition:width .8s var(--ease)}#xp .xbar.wn i{background:var(--warn)}#xp .xbar.bd i{background:var(--bad)}
+#xp .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#xp .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;line-height:1.2}#xp .btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#xp .pnl.apage:hover{transform:none}#xp .pnl{padding:6px 18px 8px;border-radius:16px;animation:xpUp .5s var(--ease) both}
+#xp .ph{display:flex;align-items:center;gap:12px;padding:12px 0 10px}#xp .ph b{flex:1;font-size:15px!important}#xp .ph .ai{width:32px!important;height:32px!important}#xp .ph .ai svg{width:16px!important;height:16px!important}
+#xp .lm{display:grid;grid-template-columns:minmax(0,1fr) 180px 150px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+#xp .lm .ln{min-width:0}#xp .lm .ln b{font-weight:600;display:block}#xp .lm .ln small{display:block;font-size:12.5px;color:var(--faint)}
+#xp .lm .lv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft);font-size:13px}#xp .lm .lv b{color:var(--ink)}#xp .lm.bd .lv b{color:var(--bad)}#xp .lm.wn .lv b{color:var(--warn)}
+#xp .lvw{display:flex;align-items:center;gap:12px}#xp .rf{padding:6px 12px!important;font-size:13px!important}#xp .rf.on svg{animation:xpSpin .8s linear infinite}@keyframes xpSpin{to{transform:rotate(360deg)}}#xp .rf[data-tip]::after{left:auto;right:0}#xp .live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;color:var(--faint)}#xp .live i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:xpPing 2s infinite}
+@keyframes xpPing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+#xp .ky{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}#xp .ky .rt b{font-size:14.5px!important;font-weight:600}#xp .ph [data-tip]::after{left:auto;right:0}
+#xp .ky .ag{font-size:13px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+#xp .ph+.ky,#xp .ph+.lm{border-top:1px solid var(--line)}
+#xp .note{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--faint);line-height:1.5;margin:14px 2px 0}#xp .note svg{width:16px;height:16px;flex:none;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#xp .sk{height:72px;border-radius:16px;background:linear-gradient(90deg,var(--card),var(--sb),var(--card));background-size:200% 100%;animation:xpSk 1.2s infinite;border:1px solid var(--line)}@keyframes xpSk{to{background-position:-200% 0}}
+#xp .empty{padding:22px;text-align:center;color:var(--soft);font-size:14px}
+@media(max-width:720px){#xp .xtabs{overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}#xp .xtabs::-webkit-scrollbar{display:none}#xp .lm{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}#xp .lm .xbar{grid-column:1/-1;grid-row:2}#xp .rh{gap:12px;padding:14px}#xp .dl{min-width:0}#xp .rr{gap:10px}#xp .rr .pl{display:none}#xp .fc{grid-template-columns:repeat(2,minmax(0,1fr))}#xp .xtab{padding:7px 12px;font-size:14px}#xp .xtabs{gap:6px}#xp .mxb{margin:0 14px}}
+@media(max-width:720px){#xp .xhd{padding:18px 18px 0}#xp .xs{grid-template-columns:repeat(2,1fr);margin:16px -18px 0}#xp .xst{padding:14px 18px 16px}#xp .xst:nth-child(3){border-left:0}#xp .xst:nth-child(n+3){border-top:1px solid var(--line)}#xp .xst:first-child{border-bottom-left-radius:0}#xp .xst:nth-child(3){border-bottom-left-radius:18px}#xp .xst b{font-size:24px}#xp .xst small{white-space:normal}#xp .xtt h1{font-size:23px}#xp .xlogo{width:44px;height:44px}#xp .xs .xst:nth-child(even)[data-tip]::after{left:auto;right:16px}#xp .xs .xst:nth-child(3)[data-tip]::after{left:16px;right:auto}}
+@media(max-width:720px){#xp [data-tip]:not(.qi)::after{display:none!important}#xp{padding:14px 8px 110px}#xp .xhd{padding:14px 14px 0}#xp .xtop{display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-areas:"l h s" "p p p";gap:4px 12px;align-items:center}#xp .xtt{display:contents}#xp .xlogo{grid-area:l;width:38px;height:38px}#xp .xtt h1{grid-area:h;font-size:19px}#xp .xtt p{grid-area:p;font-size:13px;line-height:1.45;margin:6px 0 0}#xp .xstat{grid-area:s;font-size:12.5px;padding:5px 10px}#xp .xs{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px -14px 0}#xp .xs .xst{padding:10px 8px 12px!important;border-left:1px solid var(--line)!important;border-top:0!important;text-align:center}#xp .xs .xst:first-child{border-left:0!important}#xp .xst .k{justify-content:center;font-size:9.5px!important;letter-spacing:.04em;line-height:1.25;min-height:24px;white-space:normal;text-align:center}#xp .xst .k svg{display:none}#xp .xst b{font-size:17px!important;margin-top:4px;white-space:nowrap}#xp .xst small{display:none!important}#xp .xtabs{position:sticky;top:var(--xtop,60px);z-index:30;background:var(--bg);margin:14px -16px 10px!important;padding:8px 16px!important;border-bottom:1px solid transparent;transition:border-color .2s}#xp .xtabs.stuck{border-bottom-color:var(--line)}#xp .xtab{flex:1 1 auto;justify-content:center;padding:7px 10px!important}#xp .xtab[data-tip]::after{display:none}}
+@media (prefers-reduced-motion:reduce){#xp *{animation:none!important;transition:none!important}}
+#xp .xlogo{border-radius:22%!important;background:var(--card)}
+#xp .mk{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:99px;padding:4px 10px;margin-bottom:12px}
+#xp .sitesw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+#xp .sitesw button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-weight:600;color:var(--soft);transition:border-color .2s,color .2s,background .2s}
+#xp .sitesw button img{width:22px;height:22px;border-radius:7px}
+#xp .sitesw button.on{color:var(--ink);border-color:var(--ink)}
+#xp .pbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+#xp .seg{display:inline-flex;background:var(--sb);border-radius:12px;padding:3px;gap:2px}
+#xp .seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--soft);transition:background .2s,color .2s}
+#xp .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#xp .seg button i{font-style:normal;font-size:11.5px;font-weight:700;margin-left:4px;color:var(--faint)}#xp a.xtab{text-decoration:none}
+#xp .srch{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;height:38px;background:var(--card)}
+#xp .srch svg{width:16px;height:16px;fill:none;stroke:var(--faint);stroke-width:2;flex:none}
+#xp .srch input{all:unset;flex:1;font-size:14px;color:var(--ink);min-width:0}
+#xp .info{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--soft);line-height:1.5;padding:12px 16px;border-radius:14px;background:var(--sb);margin:0 0 12px}
+#xp .info svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;margin-top:1px}
+#xp .pl{padding:0;overflow:hidden;border-radius:18px!important}
+#xp .pgr{display:grid;grid-template-columns:minmax(0,1fr) 130px 150px;gap:16px;align-items:center;padding:13px 20px;border-top:1px solid var(--line);transition:background .2s;animation:xpUp .45s var(--ease) both}
+#xp .pgr:first-child{border-top:0}#xp .pgr:hover{background:var(--sb)}
+#xp .pgr.pghd{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:11px 20px;background:var(--sb);animation:none}
+#xp .pgn{min-width:0}#xp .pgr,#xp .pgr *{text-transform:none!important;letter-spacing:normal}#xp .pgr.pghd,#xp .pgr.pghd *{text-transform:uppercase!important;letter-spacing:.06em}#xp .pgn b{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xp .pgn a{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--soft);text-decoration:none;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#xp .pgn a:hover{color:var(--accent);text-decoration:underline}
+#xp .tg2{font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--sb);color:var(--soft);flex:none}
+#xp .tg2.sec{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+#xp .tg2.new{background:var(--warnbg);color:var(--warn)}
+#xp .pgd{font-size:13px;color:var(--soft)}
+#xp .pgacts{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;justify-content:flex-end}
+#xp .cp{all:unset;cursor:pointer;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--faint);transition:background .2s,color .2s}
+#xp .cp:hover{background:var(--card);color:var(--ink)}#xp .cp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#xp .lsw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:var(--soft);min-width:78px}
+#xp .lsw i{width:36px;height:20px;border-radius:99px;background:var(--line);position:relative;transition:background .2s;flex:none}
+#xp .lsw i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+#xp .lsw.on{color:var(--ok)}#xp .lsw.on i{background:var(--ok)}#xp .lsw.on i::after{transform:translateX(16px)}
+#xp .empty{padding:28px 20px;text-align:center;color:var(--soft);font-size:14px}
+#xp .mtab{padding:26px 24px;color:var(--soft);font-size:14px;line-height:1.6}
+#pmToast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--card);padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;z-index:2147483000;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100vw - 32px)}
+#pmToast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){#xp .pgr{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px}#xp .pgr .pgd{grid-column:1;grid-row:2;font-size:12px}#xp .pgr .pgacts{grid-column:2;grid-row:1/3}#xp .pgr.pghd{display:none}#xp .lsw{min-width:0}#xp .lsw span{display:none}}
+</style>
 <style>
-:root{--ink:#1E1B16;--soft:#6B645A;--faint:#8C8579;--line:#EAE3D8;--accent:#A8434C;--accbg:#F7ECEA;--accln:#E8C9C9;--ok:#1F8F5F;--okbg:#E4F4EC;--warn:#9A6A12;--warnbg:#FBF0D6;--bad:#B42318;--badbg:#FCE9E7;--bg:#FAF7F2;--card:#fff;--sb:#F3EEE6;--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-t=light]){--ink:#ECEEF1;--soft:#A3A9B5;--faint:#7C8390;--line:#262A31;--accent:#E08A91;--accbg:#2A1D20;--accln:#4A2E33;--ok:#3DD598;--okbg:#10261E;--warn:#F5B63D;--warnbg:#2A2210;--bad:#FF8A84;--badbg:#2A1517;--bg:#0E0F12;--card:#16181D;--sb:#121419;color-scheme:dark}}
-:root[data-t=dark]{--ink:#ECEEF1;--soft:#A3A9B5;--faint:#7C8390;--line:#262A31;--accent:#E08A91;--accbg:#2A1D20;--accln:#4A2E33;--ok:#3DD598;--okbg:#10261E;--warn:#F5B63D;--warnbg:#2A2210;--bad:#FF8A84;--badbg:#2A1517;--bg:#0E0F12;--card:#16181D;--sb:#121419;color-scheme:dark}
-*{box-sizing:border-box}html{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px 80px}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:56px}
-.tag{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--warn);background:var(--warnbg);border-radius:99px;padding:4px 12px}
-button{font:inherit;color:inherit;cursor:pointer}.tb{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;font-size:14px}
-.eb{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:40px}
-h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px}.lead{color:var(--soft);font-size:18px;max-width:640px;margin:0 0 24px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:8px 0 24px;overflow-x:auto}.tab{border:0;background:none;padding:10px 16px;font-weight:700;color:var(--soft);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .2s,border-color .25s}.tab:hover{color:var(--ink)}.tab.on{color:var(--accent);border-color:var(--accent)}
-.pane{display:none}.pane.on{display:block;animation:up .4s var(--ease) both}
-@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-h2{font-size:22px;margin:34px 0 6px}h3{font-size:16px;margin:0}.sub{color:var(--soft);margin:0 0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.bad{border-color:var(--badbg)}.card .h{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px}
-.pill{font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:99px;background:var(--okbg);color:var(--ok)}.pill.r{background:var(--badbg);color:var(--bad)}.pill.n{background:var(--sb);color:var(--faint)}.pill.w{background:var(--warnbg);color:var(--warn)}
-ul.t{margin:0;padding-left:18px;color:var(--soft)}ul.t li{margin:4px 0}
-.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:10px 0}.fb{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;transition:transform .25s var(--ease)}.fb:hover{transform:translateY(-3px)}.fb b{display:block;margin-bottom:4px}.fb span{color:var(--soft);font-size:14px}.ar{align-self:center;color:var(--faint);font-weight:700}
-.step{display:grid;grid-template-columns:44px 1fr;gap:14px;margin:12px 0}.n{width:44px;height:44px;border-radius:12px;background:var(--accbg);color:var(--accent);display:grid;place-items:center;font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.st b{font-size:26px;display:block;line-height:1.2}.st span{color:var(--soft);font-size:13px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;color:var(--soft);transition:.15s}.chip.on{background:var(--accbg);color:var(--accent);border-color:var(--accln)}
-.grp{display:flex;align-items:center;gap:12px;margin:26px 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}.grp i{flex:1;height:1px;background:var(--line)}
-.row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:8px;transition:transform .25s var(--ease),border-color .2s}.row:hover{transform:translateY(-2px);border-color:var(--accln)}
-.row b{display:block}.row small{color:var(--soft);font-size:13.5px}.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.meta span{font-size:12.5px;color:var(--soft);background:var(--sb);border-radius:8px;padding:2px 9px}
-.tg{position:relative;width:46px;height:27px}.tg input{display:none}.tg span{position:absolute;inset:0;background:var(--line);border-radius:99px;cursor:pointer;transition:background .2s}.tg span::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s var(--ease)}.tg input:checked+span{background:#C9858B}.tg input:checked+span::after{transform:translateX(19px)}
-.lk{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;background:var(--accbg);border:1px solid var(--accln);border-radius:99px;padding:3px 11px;margin:0 6px 6px 0;transition:transform .2s var(--ease)}.lk:hover{transform:translateY(-2px)}.lks{margin:-2px 0 10px}td .lk{margin-top:2px}.lock{font-size:12px;color:var(--faint);display:flex;align-items:center;gap:6px}
-.log{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid var(--line)}.log:first-child{border-top:0}.dot{width:10px;height:10px;border-radius:50%;background:var(--ok)}.dot.b{background:var(--bad)}.dot.o{background:var(--warn)}.log small{color:var(--soft)}
-table{width:100%;border-collapse:collapse;font-size:14.5px}th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}td{padding:11px 8px;border-top:1px solid var(--line);vertical-align:top}
-.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 10px}
-.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14.5px}
-@media(max-width:700px){.two,.three{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}.ar{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<div class="bar"><div class="wrap"><b>Haritt Group</b><div style="display:flex;gap:10px;align-items:center"><span class="tag">DESIGN PREVIEW</span><button class="tb" id="th">Light / Dark</button></div></div></div>
-<div class="wrap">
-<div class="eb">Haritt Group · Mail</div><h1>One Mail Center</h1><p class="lead">Every mail Haritt sends or receives, in one place. One list, one sender rule, one log.</p>
-<div class="tabs" id="tabs"><button class="tab on" data-p="plan">Plan</button><button class="tab" data-p="act">Activity</button><button class="tab" data-p="src">Where mails come from</button><button class="tab" data-p="all">All mails</button><button class="tab" data-p="snd">Senders</button><button class="tab" data-p="inc">Incoming</button><button class="tab" data-p="tn">Team notices</button><button class="tab" data-p="cmp">Send a mail</button></div>
+#xp{max-width:1180px;--bgr:linear-gradient(135deg,#C8102E,#8A0305);--accln:rgba(167,13,34,.32)}html.adm-dark #xp{--accln:rgba(242,139,149,.38)}
+#xp .cmp{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:16px;margin-top:14px;align-items:start}
+#xp .fm{padding:20px 22px;border-radius:18px;animation:xpUp .5s var(--ease) both}
+#xp .fr{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+#xp .fr>span{flex:0 0 64px;font-size:13px;font-weight:600;color:var(--faint)}
+#xp .fr input,#xp .fr .fv{flex:1;min-width:0;border:0!important;background:none!important;box-shadow:none!important;padding:4px 0!important;border-radius:0!important;height:auto!important;font:inherit;font-size:14.5px;color:var(--ink);outline:none}
+#xp .fr input::placeholder{color:var(--faint)}
+#xp .who{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer}#xp .who>div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#xp .chip{max-width:100%;min-width:0}#xp .chip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#xp .fm{min-width:0;overflow:hidden}
+#xp .who .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,#B3261E,#7A0F0F);flex:none}
+#xp .who b{font-size:14.5px;font-weight:600}#xp .who small{color:var(--soft);font-size:13px}
+#xp .chg{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--accent);padding:5px 10px;border-radius:99px;background:var(--accbg)}
+#xp .chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-items:center}
+#xp .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 4px;border-radius:99px;background:var(--sb);border:1px solid var(--line);font-size:13px;font-weight:600}
+#xp .chip i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#fff;background:#6B645A}
+#xp .chip.ext{background:var(--warnbg);border-color:transparent;color:var(--warn)}#xp .chip.ext i{background:var(--warn)}
+#xp .chip x{font-size:14px;color:var(--faint);padding:0 3px;cursor:pointer}
+#xp .chips input{flex:1;min-width:120px}
+#xp .tpl{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+#xp .tpl button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:var(--soft);transition:all .2s}
+#xp .tpl button svg{width:15px;height:15px}#xp .tpl button.on{background:var(--accbg);border-color:var(--accln);color:var(--accent)}
+#xp .lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:16px 0 6px}
+#xp textarea,#xp .in{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:11px 13px;font:inherit;font-size:14.5px;color:var(--ink);resize:vertical;outline:none;transition:border-color .2s,box-shadow .2s}
+#xp textarea:focus,#xp .in:focus{border-color:var(--accln);box-shadow:0 0 0 3px var(--accbg)}
+#xp .hint{font-size:12.5px;color:var(--faint);margin-top:6px}
+#xp details.more{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#xp details.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:14px;font-weight:600}
+#xp details.more summary::-webkit-details-marker{display:none}#xp details.more summary small{color:var(--faint);font-weight:500;font-size:12.5px}
+#xp details.more summary svg{width:14px;height:14px;margin-left:auto;transition:transform .25s;color:var(--faint)}#xp details.more[open] summary svg{transform:rotate(180deg)}
+#xp .mb{padding:0 14px 14px;display:grid;gap:10px}
+#xp .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#xp .opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#xp .opt{display:flex;align-items:center;gap:12px;font-size:14px}
+#xp .opt small{display:block;color:var(--faint);font-size:12.5px}
+#xp .sw{width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s}#xp .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+#xp .sw.on{background:#1F9D55}#xp .sw.on::after{transform:translateX(16px)}
+#xp .sb2{display:flex;gap:10px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#xp .sb2 .snd{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:99px;border:0;background:var(--bgr);color:#fff;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px -10px rgba(167,13,34,.6);transition:transform .15s}#xp .sb2 .snd:hover{transform:translateY(-1px)}#xp .sb2 .snd svg{width:17px;height:17px}
+#xp .sb2 .gh{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+#xp .sb2 .dsv{margin-left:auto;font-size:12.5px;color:var(--faint)}
+/* preview */
+#xp .pvw{position:sticky;top:calc(var(--xtop,56px) + 16px);padding:14px;border-radius:18px;animation:xpUp .55s var(--ease) both}
+#xp .pvh{display:flex;align-items:center;gap:8px;margin:2px 4px 12px}#xp .pvh b{font-size:14px}#xp .pvh .seg{margin-left:auto}
+#xp .ml{border-radius:14px;overflow:hidden;border:1px solid #E7E2DA;background:#fff;color:#1E1B16;font-size:13.5px;line-height:1.55}
+#xp .ml.dk{background:#121212;border-color:#2A2A2A;color:#E8E8E8}
+#xp .mlh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(135deg,#B3101F,#7E0610)}
+#xp .mlh img{width:34px;height:34px}#xp .mlh span{font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px}
+#xp .mlb{padding:18px 18px 14px}#xp .mlb h4{margin:0 0 8px;font-size:16px}#xp .mlb p{margin:0 0 10px}
+#xp .mlbox{border-radius:10px;background:#F6F2EC;padding:10px 12px;margin:10px 0;font-size:13px}#xp .ml.dk .mlbox{background:#1E1E1E}
+#xp .mlbtn{display:inline-block;margin:6px 0 10px;padding:9px 18px;border-radius:99px;background:#A70D22;color:#fff;font-weight:600;font-size:13px}
+#xp .mls{border-top:1px solid #EEE9E2;margin-top:8px;padding-top:10px;font-size:12.5px;color:#6B645A}#xp .ml.dk .mls{border-color:#2A2A2A;color:#9A9A9A}
+#xp .mlf{padding:12px 18px;background:#FAF7F2;font-size:11.5px;color:#8C8579;text-align:center}#xp .ml.dk .mlf{background:#1A1A1A}
+/* sent */
+#xp .sbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 12px}
+#xp .lst2{border-radius:18px;overflow:hidden}
+#xp .mr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 18px;border-top:1px solid var(--line);cursor:pointer;transition:background .2s;animation:xpUp .4s var(--ease) both}
+#xp .mr:first-child{border-top:0}#xp .mr:hover{background:var(--sb)}
+#xp .mr .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--accent);background:var(--accbg)}
+#xp .mr b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#xp .mr small{display:block;color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xp .mr .rt2{text-align:right}#xp .mr .rt2 em{display:block;font-style:normal;font-size:12.5px;color:var(--faint);margin-top:4px}
+#xp .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}#xp .pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+#xp .pill.op{background:var(--okbg);color:var(--ok)}#xp .pill.sn{background:rgba(120,110,100,.12);color:var(--soft)}html.adm-dark #xp .pill.sn{background:rgba(255,255,255,.08)}#xp .pill.fl{background:var(--badbg);color:var(--bad)}
+#xp .dh{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding:14px 18px 6px;background:var(--card)}
+/* side panel */
+.mpv{position:fixed;inset:0;z-index:1200;pointer-events:none}.mpv .bg{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .25s}
+.mpv .pn{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.mpv.on{pointer-events:auto}.mpv.on .bg{opacity:1}.mpv.on .pn{transform:none;visibility:visible;box-shadow:-20px 0 60px -30px rgba(0,0,0,.5)}
+.mpv .ph2{display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}.mpv .ph2 b{display:block;font-size:16px}.mpv .ph2 small{color:var(--soft);font-size:13px}
+.mpv .x{margin-left:auto;width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--soft);flex:none}
+.mpv .pb{flex:1;overflow:auto;padding:18px 20px}.mpv .tl2{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;font-size:13px;color:var(--soft)}.mpv .tl2 b{display:block;color:var(--ink);font-size:13.5px}
+html:has(.mpv.on){overflow:hidden}
+@media(max-width:1020px){#xp .cmp{grid-template-columns:1fr}#xp .pvw{position:static}}
+@media(max-width:640px){#xp .sbar .seg{max-width:100%;overflow-x:auto;flex-wrap:nowrap}#xp .sbar .seg button{white-space:nowrap}#xp .who small{display:none}#xp .fm{padding:16px}#xp .fr>span{flex-basis:52px}#xp .g2{grid-template-columns:1fr}#xp .sb2{flex-wrap:wrap}#xp .sb2 .snd{flex:1;justify-content:center}#xp .sb2 .dsv{flex-basis:100%;margin:0;text-align:center}#xp .mr{grid-template-columns:36px minmax(0,1fr);padding:12px 14px}#xp .mr .rt2{grid-column:2;text-align:left;display:flex;gap:8px;align-items:center}#xp .mr .rt2 em{margin:0}#xp .tpl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#xp .tpl button{white-space:nowrap}}
+</style>
+<main id="xp"><div class="mk">Mock · sample data · nothing is sent from here</div>
+<div class="xhd card"><div class="xtop"><img class="xlogo" src="/admin/haritt-app.png" alt="" width="52" height="52"><div class="xtt"><h1>Send email</h1><p>Write in the Haritt Group design. You type the words, the layout is done for you.</p></div><span class="xstat"><i></i><span>Email working</span></span></div>
+<div class="xs"><div class="xst" data-tip="Emails sent in the last 7 days, from here and by the system."><span class="k">Sent this week</span><b>38</b><small>12 from here</small></div><div class="xst" data-tip="How many were opened. Some apps block the tracking image, so real number is higher."><span class="k">Opened</span><b>71%</b><small>27 of 38</small></div><div class="xst" data-tip="Emails that could not be delivered."><span class="k">Not delivered</span><b>0</b><small>All good</small></div><div class="xst" data-tip="The last email that went out."><span class="k">Last sent</span><b>14 min</b><small>to Yash Khandelwal</small></div></div></div>
+<div class="xtabs"><button class="xtab on" data-p="w" data-tip="Write a new email.">New email</button><button class="xtab" data-p="s" data-tip="Every email Haritt sent, with opened status.">Sent <i>38</i></button></div>
+<div id="pW"><div class="cmp"><div class="card fm">
+<div class="fr" data-tip="Who the email comes from. Owner can send as any team member."><span>From</span><div class="who"><span class="av">HG</span><div><b>Harsh Goyal</b> <small>harsh.goyal@haritt.com</small></div><span class="chg">Change</span></div></div>
+<div class="fr"><span>To</span><div class="chips"><span class="chip"><i>YK</i>Yash Khandelwal<x>×</x></span><input placeholder="Add name or email"></div></div>
+<div class="fr" data-tip="Team members you tick get a copy. Outside emails show in amber."><span>CC</span><div class="chips"><span class="chip"><i>PS</i>Pulkit Soni<x>×</x></span><span class="chip ext"><i>@</i>client@company.com<x>×</x></span><input placeholder="Add"></div></div>
+<div class="fr"><span>Subject</span><input id="sj" value="Your trial week: what's next"></div>
+<div class="tpl" id="tp"><button class="on" data-t="b"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM184,96a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,96Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,128Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,160Z"/></svg>Blank</button><button data-t="o"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,24a104,104,0,0,0,0,208c21.51,0,44.1-6.48,60.43-17.33a8,8,0,0,0-8.86-13.33C166,210.38,146.21,216,128,216a88,88,0,1,1,88-88c0,26.45-10.88,32-20,32s-20-5.55-20-32V88a8,8,0,0,0-16,0v4.26a48,48,0,1,0,5.93,65.1c6,12,16.35,18.64,30.07,18.64,22.54,0,36-17.94,36-48A104.11,104.11,0,0,0,128,24Zm0,136a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg>Official email ID</button><button data-t="u"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"/></svg>Team update</button><button data-t="m"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></svg>Meeting invite</button></div>
+<span class="lbl">Heading</span><input class="in" id="hd" value="Hi Yash, here is your week two plan">
+<span class="lbl">Message</span><textarea id="ms" rows="6">Great first week. This week we focus on two client pages and the onboarding checklist.
 
-<section class="pane on" id="plan">
-<div class="note">Mock only. Numbers in Activity are examples, not real. The list in "All mails" is the real list of mails the system sends today.</div>
-<h2>The problem today</h2><p class="sub">Found by reading all scripts.</p>
-<div class="two"><div class="card bad"><div class="h"><span class="pill r">MESSY</span>Today</div><ul class="t"><li><b>10 files</b> send mail: joining script, e-sign script, Workspace script, enquiry script, backup script, the joining worker, 2 GitHub jobs, and 2 HV Verse scripts.</li><li><b>20+ sender addresses</b> (developers@, verify@, docs@, join@, hr@, team@, hello@, support@, alerts@ and people's own).</li><li><b>30+ different mails</b>, each with its own wording and design.</li><li><b>5 admin pages</b> touch mail: Send email, Marketing, Email addresses, Reminders, System status.</li><li>No single place to see what went out, who got it, and what failed.</li></ul></div>
-<div class="card"><div class="h"><span class="pill">SIMPLE</span>After</div><ul class="t"><li><b>One list</b> of every mail type: when it goes, from whom, to whom, on or off.</li><li><b>One sending rule:</b> each kind of mail has exactly one sender.</li><li><b>One log:</b> every mail from every script, tagged and searchable.</li><li><b>One page:</b> Mail Center in the admin, replacing the five.</li><li><b>One alert:</b> you get told when mails fail or bounce.</li></ul></div></div>
-
-<h2>How it will work</h2>
-<div class="flow"><div class="fb"><b>Any script</b><span>Joining, Developers, HV Verse, GitHub jobs</span></div><div class="ar">→</div><div class="fb"><b>One mail list</b><span>Every mail type, its sender, its on/off, its recipients</span></div><div class="ar">→</div><div class="fb"><b>Resend</b><span>Sends it, with a tag for kind, brand and type</span></div><div class="ar">→</div><div class="fb"><b>Mail Center</b><span>One log, one list, one settings page</span></div></div>
-
-<h2>Steps (no big risk, one by one)</h2>
-<div class="step"><div class="n">1</div><div><h3>Map and tag</h3><p class="sub" style="margin:2px 0">Make the single mail list (a file in the repo). Add a tag to every mail the scripts send. Nothing changes for the people receiving mails.</p></div></div>
-<div class="step"><div class="n">2</div><div><h3>Mail Center page</h3><p class="sub" style="margin:2px 0">New admin page: Activity log, All mails (with on/off, reading the same switches as Reminders), Senders. Old pages stay until you are happy.</p></div></div>
-<div class="step"><div class="n">3</div><div><h3>Clean senders</h3><p class="sub" style="margin:2px 0">Move every mail to its one sender (see Senders tab). Personal Gmail IDs never shown. Same look for every mail within a brand.</p></div></div>
-<div class="step"><div class="n">4</div><div><h3>Merge pages and alerts</h3><p class="sub" style="margin:2px 0">Send email, Marketing and Email addresses become tabs inside Mail Center. Failed or bounced mails raise one alert. Weekly summary to you.</p></div></div>
-
-<h2>What I need from you</h2>
-<div class="card"><ul class="t"><li>Is the Senders table in the next tabs right? Change any address you want.</li><li>Should Reminders stay a separate page (my advice: yes, it is about settings) or become a tab too?</li><li>Say "bana do" and I start with step 1 and 2.</li></ul></div>
-</section>
-
-<section class="pane" id="act">
-<div class="stats"><div class="st"><b>312</b><span>Sent, last 7 days</span></div><div class="st"><b>64%</b><span>Opened</span></div><div class="st"><b style="color:var(--bad)">2</b><span>Failed</span></div><div class="st"><b>31</b><span>Mail types active</span></div></div>
-<div class="chips"><button class="chip on">All</button><button class="chip">Codes</button><button class="chip">Documents</button><button class="chip">People</button><button class="chip">Projects</button><button class="chip">Alerts</button><button class="chip">Marketing</button></div>
-<div class="card" style="padding:6px 16px">
-<div class="log"><span class="dot"></span><div><b>Domain renewal: haritt.com</b><br><small>Alerts · from alerts@haritt.com · to Harsh</small></div><small>9:00 AM</small></div>
-<div class="log"><span class="dot"></span><div><b>You are shortlisted</b><br><small>People · from Haritt Group · to an applicant · opened</small></div><small>Yesterday</small></div>
-<div class="log"><span class="dot o"></span><div><b>Please sign: Agreement</b><br><small>Documents · from Haritt Developers · to a client · not opened yet</small></div><small>Yesterday</small></div>
-<div class="log"><span class="dot b"></span><div><b>Your project update</b><br><small>Projects · to a client · bounced: address not found</small></div><small>Mon</small></div>
-<div class="log"><span class="dot"></span><div><b>Your Haritt sign-in code</b><br><small>Codes · from verify@haritt.com · delivered</small></div><small>Mon</small></div>
-</div><p class="sub" style="margin-top:12px">Each line opens to show the exact mail, who it went to, delivered, opened, and a "Send again" button.</p>
-</section>
-
-<section class="pane" id="src">
-<p class="sub">Every place that sends mail today, found by reading all the scripts. Each one is linked to the page where you manage it. In Mail Center you reach all of them from one list, and you can still open each one in its own place.</p>
-<div class="tw"><table><tr><th>Sender (script or job)</th><th>What it sends</th><th>Manage it here</th></tr>
-<tr><td><b>Joining script</b><br><small>Apps Script, Haritt Group account</small></td><td>Joining codes, applications, shortlisted, invitations, sign reminders, signed PDF, official email, team notices</td><td><a class="lk" href="/admin/join/">Onboarding</a><a class="lk" href="/admin/reminders/">Reminders</a><a class="lk" href="/admin/addresses/">Email addresses</a></td></tr>
-<tr><td><b>E-sign script</b><br><small>Apps Script, Developers account</small></td><td>Sign codes, please sign, reminders, overdue, signed copy</td><td><a class="lk" href="https://developers.haritt.com/sign/">E-sign console</a><a class="lk" href="/admin/reminders/">Reminders</a></td></tr>
-<tr><td><b>Workspace script</b><br><small>Apps Script, Developers account</small></td><td>Portal codes, project ready, updates, meetings and reminders, client message notices, delete code</td><td><a class="lk" href="https://workspace.developers.haritt.com/">Workspace</a><a class="lk" href="/admin/reminders/">Reminders</a></td></tr>
-<tr><td><b>Workspace backup</b><br><small>part of the Workspace script</small></td><td>Backup file and backup problem notices to the team</td><td><a class="lk" href="/admin/system-status/">System status</a></td></tr>
-<tr><td><b>Marketing script</b><br><small>Apps Script, Haritt Group account</small></td><td>Intro and campaign mails, HV Verse app welcome mails</td><td><a class="lk" href="/admin/marketing/">Marketing</a></td></tr>
-<tr><td><b>Beta thank-you script</b><br><small>Apps Script, HV Verse account</small></td><td>Thank-you mail when a student joins the beta</td><td><a class="lk" href="/admin/beta/">Beta</a><a class="lk" href="/admin/signups/">Sign-ups</a></td></tr>
-<tr><td><b>Joining worker</b><br><small>Cloudflare, haritt-join</small></td><td>Edge sign codes for the joining pages</td><td><a class="lk" href="/admin/system-status/">System status</a></td></tr>
-<tr><td><b>Expiry job</b><br><small>GitHub, daily</small></td><td>Domain, GitHub token and Cloudflare token expiry (DANGER)</td><td><a class="lk" href="/admin/expiry/">Expiry</a><a class="lk" href="/admin/reminders/">Reminders</a></td></tr>
-<tr><td><b>Health job</b><br><small>GitHub, twice a day</small></td><td>Problem alerts: site down, job failed, DMARC, Resend</td><td><a class="lk" href="/admin/system-status/">System status</a><a class="lk" href="/admin/reminders/">Reminders</a></td></tr>
-<tr><td><b>Send email page</b><br><small>admin, by you</small></td><td>One-off mails you write, as your own @haritt.com</td><td><a class="lk" href="/admin/mail/">Send email</a></td></tr>
-<tr><td><b>Enquiry script</b><br><small>not deployed</small></td><td>Website enquiry notice and thank-you. Not running today.</td><td><a class="lk" href="/admin/enquiries/">Enquiries</a></td></tr></table></div>
-<h2>How Mail Center links them</h2>
-<div class="card"><ul class="t"><li>Every row in "All mails" shows its sender and has links to the page where it is managed.</li><li>Switches (on/off, who gets it) are the same switches as the Reminders page. Change it in either place and both show the same.</li><li>Each of these pages stays where it is. Mail Center is the one list that reaches all of them.</li><li>When you add a new mail in future, it is added to this list first, so nothing goes out unlisted.</li></ul></div>
-</section>
-<section class="pane" id="all">
-<p class="sub">Every mail type in one list, with the same on/off switch as the Reminders page. Codes are locked on.</p>
-<div id="list"></div>
-</section>
-
-<section class="pane" id="snd">
-<p class="sub">Rule: each kind of mail has exactly one sender. Replies go to a real inbox. Personal Gmail IDs are never shown to anyone.</p>
-<div class="tw"><table><tr><th>Kind of mail</th><th>Shown as</th><th>Address</th><th>Today</th></tr>
-<tr><td>Codes (sign-in, sign, delete)</td><td>Haritt Group</td><td>verify@haritt.com</td><td>Mixed: verify@ and developers@</td></tr>
-<tr><td>Documents (e-sign)</td><td>Haritt Developers</td><td>docs@haritt.com</td><td>Mixed: developers@ and docs@</td></tr>
-<tr><td>People (joining)</td><td>Haritt Group</td><td>join@haritt.com (final signed: hr@)</td><td>As planned</td></tr>
-<tr><td>Client projects</td><td>Haritt Developers</td><td>projects@haritt.com</td><td>Mixed: developers@ and workspace@</td></tr>
-<tr><td>Alerts and reminders to team</td><td>Haritt Alerts</td><td>alerts@haritt.com</td><td>alerts@ (already)</td></tr>
-<tr><td>Marketing</td><td>Brand name</td><td>hello@haritt.com, hello@thehvverse.com</td><td>As planned</td></tr>
-<tr><td>HV Verse app mails</td><td>HV Verse</td><td>support@thehvverse.com</td><td>As planned</td></tr>
-<tr><td>One-off mail from the admin</td><td>The person sending</td><td>their own @haritt.com</td><td>As planned</td></tr></table></div>
-<div class="note">Haritt Group mails never mention Haritt Developers or HV Verse. HV Verse mails never say Haritt except "A Haritt venture". Both stay as they are today.</div>
-</section>
-
-<section class="pane" id="inc">
-<div class="note">Added after your question. The plan tabs stay the same. Nothing is built until you say so.</div>
-<h2>Mails that come to us</h2><p class="sub">Today they land in different personal inboxes, so you have to remember where to look. In Mail Center every mail that arrives belongs to one of three kinds, and each kind has one place.</p>
-<div class="three">
-<div class="card"><div class="h"><span class="pill">1</span>People wrote to us</div><p class="sub" style="margin:0">Enquiries, replies from clients, applicants, students. Someone must answer.</p><ul class="t"><li><b>Goes to:</b> the Inbox inside Mail Center (the Haritt Mail mock)</li><li>One list, who answers, answered or not</li><li>Reply goes out from the same address</li></ul></div>
-<div class="card"><div class="h"><span class="pill w">2</span>The system tells the team</div><p class="sub" style="margin:0">New application, client wrote, meeting, signed, a problem.</p><ul class="t"><li><b>Goes to:</b> the bell in the admin, and one daily mail at 9 AM</li><li>Instant mail only for DANGER and for a client waiting</li></ul></div>
-<div class="card"><div class="h"><span class="pill n">3</span>Copies of what we sent</div><p class="sub" style="margin:0">CC and "team copy" mails.</p><ul class="t"><li><b>Goes to:</b> nobody by mail</li><li>You see it in Activity, with opened or not</li><li>If someone needs a copy, it is a setting on the mail type</li></ul></div></div>
-<h2>Every address, one line</h2><p class="sub">From the Email addresses page. In Mail Center it becomes a table with who receives it and what arrives there. Real routing is read from Cloudflare when built.</p>
-<div class="tw"><table><tr><th>Address</th><th>What arrives</th><th>Kind</th><th>Place</th></tr>
-<tr><td>hello@haritt.com, hello@thehvverse.com</td><td>Replies to marketing and intro mails</td><td>1</td><td>Inbox</td></tr>
-<tr><td>support@thehvverse.com</td><td>Student and app questions</td><td>1</td><td>Inbox</td></tr>
-<tr><td>developers@, projects@, docs@, billing@</td><td>Client replies about projects and documents</td><td>1</td><td>Inbox</td></tr>
-<tr><td>join@, hr@</td><td>Applicants and members</td><td>1</td><td>Inbox</td></tr>
-<tr><td>team@</td><td>General mail to the group</td><td>1</td><td>Inbox</td></tr>
-<tr><td>alerts@ (send only)</td><td>Nothing comes back</td><td>-</td><td>No inbox</td></tr>
-<tr><td>verify@ (send only)</td><td>Nothing comes back</td><td>-</td><td>No inbox</td></tr></table></div>
-</section>
-<section class="pane" id="tn">
-<h2>What the team gets today, and after</h2><p class="sub">Each team mail has a clear name in the subject so you know where it came from: [Alert], [Client], [People], [Sign].</p>
-<div class="tw"><table><tr><th>Notice</th><th>Today</th><th>After</th></tr>
-<tr><td>Expiry or problem (DANGER)</td><td>Mail to each person</td><td><span class="pill r">INSTANT MAIL</span> and bell</td></tr>
-<tr><td>Client waiting, escalation</td><td>Mail to team</td><td><span class="pill r">INSTANT MAIL</span> and bell</td></tr>
-<tr><td>New application</td><td>Mail to team</td><td>Bell, then in the 9 AM mail</td></tr>
-<tr><td>Client wrote a message</td><td>Mail to team</td><td>Bell, then in the 9 AM mail</td></tr>
-<tr><td>Meeting soon, did it happen</td><td>Mail to team</td><td>Bell, then in the 9 AM mail</td></tr>
-<tr><td>Signed, not signed yet</td><td>Mail to team</td><td>Bell, then in the 9 AM mail</td></tr></table></div>
-<h2>The daily mail</h2>
-<div class="card"><b>Haritt: today at a glance</b><ul class="t"><li>2 new applications</li><li>1 client message waiting</li><li>1 agreement not signed (day 2)</li><li>Everything else is fine</li></ul><p class="sub" style="margin:10px 0 0">One mail at 9 AM instead of many. If nothing happened, no mail. Each person picks Instant or Daily per notice, in the Reminders page.</p></div>
-</section>
-<section class="pane" id="cmp">
-<p class="sub">The same Send email page you use today, moved inside Mail Center. It will send as you, from your own @haritt.com, and show up in the Activity log.</p>
-<div class="card"><div class="two"><div><label style="font-size:13px;color:var(--soft)">From</label><div class="tb" style="margin-top:4px;display:block">harsh.goyal@haritt.com</div></div><div><label style="font-size:13px;color:var(--soft)">To</label><div class="tb" style="margin-top:4px;display:block;color:var(--faint)">name@example.com</div></div></div><div class="tb" style="margin-top:12px;display:block;color:var(--faint)">Subject</div><div class="tb" style="margin-top:12px;display:block;min-height:110px;color:var(--faint)">Write your mail...</div><div style="margin-top:12px;display:flex;gap:10px"><button class="tb" style="background:var(--accent);color:#fff;border-color:var(--accent)">Send</button><button class="tb">Save as template</button></div></div>
-</section>
+Reply to this email with any questions.</textarea><div class="hint">Empty line = new paragraph · **word** = bold</div>
+<details class="more"><summary>More options <small>label, info box, points, button, note</small><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><div class="mb"><div class="g2"><input class="in" placeholder="Small label at the top (Team email)"><input class="in" placeholder="Button text"></div><input class="in" placeholder="Button link https://"><textarea rows="2" placeholder="Info box: one per line as Label: value"></textarea><textarea rows="2" placeholder="Small note at the end"></textarea><button class="tbn" type="button">+ Add section with points</button></div></details>
+<div class="opts"><label class="opt"><span class="sw on"></span><span>Sign-off with my name and title<small>Taken from the Team page</small></span></label><label class="opt"><span class="sw"></span><span>Send separately to each person<small>No one sees the others' email IDs</small></span></label></div>
+<div class="sb2"><button class="snd" type="button"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M231.4,44.34s0,.1,0,.15l-58.2,191.94a15.88,15.88,0,0,1-14,11.51q-.69.06-1.38.06a15.86,15.86,0,0,1-14.42-9.15L107,164.15a4,4,0,0,1,.77-4.58l57.92-57.92a8,8,0,0,0-11.31-11.31L96.43,148.26a4,4,0,0,1-4.58.77L17.08,112.64a16,16,0,0,1,2.49-29.8l191.94-58.2.15,0A16,16,0,0,1,231.4,44.34Z"/></svg>Send email</button><button class="gh" type="button">Send me a test</button><span class="dsv">Draft saved</span></div>
 </div>
+<div class="card pvw"><div class="pvh"><b>Preview</b><div class="seg" id="pm"><button class="on" data-m="l">Light</button><button data-m="d">Gmail dark</button></div></div>
+<div class="ml" id="ml"><div class="mlh"><img src="/admin/haritt-app.png" alt=""><span>Team email</span></div><div class="mlb"><h4 id="pH"></h4><div id="pM"></div><div class="mls"><b>Harsh Goyal</b><br>Founder and CEO · Haritt Group<br>harsh.goyal@haritt.com</div></div><div class="mlf">Haritt Group · haritt.com<br>Behind Shiva Talkies, Sahyog Nagar, Bharatpur, Rajasthan 321001<br>Jaipur · Bharatpur</div></div>
+</div></div></div>
+<div id="pS" hidden><div class="sbar"><div class="seg" id="sf"><button class="on">All <i>38</i></button><button>Opened <i>27</i></button><button>Not opened <i>11</i></button><button>Not delivered <i>0</i></button></div><label class="srch" style="flex:1;min-width:200px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="Search by name, email or subject"></label></div>
+<div class="card lst2" id="ls"></div></div>
+<div class="mpv" id="sv"><div class="bg"></div><div class="pn"><div class="ph2"><div><b id="vS"></b><small id="vT"></small></div><button class="x" type="button" aria-label="Close">✕</button></div><div class="pb"><div class="tl2" id="vI"></div><div class="ml" id="vM"></div></div></div></div></main>
+
 <script>
-var T=[["Codes","lock",[["Sign-in code (client portal)","When a client logs in","verify@haritt.com","Client"],["Document console code","When someone opens documents","verify@haritt.com","Client"],["E-sign code","Before signing","verify@haritt.com","Signer"],["Joining agreement code","Before signing","join@haritt.com","Member"],["Delete project code","Before a project is deleted","verify@haritt.com","Owner"]]],
-["Documents","",[["Please sign","New agreement sent","docs@haritt.com","Signer"],["Reminder: please sign","After 2 days, then every 2 days","docs@haritt.com","Signer"],["Overdue","After the sign-by date","docs@haritt.com","Signer + team"],["Signed copy (PDF)","When everyone has signed","docs@haritt.com","All signers"]]],
-["People (joining)","",[["Application received","After someone applies","join@haritt.com","Applicant"],["New application","After someone applies","alerts@haritt.com","Team"],["You are shortlisted","You shortlist someone","Haritt Group","Applicant"],["Invitation to apply","You invite someone","Chosen sender","Invitee"],["Not now","You decline politely","join@haritt.com","Applicant"],["Official email and welcome","Final signing","hr@haritt.com","Member"],["Not signed yet","Sign reminder, in steps","join@haritt.com","Member, then founders"]]],
-["Client projects","",[["Project is ready / welcome","New project","projects@haritt.com","Client"],["Project update","You post an update","projects@haritt.com","Client"],["Meeting reminder","24 hours and 1 hour before","projects@haritt.com","Client + team"],["Did the meeting happen","After the meeting","projects@haritt.com","Team"],["Client message notice","A client writes","alerts@haritt.com","Team"],["Waiting for reply + escalation","Client unanswered","alerts@haritt.com","Team, then founders"]]],
-["Alerts and reminders","",[["Expiry: domain, GitHub, Cloudflare","60 days, then daily from 30","alerts@haritt.com","Owner"],["Problem alert","Site down or job failed","alerts@haritt.com","Owner + co-founder"]]],
-["Marketing","",[["Intro and campaign mails","You press send","hello@haritt.com","Your list"],["Beta thank-you","Someone joins the HV Verse beta","hello@thehvverse.com","Student"]]],
-["HV Verse apps","",[["Welcome (apps)","Someone signs up in an app","support@thehvverse.com","User"]]]];
-var LK={"Codes":[["System status","/admin/system-status/"]],"Documents":[["E-sign console","https://developers.haritt.com/sign/"],["Reminders","/admin/reminders/"]],"People (joining)":[["Onboarding","/admin/join/"],["Reminders","/admin/reminders/"]],"Client projects":[["Workspace","https://workspace.developers.haritt.com/"],["Reminders","/admin/reminders/"]],"Alerts and reminders":[["Expiry","/admin/expiry/"],["System status","/admin/system-status/"],["Reminders","/admin/reminders/"]],"Marketing":[["Marketing","/admin/marketing/"],["Beta","/admin/beta/"]],"HV Verse apps":[["Marketing","/admin/marketing/"]]};
-var h="";T.forEach(function(g){h+='<div class="grp">'+g[0]+'<i></i></div><div class="lks">'+(LK[g[0]]||[]).map(function(l){return '<a class="lk" href="'+l[1]+'">'+l[0]+' &#8599;</a>'}).join("")+'</div>';g[2].forEach(function(r){h+='<div class="row"><div><b>'+r[0]+'</b><small>'+r[1]+'</small><div class="meta"><span>From '+r[2]+'</span><span>To '+r[3]+'</span></div></div>'+(g[1]==="lock"?'<span class="lock"><span class="pill n">ALWAYS ON</span></span>':'<label class="tg"><input type="checkbox" checked><span></span></label>')+'</div>'})});
-document.getElementById("list").innerHTML=h;
-document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(!b)return;document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll(".pane").forEach(function(x){x.classList.toggle("on",x.id===b.dataset.p)})});
-document.getElementById("th").onclick=function(){var d=document.documentElement,dark=getComputedStyle(d).colorScheme==="dark";d.dataset.t=dark?"light":"dark"};
-document.querySelectorAll(".chip").forEach(function(c){c.onclick=function(){document.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x===c)})}});
-</script></body></html>
+(function(){var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function pv(){$("pH").textContent=$("hd").value;$("pM").innerHTML=$("ms").value.split(/\n\s*\n/).map(function(p){return"<p>"+esc(p).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>")+"</p>"}).join("")}
+["hd","ms"].forEach(function(i){$(i).addEventListener("input",pv)});pv();
+var T={b:["",""],o:["Hi Yash, your official email is ready","Your Haritt email ID is set up. Mail to it lands in your Gmail.\n\nOpen the setup guide to send from it."],u:["Team update","Quick update for everyone.\n\n**What changed:** ..."],m:["Haritt Meet: Monday 11 AM","Join the weekly call. Link below."]};
+$("tp").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});var t=T[b.dataset.t];if(t[0]){$("hd").value=t[0];$("ms").value=t[1];pv()}});
+$("pm").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});$("ml").classList.toggle("dk",b.dataset.m==="d")});
+document.querySelectorAll(".sw").forEach(function(s){s.parentNode.addEventListener("click",function(e){e.preventDefault();s.classList.toggle("on")})});
+document.querySelectorAll(".xtab[data-p]").forEach(function(t){t.addEventListener("click",function(){document.querySelectorAll(".xtab[data-p]").forEach(function(x){x.classList.toggle("on",x===t)});$("pW").hidden=t.dataset.p!=="w";$("pS").hidden=t.dataset.p!=="s"})});
+var M=[["Today",[["YK","Yash Khandelwal","Your trial week: what's next","Harsh Goyal","op","10:32 AM"],["SJ","Simran Jain","Your official email is ready","System","op","9:05 AM"],["PS","Pulkit Soni","Login code","System","sn","8:40 AM"]]],["Yesterday",[["SB","Sanil Bhoir","Haritt Meet: Monday 11 AM","Harsh Goyal","op","6:12 PM"],["YK","Yash Khandelwal","Agreement signed copy","join@haritt.com","op","2:30 PM"],["@","client@company.com","Project kickoff notes","Pulkit Soni","sn","11:04 AM"]]],["Earlier",[["TM","Team (5 people)","Team update: new admin menu","team@haritt.com","op","2 Dec"]]]];
+$("ls").innerHTML=M.map(function(g){return'<div class="dh">'+g[0]+'</div>'+g[1].map(function(r,i){return'<div class="mr" style="animation-delay:'+i*.04+'s" data-s="'+esc(r[2])+'" data-t="'+esc(r[1])+'" data-f="'+esc(r[3])+'"><span class="av">'+r[0]+'</span><div><b>'+esc(r[2])+'</b><small>To '+esc(r[1])+' · from '+esc(r[3])+'</small></div><div class="rt2"><span class="pill '+r[4]+'"><i></i>'+(r[4]==="op"?"Opened":"Sent")+'</span><em>'+r[5]+'</em></div></div>'}).join("")}).join("");
+var sv=$("sv");function cl(){sv.classList.remove("on")}
+$("ls").addEventListener("click",function(e){var r=e.target.closest(".mr");if(!r)return;$("vS").textContent=r.dataset.s;$("vT").textContent="To "+r.dataset.t;$("vI").innerHTML="<span><b>From</b>"+esc(r.dataset.f)+"</span><span><b>Sent</b>Today, 10:32 AM</span><span><b>Opened</b>Today, 10:41 AM</span>";$("vM").innerHTML=$("ml").innerHTML;sv.classList.add("on")});
+sv.querySelector(".bg").onclick=cl;sv.querySelector(".x").onclick=cl;document.addEventListener("keydown",function(e){if(e.key==="Escape")cl()});
+})();
+</script>
+<script>(function(){var R=document.documentElement;function f(){var t=document.querySelector("nav.hvx");if(t)R.style.setProperty("--xtop",Math.round(t.getBoundingClientRect().height)+"px")}addEventListener("resize",f);setTimeout(f,300)})();</script>
+</body></html>
