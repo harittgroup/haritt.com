@@ -1,5 +1,5 @@
 {
- "updated_ist": "04 Dec 2026, 09:07 AM IST",
+ "updated_ist": "05 Dec 2026, 04:44 PM IST",
  "cloudflare": {
   "domains": [
    {
@@ -28,22 +28,22 @@
    "name": "System status",
    "repo": "developers-src",
    "result": "in_progress",
-   "t": "04 Dec, 09:07 AM",
-   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/47260522178"
+   "t": "05 Dec, 04:44 PM",
+   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/47513456029"
   },
   {
    "name": "Resend status",
    "repo": "developers-src",
    "result": "success",
-   "t": "04 Dec, 09:05 AM",
-   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/47260365703"
+   "t": "05 Dec, 04:43 PM",
+   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/47513302586"
   },
   {
    "name": "DMARC ramp",
    "repo": "developers-src",
    "result": "success",
-   "t": "03 Dec, 07:44 AM",
-   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/47018024092"
+   "t": "04 Dec, 09:45 AM",
+   "url": "https://github.com/Haritt-Developers/developers-src/actions/runs/47265186280"
   },
   {
    "name": "Firestore backup",
@@ -91,36 +91,36 @@
    "name": "SEO auto",
    "repo": "haritt.com",
    "result": "success",
-   "t": "04 Dec, 09:00 AM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/47258637213"
-  },
-  {
-   "name": "Resend sync",
-   "repo": "haritt.com",
-   "result": "success",
-   "t": "04 Dec, 01:16 AM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/47188585066"
-  },
-  {
-   "name": "Content calendar reminder",
-   "repo": "haritt.com",
-   "result": "success",
-   "t": "03 Dec, 08:41 PM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/47135428200"
+   "t": "05 Dec, 04:34 PM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/47511935032"
   },
   {
    "name": "Playbooks",
    "repo": "haritt.com",
    "result": "success",
-   "t": "03 Dec, 10:12 AM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/47037069919"
+   "t": "05 Dec, 09:16 AM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/47474906589"
+  },
+  {
+   "name": "Resend sync",
+   "repo": "haritt.com",
+   "result": "success",
+   "t": "05 Dec, 06:38 AM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/47459353027"
+  },
+  {
+   "name": "Content calendar reminder",
+   "repo": "haritt.com",
+   "result": "success",
+   "t": "05 Dec, 02:33 AM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/47424782713"
   },
   {
    "name": "Status pull",
    "repo": "haritt.com",
    "result": "success",
-   "t": "03 Dec, 07:30 AM",
-   "url": "https://github.com/harittgroup/haritt.com/actions/runs/47016145033"
+   "t": "04 Dec, 09:37 AM",
+   "url": "https://github.com/harittgroup/haritt.com/actions/runs/47264104453"
   },
   {
    "name": "Weekly changelog",
@@ -134,8 +134,8 @@
   {
    "host": "haritt.com",
    "http": 200,
-   "ssl_days": 32,
-   "domain_days": 307,
+   "ssl_days": 30,
+   "domain_days": 305,
    "domain_date": "2027-10-07T09:02:59+00:00",
    "domain_start": "2026-10-07T09:02:59Z",
    "registrar": "Spaceship, Inc."
@@ -143,8 +143,8 @@
   {
    "host": "thehvverse.com",
    "http": 200,
-   "ssl_days": 44,
-   "domain_days": 318,
+   "ssl_days": 43,
+   "domain_days": 317,
    "domain_date": "2027-10-18T16:36:38+00:00",
    "domain_start": "2026-10-18T16:36:38Z",
    "registrar": "Spaceship, Inc."
@@ -152,17 +152,17 @@
   {
    "host": "developers.haritt.com",
    "http": 200,
-   "ssl_days": 37
+   "ssl_days": 35
   },
   {
    "host": "workspace.developers.haritt.com",
    "http": 200,
-   "ssl_days": 58
+   "ssl_days": 57
   },
   {
    "host": "portal.developers.haritt.com",
    "http": 200,
-   "ssl_days": 60
+   "ssl_days": 59
   }
  ],
  "scripts": [
@@ -197,8 +197,8 @@
  "dmarc": [
   {
    "domain": "haritt.com",
-   "policy": "none",
-   "pct": "100"
+   "policy": "quarantine",
+   "pct": "25"
   },
   {
    "domain": "thehvverse.com",

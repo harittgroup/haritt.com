@@ -1,5 +1,5 @@
 {
- "updated_ist": "04 Dec 2026, 09:05 AM IST",
+ "updated_ist": "05 Dec 2026, 04:42 PM IST",
  "domains": [
   {
    "name": "thehvverse.com",
@@ -17,6 +17,34 @@
   }
  },
  "recent": [
+  {
+   "t": "04 Dec, 03:56 PM",
+   "from": "forward@haritt.com",
+   "to": "h***@gmail.com",
+   "n": 1,
+   "s": "delivered"
+  },
+  {
+   "t": "04 Dec, 03:50 PM",
+   "from": "forward@haritt.com",
+   "to": "h***@gmail.com",
+   "n": 1,
+   "s": "delivered"
+  },
+  {
+   "t": "04 Dec, 01:45 PM",
+   "from": "forward@haritt.com",
+   "to": "h***@gmail.com",
+   "n": 1,
+   "s": "delivered"
+  },
+  {
+   "t": "04 Dec, 09:44 AM",
+   "from": "team@haritt.com",
+   "to": "h***@gmail.com",
+   "n": 1,
+   "s": "delivered"
+  },
   {
    "t": "02 Dec, 04:30 PM",
    "from": "forward@haritt.com",
@@ -406,34 +434,6 @@
    "t": "27 Nov, 12:15 AM",
    "from": "security@haritt.com",
    "to": "s***@haritt.com",
-   "n": 1,
-   "s": "delivered"
-  },
-  {
-   "t": "27 Nov, 12:11 AM",
-   "from": "forward@haritt.com",
-   "to": "h***@gmail.com",
-   "n": 1,
-   "s": "delivered"
-  },
-  {
-   "t": "27 Nov, 12:11 AM",
-   "from": "security@haritt.com",
-   "to": "h***@haritt.com",
-   "n": 1,
-   "s": "delivered"
-  },
-  {
-   "t": "26 Nov, 06:32 PM",
-   "from": "forward@haritt.com",
-   "to": "h***@gmail.com",
-   "n": 1,
-   "s": "delivered"
-  },
-  {
-   "t": "26 Nov, 06:32 PM",
-   "from": "alerts@haritt.com",
-   "to": "h***@haritt.com",
    "n": 1,
    "s": "delivered"
   }
