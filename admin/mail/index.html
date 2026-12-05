@@ -85,8 +85,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.ap .sd{display:none}ht
 #tm .kd{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;margin:-4px 0 16px}#tm .kd>div{padding:12px 16px;font-size:13.5px}#tm .kd>div+div{border-left:1px solid var(--line)}#tm .kd b{font-size:14px;margin-left:6px}#tm .kd b a{color:inherit;text-decoration:underline;text-underline-offset:3px}#tm .kd small{display:block;color:var(--soft);font-size:12.5px;margin-top:4px}#tm .kt{display:inline-flex;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px}#tm .kt.t1{background:var(--accbg);color:var(--accent)}#tm .kt.t2{background:rgba(120,110,100,.12);color:var(--soft)}html.adm-dark #tm .kt.t2{background:rgba(255,255,255,.08)}#tm .mr .tg2{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:6px;margin-right:6px;background:var(--sb);color:var(--faint);vertical-align:1px}@media(max-width:640px){#tm .kd{grid-template-columns:1fr}#tm .kd>div+div{border-left:0;border-top:1px solid var(--line)}}
 #tm{margin-bottom:4px}#tm .xtabs{margin:18px 0 14px}#tm .xtab{font-family:inherit}
 #tm .kd b{font-family:inherit!important}
-.tp[hidden]{display:none!important}.tp{animation:xpUp .4s var(--ease,cubic-bezier(.2,.8,.2,1)) both}
-.tp .tf{display:block;width:100%;border:0;background:transparent;border-radius:16px;min-height:420px}
+.tp[hidden]{display:none!important}.tp:not(:has(.tf)){animation:tpIn .35s ease both}@keyframes tpIn{from{opacity:0}to{opacity:1}}
+.tp .tf{display:block;width:100%;border:0;background:transparent;min-height:420px;overflow:hidden}.tp .tf.ov{position:fixed;top:0;bottom:0;height:100vh!important;z-index:1600}
 .iv .tg2{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:6px;margin-right:6px;background:var(--sb,#F1EEE9);color:var(--faint);vertical-align:1px}
 body.tm-full #tm .xs,body.tm-full #tm .xtt p{display:none}body.tm-full #tm .xhd{padding-bottom:20px}body.tm-full #tm .kd{display:none}#tm .kd{padding:0}#app{padding-top:26px}@media(max-width:640px){#app{padding-top:14px}}
 @media(max-width:720px){body.tm-full #tm .xhd{padding-bottom:14px}}
@@ -300,7 +300,15 @@ body.tm-full #tm .xs,body.tm-full #tm .xtt p{display:none}body.tm-full #tm .xhd{
   }
   (function () {
     var tabs = $("tmTabs"), P = ["write", "sent", "addresses", "automatic"];
-    function fit() { document.querySelectorAll(".tp:not([hidden]) .tf").forEach(function (f) { var t = f.getBoundingClientRect().top + scrollY; f.style.height = Math.max(420, innerHeight - (t - scrollY < 0 ? 0 : t - scrollY) - 16) + "px"; }); }
+    function fit() { document.querySelectorAll(".tp:not([hidden]) .tf").forEach(function (f) { var d; try { d = f.contentDocument; } catch (e) {} if (!d || !d.body || f.classList.contains("ov")) return; var h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight); if (Math.abs(h - f.offsetHeight) > 2) f.style.height = Math.max(420, h) + "px"; }); }
+    /* the embedded page grows to its full height, so only the main page scrolls; when it opens a panel, the frame covers the screen for that panel */
+    function watch(f) { var d; try { d = f.contentDocument; } catch (e) {} if (!d || !d.documentElement || f._w) return; f._w = 1;
+      var st = d.createElement("style"); st.textContent = "html,body{overflow:hidden!important;height:auto!important}html.tm-ov,html.tm-ov body{overflow:auto!important}"; d.head.appendChild(st);
+      var lock = function () { var cs = f.contentWindow.getComputedStyle(d.body), on = !!d.querySelector(".sv.on,.sv-bg.on,.lb.on,dialog[open],.modal.on,.ov.on,.pn.on,.mpv.on,.dr.on,[aria-modal=true]:not([hidden])") || d.body.style.overflow === "hidden" || d.documentElement.style.overflow === "hidden";
+        if (on && !f.classList.contains("ov")) { var rc = f.getBoundingClientRect(), top = rc.top; f._h = f.style.height; f.style.left = rc.left + "px"; f.style.width = rc.width + "px"; f.classList.add("ov"); d.documentElement.classList.add("tm-ov"); document.documentElement.style.overflow = "hidden"; d.documentElement.style.paddingTop = Math.max(0, top) + "px"; f.contentWindow.scrollTo(0, Math.max(0, -top)); f._top = top; }
+        else if (!on && f.classList.contains("ov")) { f.classList.remove("ov"); f.style.left = ""; f.style.width = ""; d.documentElement.classList.remove("tm-ov"); d.documentElement.style.paddingTop = ""; f.contentWindow.scrollTo(0, 0); document.documentElement.style.overflow = ""; fit(); } };
+      new MutationObserver(function () { lock(); fit(); }).observe(d.documentElement, { attributes: true, childList: true, subtree: true });
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(d.body); }
     function set(p, noScroll) { if (P.indexOf(p) < 0) p = "write"; tabs.querySelectorAll(".xtab").forEach(function (b) { b.classList.toggle("on", b.dataset.p === p); });
       document.querySelectorAll(".tp").forEach(function (x) { x.hidden = x.dataset.p !== p; });
       var f = document.querySelector('.tp[data-p="' + p + '"] .tf'); document.body.classList.toggle("tm-full", !!f);
@@ -312,7 +320,7 @@ body.tm-full #tm .xs,body.tm-full #tm .xtt p{display:none}body.tm-full #tm .xhd{
     addEventListener("hashchange", fromHash); addEventListener("popstate", fromHash); addEventListener("resize", fit);
     document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="/admin/mail/#"]'); if (!a) return; setTimeout(fromHash, 0); }, true);
     var dk = function () { var d = document.documentElement.classList.contains("adm-dark"); document.querySelectorAll(".tf").forEach(function (f) { try { f.contentDocument.documentElement.classList.toggle("adm-dark", d); } catch (e) {} }); };
-    new MutationObserver(dk).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); document.querySelectorAll(".tf").forEach(function (f) { f.addEventListener("load", function () { dk(); fit(); }); });
+    new MutationObserver(dk).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); document.querySelectorAll(".tf").forEach(function (f) { f.setAttribute("scrolling", "no"); f.addEventListener("load", function () { dk(); watch(f); fit(); setTimeout(fit, 600); }); });
     fromHash();
   })();
   window.__loadInv = loadSent;
