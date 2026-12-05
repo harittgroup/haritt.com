@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T18:12:40.978701Z",
+ "updated": "2026-12-05T19:38:58.733548Z",
  "sites": {
   "haritt.com": {
    "reindexed": 0,
@@ -108,7 +108,7 @@
     {
      "u": "https://haritt.com/playbooks/category/career/",
      "v": "NEUTRAL",
-     "c": "Discovered - currently not indexed",
+     "c": "URL is unknown to Google",
      "t": "",
      "f": "PAGE_FETCH_STATE_UNSPECIFIED",
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
