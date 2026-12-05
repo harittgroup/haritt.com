@@ -56,7 +56,7 @@ html.dk .mail{background:#1A1816;border-color:#2A2623;color:#EDE8E1}
 <div class="f"><b>To</b><input id="to" value="yash.khandelwal@haritt.com"></div><div class="seg" id="sgm"><button type="button" class="on" data-k="team">Team member</button><button type="button" data-k="out">Outside person</button></div>
 <div class="f"><b>Subject</b><input id="sj" value="Your trial review on Friday"></div>
 <div class="f"><b>Message</b><textarea id="ms">Your 10-day trial review is on Friday at 5 PM. Please keep your work notes ready.</textarea></div>
-<div class="f"><b>CC <span style="font-weight:400;color:var(--faint)">tap to add or remove</span></b><div class="ccl" id="ccc"></div></div>
+<div class="f"><b>CC <span style="font-weight:400;color:var(--faint)">every team member shows here automatically · tap to choose</span></b><div class="ccl" id="ccc"></div></div>
 <div class="f"><b>Other CC <span style="font-weight:400;color:var(--faint)">any email, comma separated</span></b><input id="ccx" placeholder="name@company.com"></div>
 <div class="sb" id="ccl" style="margin:-4px 0 12px"></div>
 <button class="btn" type="button">Send email</button>
@@ -77,10 +77,8 @@ html.dk .mail{background:#1A1816;border-color:#2A2623;color:#EDE8E1}
 
 <div class="card" style="margin-top:16px"><h2>Inbox, not Spam</h2><div class="sb" style="margin:2px 0 10px">Done automatically on every mail, stricter for outside people. No setup.</div>
 <ul class="chk"><li>Sent through our verified haritt.com domain (SPF, DKIM, DMARC all pass)</li><li>Plain-text copy inside every mail</li><li>Replies go straight to the sender's own ID</li><li id="o1">Outside people: no open tracking, no tracked links</li><li id="o2">Outside people: only one small logo, no other images</li><li id="o3">Warning before send if subject is ALL CAPS or has sales words like "free", "offer", "!!!"</li><li id="o4">Max 25 new outside people per day, so our domain stays trusted</li></ul></div>
-<div class="card" style="margin-top:16px"><h2>Who can send as others</h2><div class="sb" style="margin:2px 0 4px">Set on the Team page. Everyone else can still send only from their own ID.</div>
-<div class="who"><div><span class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></span>Owner<span class="sb" style="margin-left:auto">Always</span></div>
-<div><span class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>Pulkit Soni · Full access<span class="tg on" onclick="this.classList.toggle('on')"></span></div>
-<div><span class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>Simran Jain · HR<span class="tg" onclick="this.classList.toggle('on')"></span></div></div>
+<div class="card" style="margin-top:16px"><h2>Who can send as others</h2><div class="sb" style="margin:2px 0 10px">Fixed rule. No switch, nobody else can turn it on.</div>
+<ul class="chk"><li>Only the Owner (Harsh's admin login) can send from anyone's ID</li><li>Every other person can send only from their own @haritt.com ID</li><li>Server checks this on every send, not just the screen</li></ul></div>
 </div>
 </div></div>
 </div>
@@ -88,7 +86,7 @@ html.dk .mail{background:#1A1816;border-color:#2A2623;color:#EDE8E1}
 var LOGO='/mail/haritt-3d-120.png',PI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>';
 var S=[{g:'Company addresses',id:'team',n:'Haritt Group',t:'',e:'team@haritt.com',sg:'Team Haritt Group'},{g:'Company addresses',id:'hr',n:'HR desk',t:'',e:'hr@haritt.com',sg:'HR · Haritt Group'},
 {g:'Team members',id:'harsh',n:'Harsh Goyal',t:'Founder & CMO',e:'harsh.goyal@haritt.com',me:1},{g:'Team members',id:'simran',n:'Simran Jain',t:'HR Executive',e:'simran.jain@haritt.com'},{g:'Team members',id:'pulkit',n:'Pulkit Soni',t:'Co-founder',e:'pulkit.soni@haritt.com'},{g:'Team members',id:'sanil',n:'Sanil Bhoir',t:'Developer',e:'sanil.bhoir@haritt.com'}];
-var CCS=[['harsh.goyal@haritt.com','Harsh Goyal'],['pulkit.soni@haritt.com','Pulkit Soni'],['simran.jain@haritt.com','Simran Jain'],['hr@haritt.com','HR desk'],['team@haritt.com','Team']],ccOn={'harsh.goyal@haritt.com':1,'pulkit.soni@haritt.com':1},lastMode='team';
+var CCS=[['harsh.goyal@haritt.com','Harsh Goyal'],['pulkit.soni@haritt.com','Pulkit Soni'],['simran.jain@haritt.com','Simran Jain'],['sanil.bhoir@haritt.com','Sanil Bhoir'],['yash.khandelwal@haritt.com','Yash Khandelwal'],['hr@haritt.com','HR desk'],['team@haritt.com','Team']],ccOn={'harsh.goyal@haritt.com':1,'pulkit.soni@haritt.com':1},lastMode='team';
 var mode='team',cur='simran',pk=document.getElementById('pk');
 function row(s,tag){var co=!s.t;return'<span class="av">'+(co?'<img src="'+LOGO+'" alt="">':PI)+'</span><span><div class="nm">'+s.n+(s.me?' <span class="sb">(you)</span>':'')+'</div><div class="sb">'+(s.t?s.t+' · ':'')+s.e+'</div></span>'+(tag||'')}
 function draw(){var s=S.filter(function(x){return x.id===cur})[0],g='',h='';
@@ -99,7 +97,7 @@ var other=s.t&&!s.me;document.getElementById('nt').hidden=!other;document.getEle
 if(other){document.getElementById('ntx').innerHTML='You are sending as <b>'+s.n+'</b>. It goes from '+s.e+' with '+s.n.split(' ')[0]+'\'s signature, and the log shows you sent it.';document.getElementById('cpn').textContent=s.n.split(' ')[0]}
 var hd=document.getElementById('hd'),sg=document.getElementById('sg');hd.classList.remove('fade');sg.classList.remove('fade');void hd.offsetWidth;hd.classList.add('fade');sg.classList.add('fade');
 var out=mode==='out',to=out?'rahul@sharmatraders.in':'yash.khandelwal@haritt.com',nmx=out?'Rahul Sharma':'Yash Khandelwal';document.getElementById('to').value=to;document.getElementById('sj').value=out?'Next steps after our call':'Your trial review on Friday';document.getElementById('ms').value=out?'Thank you for your time on the call today. As discussed, I am sharing the next steps below. Please reply to this email if you have any questions.':'Your 10-day trial review is on Friday at 5 PM. Please keep your work notes ready.';if(mode!==lastMode){ccOn=out?{}:{'harsh.goyal@haritt.com':1,'pulkit.soni@haritt.com':1};lastMode=mode}document.getElementById('ccl').textContent=out?'Outside people: no CC is added by default. Tick anyone you want.':'Team mails: Harsh and Pulkit are ticked by default. Untick if not needed.';
-document.getElementById('ccc').innerHTML=CCS.map(function(c){var me=c[0]===s.e;return '<span class="cc'+(me?' dis':ccOn[c[0]]?' on':'')+'" data-e="'+c[0]+'" title="'+(me?'This is the sender':c[0])+'"><i></i>'+c[1]+'</span>'}).join('');
+document.getElementById('ccc').innerHTML=CCS.map(function(c){var me=c[0]===s.e||c[0]===document.getElementById('to').value;return '<span class="cc'+(me?' dis':ccOn[c[0]]?' on':'')+'" data-e="'+c[0]+'" title="'+(me?'This is the sender':c[0])+'"><i></i>'+c[1]+'</span>'}).join('');
 var ccList=CCS.filter(function(c){return ccOn[c[0]]&&c[0]!==s.e}).map(function(c){return c[0]}),xx=document.getElementById('ccx').value.trim();if(xx)ccList=ccList.concat(xx.split(/[ ,;]+/).filter(String));document.getElementById('lb').style.display=out?'none':'';
 document.getElementById('bd').innerHTML='<p>Hi '+nmx+',</p><p>'+(out?'Thank you for your time on the call today. As discussed, I am sharing the next steps below. Please reply to this email if you have any questions.':'Your 10-day trial review is on Friday at 5 PM. Please keep your work notes ready.')+'</p>';
 hd.innerHTML='<b>From</b> '+(s.t?s.n+' | Haritt Group':s.n)+' &lt;'+s.e+'&gt;<br><b>To</b> '+to+(ccList.length?'<br><b>CC</b> '+ccList.join(', '):'');
