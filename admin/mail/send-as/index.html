@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Send as a team member · preview</title>
+<style>
+:root{--ink:#1D1B1C;--soft:#625D5E;--faint:#8F8889;--line:#E6E1DE;--bg:#F7F6F2;--card:#fff;--acc:#A70D22;--accbg:#F9E9EB;--ok:#16794C;--okbg:#E7F7EE;--warn:#8A5A00;--warnbg:#FFF3D6;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;color-scheme:light}
+html.dk{--ink:#ECEEF1;--soft:#A3A9B5;--faint:#7C8390;--line:#262A31;--bg:#0E0F12;--card:#16181D;--acc:#E08A91;--accbg:#2A1D20;--ok:#3DD598;--okbg:#10261E;--warn:#F5B63D;--warnbg:#2A2210;color-scheme:dark}
+@font-face{font-family:HVSora;src:url(https://thehvverse.com/media/fonts/Sora-SemiBold.ttf) format("truetype");font-weight:600 700;font-display:swap}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 var(--font);color:var(--ink);background:var(--bg);transition:background .25s,color .25s}
+h1,h2,h3{font-family:HVSora,var(--font);letter-spacing:-.02em;margin:0}h1{font-size:26px}h2{font-size:18px}
+.wrap{width:min(1080px,100% - 32px);margin:0 auto;padding:28px 0 100px}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);background:var(--accbg);border-radius:99px;padding:3px 10px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 16px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;font-weight:600;cursor:pointer;font:inherit;font-weight:600}
+html.dk .btn{color:#0E0F12}html.dk .btn.ghost{color:var(--ink)}.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}.btn.sm{min-height:30px;padding:4px 11px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:background .25s,border-color .25s}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:860px){.g{grid-template-columns:1fr}}
+.f{display:grid;gap:4px;margin-bottom:12px}.f>b{font-size:12px;font-weight:600;color:var(--soft)}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:8px 11px;font:inherit;min-height:38px;outline:0}textarea{min-height:90px;resize:vertical}
+.pick{position:relative}.pbtn{width:100%;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px 11px;cursor:pointer;text-align:left;font:inherit}
+.pbtn:hover,.pick.open .pbtn{border-color:var(--acc)}.pbtn .cv{margin-left:auto;transition:transform .2s}.pick.open .cv{transform:rotate(180deg)}
+.av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--acc)}.av img{width:30px;height:30px;border-radius:50%}
+.nm{font-weight:600;line-height:1.25}.sb{font-size:12.5px;color:var(--faint);line-height:1.3}
+.menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.14);padding:6px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:.18s}
+.pick.open .menu{opacity:1;transform:none;pointer-events:auto}
+.gl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:8px 10px 4px}
+.opt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;cursor:pointer}.opt:hover{background:var(--bg)}.opt.on{background:var(--accbg)}
+.opt .st{margin-left:auto;font-size:11.5px;font-weight:600;border-radius:99px;padding:1px 8px;white-space:nowrap}.st.ok{background:var(--okbg);color:var(--ok)}.st.no{background:var(--warnbg);color:var(--warn)}
+.note{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:11px 13px;font-size:13px;background:var(--warnbg);color:var(--warn);margin:0 0 12px;transition:.2s}.note[hidden]{display:none}.note svg{flex:none;margin-top:1px}
+.ck{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--soft);margin:2px 0 10px}.ck input{width:16px;height:16px;min-height:0;accent-color:var(--acc)}
+/* mail preview: fixed Haritt Group design */
+.mail{background:#fff;border:1px solid #E7E1DA;border-radius:14px;overflow:hidden;color:#2B2724;font:14.5px/1.65 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html.dk .mail{background:#1A1816;border-color:#2A2623;color:#EDE8E1}
+.mh{background:#8B0D0D;display:flex;align-items:center;gap:10px;padding:14px 18px;color:#fff}.mh img{width:30px;height:30px;border-radius:50%}.mh b{font-size:12px;letter-spacing:.26em}.mh .lb{margin-left:auto;font-size:11px;font-weight:600;background:rgba(255,255,255,.18);border-radius:99px;padding:2px 10px}
+.mb{padding:20px 22px}.mb p{margin:0 0 12px}
+.sig{display:flex;gap:12px;align-items:center;margin-top:20px}.sig img{width:40px;height:40px;border-radius:50%}.sig>div{border-left:2px solid #8B0D0D;padding-left:12px}
+.sig .n{font-weight:700;color:#17140F}html.dk .sig .n{color:#F4F1EC}.sig .r{font-size:13px;color:#8F877C}.sig a{font-size:13px;color:#8B0D0D;font-weight:600;text-decoration:none}html.dk .sig a{color:#F0A0A0}
+.mf{border-top:1px solid #EFE9E2;padding:14px 22px;font-size:12px;color:#A39A8F;line-height:1.6}html.dk .mf{border-color:#2A2623;color:#7E776E}
+.hdr{font-size:12.5px;color:var(--soft);margin:0 0 10px;line-height:1.7}.hdr b{color:var(--ink)}
+.log .iv{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.log .iv:first-child{border-top:0}
+.by{display:inline-block;font-size:11.5px;font-weight:600;color:var(--acc);background:var(--accbg);border-radius:99px;padding:1px 8px;margin-left:4px}
+.who{display:grid;gap:8px;margin-top:8px}.who div{display:flex;gap:10px;align-items:center;font-size:13.5px}
+.tg{position:relative;width:38px;height:22px;border-radius:99px;background:var(--line);flex:none;margin-left:auto;cursor:pointer;transition:.2s}.tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}.tg.on{background:var(--acc)}.tg.on::after{left:19px}
+.fade{animation:fd .3s ease}@keyframes fd{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}
+.q{margin-top:16px}.q li{margin:0 0 6px}
+</style></head><body>
+<div class="wrap">
+<div class="top"><div><span class="tag">Preview · not live</span><h1 style="margin-top:8px">Send as a team member</h1><div class="sb" style="font-size:14px;margin-top:4px">Admin → Send email. Pick a person in "Send from"; the mail goes from their @haritt.com ID with their own name and title.</div></div>
+<button class="btn ghost sm" id="th" type="button">Dark mode</button></div>
+
+<div class="g">
+<div class="card">
+<h2>New email</h2><div class="sb" style="margin:2px 0 14px">Same form as today. Only "Send from" is new.</div>
+<div class="f"><b>Send from</b>
+<div class="pick" id="pk"><button class="pbtn" id="pb" type="button"></button>
+<div class="menu" id="mn"></div></div></div>
+<div class="note" id="nt" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span id="ntx"></span></div>
+<label class="ck" id="cpw" hidden><input type="checkbox" checked><span>Send <span id="cpn"></span> a copy</span></label>
+<div class="f"><b>To</b><input value="yash.khandelwal@haritt.com"></div>
+<div class="f"><b>Subject</b><input value="Your trial review on Friday"></div>
+<div class="f"><b>Message</b><textarea>Your 10-day trial review is on Friday at 5 PM. Please keep your work notes ready.</textarea></div>
+<div class="sb" style="margin:-4px 0 12px">CC: Harsh Goyal, Pulkit Soni (as today)</div>
+<button class="btn" type="button">Send email</button>
+</div>
+
+<div>
+<div class="card"><h2>What they receive</h2><div class="sb" style="margin:2px 0 12px">One mail, real From / To / CC. Footer stays the fixed company footer.</div>
+<div class="hdr fade" id="hd"></div>
+<div class="mail"><div class="mh"><img src="/mail/haritt-3d-120.png" alt=""><b>HARITT GROUP</b><span class="lb">Official email</span></div>
+<div class="mb"><p>Hi Yash Khandelwal,</p><p>Your 10-day trial review is on Friday at 5 PM. Please keep your work notes ready.</p>
+<div class="sig fade" id="sg"></div></div>
+<div class="mf">Haritt Group · haritt.com<br>Behind Shiva Talkies, Sahyog Nagar, Bharatpur, Rajasthan 321001<br>Jaipur · Bharatpur</div></div></div>
+
+<div class="card log" style="margin-top:16px"><h2>All sent emails</h2><div class="sb" style="margin:2px 0 8px">Every "send as" is logged with who really sent it.</div>
+<div class="iv"><div style="flex:1"><b>Your trial review on Friday</b><div class="sb">From Simran Jain · simran.jain@haritt.com <span class="by">Sent by Harsh Goyal</span></div><div class="sb">To yash.khandelwal@haritt.com · 5 Dec, 11:05 PM</div></div></div>
+<div class="iv"><div style="flex:1"><b>Team update</b><div class="sb">From Haritt Group · team@haritt.com</div><div class="sb">To team@haritt.com · 4 Dec, 6:40 PM</div></div></div>
+</div>
+
+<div class="card" style="margin-top:16px"><h2>Who can send as others</h2><div class="sb" style="margin:2px 0 4px">Set on the Team page. Everyone else can still send only from their own ID.</div>
+<div class="who"><div><span class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></span>Owner<span class="sb" style="margin-left:auto">Always</span></div>
+<div><span class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>Pulkit Soni · Full access<span class="tg on" onclick="this.classList.toggle('on')"></span></div>
+<div><span class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>Simran Jain · HR<span class="tg" onclick="this.classList.toggle('on')"></span></div></div>
+</div>
+</div></div>
+</div>
+<script>
+var LOGO='/mail/haritt-3d-120.png',PI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>';
+var S=[{g:'Company addresses',id:'team',n:'Haritt Group',t:'',e:'team@haritt.com',sg:'Team Haritt Group'},{g:'Company addresses',id:'hr',n:'HR desk',t:'',e:'hr@haritt.com',sg:'HR · Haritt Group'},
+{g:'Team members',id:'harsh',n:'Harsh Goyal',t:'Founder & CMO',e:'harsh.goyal@haritt.com',me:1},{g:'Team members',id:'simran',n:'Simran Jain',t:'HR Executive',e:'simran.jain@haritt.com'},{g:'Team members',id:'pulkit',n:'Pulkit Soni',t:'Co-founder',e:'pulkit.soni@haritt.com'},{g:'Team members',id:'sanil',n:'Sanil Bhoir',t:'Developer',e:'sanil.bhoir@haritt.com'}];
+var cur='simran',pk=document.getElementById('pk');
+function row(s,tag){var co=!s.t;return'<span class="av">'+(co?'<img src="'+LOGO+'" alt="">':PI)+'</span><span><div class="nm">'+s.n+(s.me?' <span class="sb">(you)</span>':'')+'</div><div class="sb">'+(s.t?s.t+' · ':'')+s.e+'</div></span>'+(tag||'')}
+function draw(){var s=S.filter(function(x){return x.id===cur})[0],g='',h='';
+document.getElementById('pb').innerHTML=row(s,'<svg class="cv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>');
+S.forEach(function(x){if(x.g!==g){g=x.g;h+='<div class="gl">'+g+'</div>'}h+='<div class="opt'+(x.id===cur?' on':'')+'" data-id="'+x.id+'">'+row(x)+'</div>'});
+document.getElementById('mn').innerHTML=h;
+var other=s.t&&!s.me;document.getElementById('nt').hidden=!other;document.getElementById('cpw').hidden=!other;
+if(other){document.getElementById('ntx').innerHTML='You are sending as <b>'+s.n+'</b>. It goes from '+s.e+' with '+s.n.split(' ')[0]+'\'s signature, and the log shows you sent it.';document.getElementById('cpn').textContent=s.n.split(' ')[0]}
+var hd=document.getElementById('hd'),sg=document.getElementById('sg');hd.classList.remove('fade');sg.classList.remove('fade');void hd.offsetWidth;hd.classList.add('fade');sg.classList.add('fade');
+hd.innerHTML='<b>From</b> '+(s.t?s.n+' | Haritt Group':s.n)+' &lt;'+s.e+'&gt;<br><b>To</b> yash.khandelwal@haritt.com<br><b>CC</b> harsh.goyal@haritt.com, pulkit.soni@haritt.com';
+sg.innerHTML='<img src="'+LOGO+'" alt=""><div><div class="n">'+(s.t?s.n:s.sg)+'</div><div class="r">'+(s.t?s.t+' · Haritt Group':s.e)+'</div>'+(s.t?'<div class="r">'+s.e+'</div>':'')+'<a href="https://haritt.com">haritt.com</a></div>'}
+document.getElementById('pb').onclick=function(e){e.stopPropagation();pk.classList.toggle('open')};
+document.getElementById('mn').onclick=function(e){var o=e.target.closest('.opt');if(o){cur=o.dataset.id;pk.classList.remove('open');draw()}};
+document.addEventListener('click',function(){pk.classList.remove('open')});
+document.getElementById('th').onclick=function(){var d=document.documentElement.classList.toggle('dk');this.textContent=d?'Light mode':'Dark mode'};
+if(matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.classList.add('dk');document.getElementById('th').textContent='Light mode'}
+draw();
+</script></body></html>
