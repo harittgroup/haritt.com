@@ -3,6 +3,7 @@
  * Sits in front of the "Haritt Group – Joining e-sign" Apps Script so the slow parts feel instant:
  *  - sign codes are sent and checked here (about 0.3 s instead of 2-6 s)
  *  - open positions are cached here for 5 minutes
+ *  - admin reads are answered from this edge at once and refreshed in the background
  *  - everything else is passed to the Apps Script unchanged
  * Settings (Worker > Settings > Variables and Secrets):
  *  SCRIPT_URL  (text)   the Apps Script web app URL (…/exec)
@@ -80,6 +81,18 @@ export default {
       if (edge && b.action === "otp_check" && b.ot) return await otpCheck(env, b);
       if (b.action === "pos_save" || b.action === "pos_del") ctx.waitUntil(cdel("pos"));
       if (/^addr_/.test(String(b.action))) return new Response(await script(env, JSON.stringify(Object.assign({}, b, { cf_token: env.CF_TOKEN || "", cf_account: env.CF_ACCOUNT || "", resend_full: env.RESEND_FULL_KEY || "" }))), { headers: { "Content-Type": "application/json", ...CORS } });   // Cloudflare token lives here (set by the deploy workflow), never in the browser
+      /* admin reads: answer at once from this edge (last answer for this sign-in, at most 10 min old) and refresh it in the background.
+         Any admin change (a write) starts a new version, so the next read is always fresh. */
+      if (b.sess && b.action !== "admin_login") {
+        const sk = "s:" + await hmac(env.EDGE_SECRET || "swr", String(b.sess)), ver = (await cget(sk + ":v")) || 0;
+        if (/^(compose_from|mails_list|apps_list|list|pos_list|mail_view|gmail_pending)$/.test(String(b.action))) {
+          const key = sk + ":" + ver + ":" + await hmac("swr", raw), hit = await cget(key);
+          const fresh = async () => { const t = await script(env, raw); try { const p = JSON.parse(t); if (p && p.ok) await cput(key, { at: Date.now(), t }, 900); } catch (e) {} return t; };
+          if (hit && Date.now() - hit.at < 600e3) { if (Date.now() - hit.at > 15e3) ctx.waitUntil(fresh().catch(() => {})); return new Response(hit.t, { headers: { "Content-Type": "application/json", "X-Edge": "cached", ...CORS } }); }
+          return new Response(await fresh(), { headers: { "Content-Type": "application/json", ...CORS } });
+        }
+        if (!/^(verify|build|__reload|edge_info|positions)$/.test(String(b.action))) ctx.waitUntil(cput(sk + ":v", ver + 1, 86400));
+      }
       const t = await script(env, raw);
       if (edge && b.action === "view" && okId(b.id) && b.t) ctx.waitUntil(info(env, b.id, String(b.t)));   // warm the email lookup so "Send code" is instant
       return new Response(t, { headers: { "Content-Type": "application/json", ...CORS } });
