@@ -326,10 +326,25 @@ html:has(.pv.on){overflow:hidden}
   $("mlRl").onclick = loadSent;
   $("mlList").onclick = async function (ev) {
     var t = ev.target.closest("[data-iv]"); if (!t) return; var v = ML.rows.filter(function (x) { return x.id === t.dataset.iv; })[0] || {};
-    t.classList.add("ld"); var r = await admin("mail_view", { id: t.dataset.iv }); t.classList.remove("ld");
-    if (!r.ok || !r.html) { toast(r.error === "gone" ? "This email is too old to show. Only the details are kept." : "Couldn't open this email.", true); return; }
-    $("ivPvS").textContent = v.subject || ""; $("ivPvM").textContent = "From " + (v.from || "") + " · To " + (v.to || "") + (v.cc ? (v.cs ? " · Own copy to " : " · CC ") + v.cc : "") + " · " + fmt(v.at); $("ivPvF").srcdoc = r.html; $("ivPv").hidden = false; requestAnimationFrame(function () { $("ivPv").classList.add("on"); });
+    $("ivPvS").textContent = v.subject || ""; $("ivPvM").textContent = "From " + (v.from || "") + " · To " + (v.to || "") + (v.cc ? (v.cs ? " · Own copy to " : " · CC ") + v.cc : "") + " · " + fmt(v.at);
+    var dk = document.documentElement.classList.contains("adm-dark");
+    $("ivPvF").srcdoc = "<body style='margin:0;display:grid;place-items:center;height:90vh;font:14px -apple-system,Segoe UI,Arial,sans-serif;color:" + (dk ? "#8B909B" : "#8F877C") + ";background:transparent'>Opening the email…</body>";
+    $("ivPv").hidden = false; requestAnimationFrame(function () { $("ivPv").classList.add("on"); });
+    var id = t.dataset.iv, r = await mlHtml(v);
+    if (id !== ML.open) return;
+    if (!r.ok || !r.html) { $("ivPvF").srcdoc = "<body style='margin:0;display:grid;place-items:center;height:90vh;font:14px -apple-system,Segoe UI,Arial,sans-serif;color:#8F877C;text-align:center;padding:20px'>" + (r.error === "gone" ? "This email is too old to show. Only the details are kept." : "Couldn't open this email. Try again.") + "</body>"; return; }
+    $("ivPvF").srcdoc = r.html;
   };
+  ML.h = {};
+  function mlHtml(v) {   /* fast path: the mail worker reads it from Resend (about 0.3 s); else the Apps Script log. Kept for this visit. */
+    ML.open = v.id; if (ML.h[v.id]) return ML.h[v.id];
+    var p = (async function () {
+      if (v.rid) { try { var tk = window.__HV_TEST_ADMIN ? "t" : await (await S.ready).getIdToken(); var q = await (await fetch("https://haritt-inbox.harittgroup.workers.dev", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ idToken: tk, action: "mail_html", rid: v.rid }) })).json(); if (q && q.ok && q.html) return q; } catch (e) {} }
+      var r = await admin("mail_view", { id: v.id }); return r;
+    })();
+    ML.h[v.id] = p; p.then(function (r) { if (!r || !r.ok) delete ML.h[v.id]; }); return p;
+  }
+  $("mlList").addEventListener("pointerover", function (ev) { var t = ev.target.closest("[data-iv]"); if (!t || t._pf) return; t._pf = 1; var v = ML.rows.filter(function (x) { return x.id === t.dataset.iv; })[0]; if (v && v.rid) { var o = ML.open; mlHtml(v); ML.open = o; } });
   $("ivPvX").onclick = function () { var p = $("ivPv"); p.classList.remove("on"); setTimeout(function () { p.hidden = true; $("ivPvF").srcdoc = ""; }, 280); };
   $("ivPv").onclick = function (ev) { if (ev.target === this) $("ivPvX").onclick(); };
   /* Gmail Sent: mails from your own ID are copied into your own Gmail "Sent" folder (Gmail API insert with your Google sign-in; the token lasts about an hour, kept only in this tab). */

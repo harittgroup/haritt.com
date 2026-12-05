@@ -349,6 +349,15 @@ export default {
       }
       return json({ ok: true, run: null });
     }
+    if (b.action === "mail_html") {   /* one sent email's content for the Sent preview, straight from Resend (our open-tracking image removed, so opening it here never counts as "opened") */
+      const id = String(b.rid || ""); if (!/^[0-9a-f-]{20,60}$/i.test(id)) return json({ ok: false, error: "id" });
+      const ck = new Request("https://mailhtml.cache/" + id), hit = await caches.default.match(ck); if (hit) return json(await hit.json());
+      const r = await fetch("https://api.resend.com/emails/" + id, { headers: { Authorization: "Bearer " + env.RESEND } }); if (!r.ok) return json({ ok: false, error: "gone" });
+      const j = await r.json(); let h = j.html || (j.text ? "<pre style='white-space:pre-wrap;font:14px/1.6 -apple-system,Segoe UI,Arial'>" + esc(j.text) + "</pre>" : "");
+      if (!h) return json({ ok: false, error: "gone" });
+      h = h.replace(/<img[^>]*[?&]o=[^>]*>/gi, "");
+      const out = { ok: true, html: h }; await caches.default.put(ck, new Response(JSON.stringify(out), { headers: { "Cache-Control": "max-age=86400" } })); return json(out);
+    }
     if (b.action === "mails_rs") {   /* Team mail header + Sent list, straight from Resend (fast); the page adds the full log from Apps Script after */
       const ck = new Request("https://mailsrs.cache/v1"), hit = await caches.default.match(ck); if (hit) return json(await hit.json());
       let rows = [];
