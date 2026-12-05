@@ -114,6 +114,44 @@ async function adminTok(env, idToken) {
   await env.INBOX.put(kk, JSON.stringify(res || { ok: false }), { expirationTtl: res ? 3600 : 120 });
   return res;
 }
+/* ---- Email addresses list, read here at the edge (Cloudflare + Resend in parallel). Apps Script only keeps a small state (setup links, done marks), copied to KV when it changes. ---- */
+const ZONES = ["haritt.com", "thehvverse.com"], KEEP = ["developers@haritt.com", "join@haritt.com", "hr@haritt.com", "team@haritt.com", "verify@haritt.com", "support@thehvverse.com", "hello@haritt.com", "hello@thehvverse.com"];
+async function scriptCall(body) { const r = await fetch(SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), redirect: "follow" }); return JSON.parse(await r.text()); }
+async function addrState(env, ctx, b) {
+  const cur = await env.INBOX.get("addrst"); let o = null; try { o = cur ? JSON.parse(cur) : null; } catch (e) { o = null; }
+  const refresh = async () => {
+    let sess = String(b.sess || ""), s = sess ? await scriptCall({ action: "addr_state", sess }) : null;
+    if (!s || !s.ok) { const l = await scriptCall({ action: "admin_login", idToken: b.idToken }); if (!l || !l.sess) return o; s = await scriptCall({ action: "addr_state", sess: l.sess }); }
+    if (!s || !s.ok) return o;
+    const v = JSON.stringify({ inv: s.inv || {}, done: s.done || {}, pending: s.pending || [] }); if (v !== cur) await env.INBOX.put("addrst", v); return JSON.parse(v);
+  };
+  if (b.fresh || !o) { try { return (await refresh()) || {}; } catch (e) { return o || {}; } }
+  const lk = new Request("https://addrst.lock/1");   /* refresh in the background, at most every 2 minutes */
+  if (!(await caches.default.match(lk))) { await caches.default.put(lk, new Response("1", { headers: { "Cache-Control": "max-age=120" } })); ctx.waitUntil(refresh().catch(() => {})); }
+  return o;
+}
+async function addrList(env, ctx, adm, b) {
+  if (!env.CFTOKEN || !env.CFACC) return { ok: false, error: "cf_missing" };
+  const CF = "https://api.cloudflare.com/client/v4", H = { headers: { Authorization: "Bearer " + env.CFTOKEN } }, RK = { headers: { Authorization: "Bearer " + env.RESEND } };
+  const cfj = async p => { const j = await (await fetch(CF + p, H)).json(); if (!j.success) throw new Error("cf"); return j; };
+  const cfAll = async p => { let out = [], pg = 1; for (;;) { const j = await cfj(p + (p.includes("?") ? "&" : "?") + "per_page=50&page=" + pg); out = out.concat(j.result || []); const ri = j.result_info; if (!ri || pg >= (ri.total_pages || 1)) break; pg++; } return out; };
+  const zid = async n => { const k = new Request("https://cfz.cache/" + n), c = await caches.default.match(k); if (c) return c.text(); const j = await cfj("/zones?name=" + n), id = (j.result && j.result[0] && j.result[0].id) || ""; if (id) await caches.default.put(k, new Response(id, { headers: { "Cache-Control": "max-age=86400" } })); return id; };
+  const rj = u => fetch(u, RK).then(r => r.ok ? r.json() : { data: [] }).catch(() => ({ data: [] }));
+  let dests, zr, mails, keys, st;
+  try { [dests, zr, mails, keys, st] = await Promise.all([cfAll("/accounts/" + env.CFACC + "/email/routing/addresses"), Promise.all(ZONES.map(async z => ({ z, r: await cfAll("/zones/" + (await zid(z)) + "/email/routing/rules") }))), rj("https://api.resend.com/emails?limit=100"), rj("https://api.resend.com/api-keys?limit=100"), addrState(env, ctx, b)]); }
+  catch (e) { return { ok: false, error: "cf_denied" }; }
+  st = st || {}; const ver = {}; dests.forEach(d => { ver[String(d.email).toLowerCase()] = !!d.verified; });
+  const rows = [];
+  zr.forEach(({ z, r }) => r.forEach(x => { const m = (x.matchers || []).find(q => q.type === "literal" && q.field === "to"), a = (x.actions || []).find(q => q.type === "forward"), w = (x.actions || []).find(q => q.type === "worker" && String(q.value).indexOf("haritt-inbox") >= 0); if (!m || !(a || w)) return; const from = String(m.value).toLowerCase(), to = a ? (a.value || []) : []; rows.push({ id: x.tag, from, domain: z, to, enabled: x.enabled !== false, verified: to.every(t => ver[String(t).toLowerCase()] !== false), hw: !a, keep: KEEP.includes(from) }); }));
+  const kuse = {}; (keys.data || []).forEach(k => { const mm = String(k.name || "").match(/^send-as (\S+@\S+) /); if (!mm) return; const o = kuse[mm[1].toLowerCase()] = kuse[mm[1].toLowerCase()] || { made: 0 }; o.made = Math.max(o.made, Date.parse(k.created_at) || 0); });
+  const inv = st.inv || {}, done = st.done || {}, now = Date.now();
+  rows.forEach(r => { const o = inv[r.from], k = kuse[r.from]; r.sa = done[r.from] ? { s: "connected", at: done[r.from] } : k ? { s: "key", at: k.made } : o ? { s: o.n > 0 ? "opened" : "sent", at: o.at || 0, exp: o.exp < now } : { s: "none" }; });
+  const have = {}; rows.forEach(r => { have[r.from] = 1; });
+  const snd = {}; (mails.data || []).forEach(m => { const f = String(m.from || "").toLowerCase(), mm = f.match(/<([^>]+)>/), ad = mm ? mm[1] : f.trim(); if (ZONES.includes(ad.split("@")[1]) && !have[ad]) { const o = snd[ad] = snd[ad] || { from: ad, n: 0, last: m.created_at }; o.n++; } });
+  rows.sort((x, y) => x.domain === y.domain ? (x.from < y.from ? -1 : 1) : (x.domain < y.domain ? -1 : 1));
+  const team = {}; await Promise.all(rows.filter(r => r.hw && okAddr(r.from)).map(async r => { const dv = await env.INBOX.get("dest:" + r.from); team[r.from] = { set: !!dv, gm: dv ? String(dv).split(",").map(z => adm.owner ? z.trim() : mask(z.trim())).join(", ") : "" }; }));
+  return { ok: true, rows, pending: st.pending || [], domains: ZONES, senders: Object.values(snd), team, edge: true };
+}
 const ADM = new Map();   /* remember a checked session for 10 minutes, so one page load is not 5 slow trips to Apps Script */
 async function admin(sess) {
   if (!sess) return false;
@@ -201,7 +239,7 @@ export default {
       const wait = (n === 1 ? 2 : 3) * 86400000; if (Date.now() - new Date(q.sent[n - 1].t).getTime() > wait) await sendInvite(env, a, q.to);
     }
   },
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     if (req.method === "GET") {
       const sp = new URL(req.url).searchParams.get("stop");
@@ -311,6 +349,7 @@ export default {
       }
       return json({ ok: true, run: null });
     }
+    if (b.action === "addr_list") return json(await addrList(env, ctx, adm, b));
     if (b.action === "team") {
       const out = {}; await Promise.all((Array.isArray(b.addrs) ? b.addrs : []).slice(0, 200).map(async a => { const x = String(a).toLowerCase(); if (!okAddr(x)) return; const [q, dv] = await Promise.all([getSeq(env, x), env.INBOX.get("dest:" + x)]); const l = dv ? { keys: [] } : await env.INBOX.list({ prefix: "q:" + x + ":", limit: 100 });   /* list calls are limited on the free plan: only count waiting mail for people who have no Gmail yet */ out[x] = { set: !!dv, gm: dv ? String(dv).split(",").map(z => adm.owner ? z.trim() : mask(z.trim())).join(", ") : "", waiting: l.keys.length, sent: (q.sent || []).map(m => ({ t: m.t, k: m.k })), known: !!q.to, done: q.done || "" }; }));
       return json({ ok: true, team: out });

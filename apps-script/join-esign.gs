@@ -29,7 +29,7 @@ var FOUNDER_NAME = "Harsh Goyal", FOUNDER_LABEL = "Founding Team, Haritt Group";
 var ROLES = ["Client Growth", "Marketing & Content", "Operations"], LEVELS = ["Founding Team / Co-founder", "Founding Team", "Core Member"];
 
 /* speed: run setupKeepWarm once from the editor (Run). A ping every 5 minutes keeps the script warm, so codes and forms answer fast. */
-var READS = ["__reload", "build", "compose_from", "mails_list", "mail_view", "edge_info", "verify", "positions", "apps_list", "list", "pos_list", "admin_login", "addr_list", "gmail_pending"];
+var READS = ["__reload", "build", "compose_from", "mails_list", "mail_view", "edge_info", "verify", "positions", "apps_list", "list", "pos_list", "admin_login", "addr_list", "addr_state", "gmail_pending"];
 function keepWarm() { folder_(); posAll_(); rows_(); }
 function setupKeepWarm() { ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === "keepWarm") ScriptApp.deleteTrigger(t); }); ScriptApp.newTrigger("keepWarm").timeBased().everyMinutes(5).create(); }
 function doGet(e) {
@@ -1387,6 +1387,14 @@ function addrApi_(a, b) {
     var fm = s_(b.from, 200).toLowerCase(); if (!okEmail_(fm)) return { ok: false, error: "addr_bad" };
     var P0 = PropertiesService.getScriptProperties(), dn = {}; try { dn = JSON.parse(P0.getProperty("ADDR_DONE") || "{}"); } catch (e) {}
     if (b.on) dn[fm] = Date.now(); else delete dn[fm]; P0.setProperty("ADDR_DONE", JSON.stringify(dn)); return { ok: true };
+  }
+  if (a === "addr_state") {   /* small, fast read for the mail worker: setup links, done marks, waiting addresses (Cloudflare and Resend are read by the worker itself) */
+    var Ps = PropertiesService.getScriptProperties(), pd = [], iv = {}, dd = {};
+    try { pd = JSON.parse(Ps.getProperty("ADDR_PENDING") || "[]"); } catch (e) {}
+    if (pd.length) { var Lp = addrApi_("addr_list", b); if (Lp && Lp.ok) pd = Lp.pending || []; }   /* only then: creates the ones whose Gmail got confirmed */
+    try { Ps.getKeys().filter(function (k) { return k.indexOf("ADDR_INV_") === 0; }).forEach(function (k) { var o = JSON.parse(Ps.getProperty(k) || "{}"); if (o.from && (!iv[o.from] || (o.at || 0) > (iv[o.from].at || 0))) iv[o.from] = { at: o.at || 0, n: o.n || 0, exp: o.exp || 0 }; }); } catch (e) {}
+    try { dd = JSON.parse(Ps.getProperty("ADDR_DONE") || "{}"); } catch (e) {}
+    return { ok: true, inv: iv, done: dd, pending: pd };
   }
   CFT_.t = String(b.cf_token || prop_("CF_TOKEN") || ""); CFT_.a = String(b.cf_account || prop_("CF_ACCOUNT") || "");
   if (!CFT_.t || !CFT_.a) return { ok: false, error: "cf_missing" };

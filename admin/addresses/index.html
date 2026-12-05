@@ -122,10 +122,10 @@ function paint(){
   if(S.pend.length&&S.f==="all"&&!q)h+='<div class="dm">Waiting for confirmation</div>'+S.pend.map(function(p){return '<div class="row"><div class="av s">'+esc(p.from[0].toUpperCase())+'</div><div class="mn"><b>'+esc(p.from)+'</b><span>Goes live as soon as '+esc(p.to)+' is confirmed. Open the Cloudflare mail there and press Verify.</span></div></div>'}).join("");
   if(S.dg&&S.f!=="sendonly")h+='<div class="dg" style="padding:12px 18px;color:var(--faint);font-size:12px;border-top:1px solid var(--line)">Status data: mails '+(S.dg.emails===200?S.dg.nmails+" read":"not readable (HTTP "+S.dg.emails+")")+" · keys "+(S.dg.keys===200?S.dg.nkeys+" read":"not readable (HTTP "+S.dg.keys+")")+" · script mail log "+S.dg.log+"</div>";
   $("list").innerHTML=h}
-function applyList(r){S.rowTo={};(r.rows||[]).forEach(function(q){S.rowTo[q.from]=q.to[0]||""});S.rows=r.rows||[];S.pend=r.pending||[];S.snd=r.senders||[];S.dg=r.diag||null;S.doms=r.domains||[];paint();tLoad()}
-async function load(){if(!S.rows){try{var c=JSON.parse(sessionStorage.getItem("hg-addr-cache")||"null");if(c&&Date.now()-c.at<1800e3)applyList(c.r)}catch(e){}}
-  var r=await admin("addr_list");if(!r.ok){if(!S.rows)$("list").innerHTML='<div class="empty">'+esc(em(r))+"</div>";return}
-  try{sessionStorage.setItem("hg-addr-cache",JSON.stringify({at:Date.now(),r:r}))}catch(e){}applyList(r)}
+function applyList(r){if(r.team)TI.t=r.team;S.rowTo={};(r.rows||[]).forEach(function(q){S.rowTo[q.from]=q.to[0]||""});S.rows=r.rows||[];S.pend=r.pending||[];S.snd=r.senders||[];S.dg=r.diag||null;S.doms=r.domains||[];paint();if(!r.team)tLoad()}
+async function load(fr){if(!S.rows||!S.rows.length){try{var c=JSON.parse(localStorage.getItem("hg-addr-cache")||"null");if(c&&Date.now()-c.at<7*864e5)applyList(c.r)}catch(e){}}
+  var r=null;try{r=await icall({action:"addr_list",fresh:S.loaded?1:0,sess:S.sess||""});if(!r||!r.ok)r=null}catch(e){r=null}S.loaded=1;if(!r)r=await admin("addr_list");if(!r.ok){if(!S.rows)$("list").innerHTML='<div class="empty">'+esc(em(r))+"</div>";return}
+  if(r.team){TI.t=r.team;try{sessionStorage.setItem("hv-mc-ti",JSON.stringify({at:Date.now(),t:r.team}))}catch(e){}}try{localStorage.setItem("hg-addr-cache",JSON.stringify({at:Date.now(),r:r}))}catch(e){}applyList(r)}
 var LK=null;function lock(on){var d=document.documentElement,b=document.body;if(on&&!LK){LK=[d.style.overflow,b.style.overflow,b.style.paddingRight];var w=window.innerWidth-d.clientWidth;d.style.overflow="hidden";b.style.overflow="hidden";if(w>0)b.style.paddingRight=w+"px"}else if(!on&&LK){d.style.overflow=LK[0];b.style.overflow=LK[1];b.style.paddingRight=LK[2];LK=null}}
 function closeP(){$("dr").classList.remove("on");$("pn").innerHTML="";lock(false)}
 function open_(h){$("pn").innerHTML=h;$("dr").classList.add("on");lock(true);$("pn").scrollTop=0}
@@ -172,7 +172,7 @@ $("list").onclick=async function(ev){var T=ev.target,m=T.closest("[data-m]");
   var t=T.closest("[data-t]");if(t){t.disabled=true;var r=await admin("addr_set",{id:t.dataset.t,enabled:t.dataset.e==="1"});if(!r.ok)toast(em(r),true);else toast(t.dataset.e==="1"?"Turned on.":"Turned off.");load();return}
   var x=T.closest("[data-x]");if(x){if(!x.dataset.arm){ev.stopPropagation();x.dataset.arm=1;x.lastChild.textContent="Tap again to remove";setTimeout(function(){delete x.dataset.arm;if(x.lastChild)x.lastChild.textContent="Remove"},4000);return}
     var r2=await admin("addr_del",{id:x.dataset.x});toast(r2.ok?"Removed.":em(r2),!r2.ok);load()}};
-async function start(){show("dash");if(!READY){$("list").innerHTML='<div class="empty">The joining script is not connected.</div>';return}var l=await login();if(!l.ok){toast(em(l),true);return}load()}
+async function start(){show("dash");if(!READY){$("list").innerHTML='<div class="empty">The joining script is not connected.</div>';return}login().then(function(l){if(!l.ok)toast(em(l),true)});load()}
 $("signIn").onclick=async function(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){$("gateMsg").textContent="Couldn't sign in. Please try again." + (e && e.code ? " (" + e.code + ")" : "")}};
 auth.onAuthStateChanged(function(u){S._res(u);window.__hvxUser=!!u;var so=function(){try{sessionStorage.removeItem("hg-join-sess")}catch(e){}auth.signOut()};if(window.hvxProfile)window.hvxProfile(u,so);else window.__hvxPending=[u,so];if(window.hvxSync)window.hvxSync();
   if(!u){show("gate");return}
