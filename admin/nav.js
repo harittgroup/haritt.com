@@ -105,7 +105,7 @@
     /* menu v2: fixed groups, one icon per page */
     '.hvx-gp{margin-top:8px}.hvx-gh{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;width:100%;padding:7px 10px 5px;border-radius:8px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint,#8C8579);transition:color .15s,background .15s}.hvx-gh:hover{color:var(--ink,#1E1B16)}.hvx-gh:focus-visible{outline:2px solid var(--accent,#8B0D0D)}.hvx-gh svg{width:12px;height:12px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:transform .25s,opacity .15s}.hvx-sh:hover .hvx-gh svg,.hvx-gp.cl .hvx-gh svg{opacity:1}.hvx-gp.cl .hvx-gh svg{transform:rotate(-90deg)}.hvx-gi{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1)}.hvx-gi>div{min-height:0;overflow:hidden}.hvx-gp.cl .hvx-gi{grid-template-rows:0fr}' +
     '.hvx-h{margin:16px 10px 5px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint,#8C8579)}.hvx-sh>.hvx-h:first-of-type{margin-top:6px}' +
-    'svg.hvx-pi{width:20px;height:20px;display:block;fill:currentColor!important;stroke:none!important}.hvx-pi.f,.hvx-i.on .hvx-pi.r{display:none}.hvx-i.on .hvx-pi.f{display:block;color:var(--accent,#A8434C)}' +
+    'svg.hvx-pi{width:20px;height:20px;display:block;fill:currentColor!important;stroke:none!important}.hvx-pi.f,.hvx-i.on .hvx-pi.r{display:none}.hvx-i.hvx-pa{color:var(--ink,#1E1B16)}.hvx-i.hvx-pa .hvx-tx b{font-weight:650}.hvx-i.on .hvx-pi.f{display:block;color:var(--accent,#A8434C)}' +
     '.hvx-i{min-height:36px}.hvx-i .hvx-tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hvx-s{display:none}.hvx-ic.lg img{border-radius:22%!important}' +
     '.hvx-i.on{background:var(--card,#fff)!important;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--line,#EAE3D8)}.hvx-i.on:before{display:none}' +
     '.hvx-apps{margin:1px 0 4px 20px;padding-left:9px;border-left:1.5px solid var(--line,#EAE3D8)}.hvx-apps .hvx-i{min-height:32px;padding:5px 9px;font-size:13px}.hvx-apps .hvx-ic,.hvx-apps .hvx-ic img{width:20px!important;height:20px!important}' +
@@ -155,7 +155,16 @@
   n.innerHTML = '<div class="hvx-w"><button class="hvx-bt hvx-sb" type="button" aria-label="Hide or show the menu" title="Hide or show the menu">' + MENU + '</button><a class="hvx-b" href="/admin/"><img src="/admin/haritt-app.png" alt="" width="28" height="28"><span class="hvx-bn">Admin</span></a><button class="hvx-q" type="button" aria-label="Search or jump to a page" title="Search or jump (Ctrl K)">' + SEARCH.replace("<svg", '<svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round"') + '<span>Search or jump…</span><kbd>Ctrl K</kbd></button><button class="hvx-bt hvx-dk" type="button" aria-label="Dark mode" title="Dark mode"></button><button class="hvx-bt hvx-m" type="button" aria-expanded="false">Menu</button></div>';
   var sh = document.createElement("div"); sh.className = "hvx-sh"; sh.innerHTML = sheet;   /* outside the bar so a fixed panel is never trapped inside it */
   sh.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a.hvx-k"); if (!a || a.target === "_blank") return; var u = new URL(a.href, location.href); if (u.pathname === location.pathname && u.search === location.search && u.hash !== location.hash) { e.preventDefault(); location.href = u.href; location.reload(); } });
-  var put = function () { document.body.insertBefore(n, document.body.firstChild); document.body.appendChild(sh);
+  /* sub-items that open a tab of a page (#hash): mark the open tab, the page row stays lightly marked */
+  window.__hvxHash = function (path, hash) { try {
+    var subs = [].slice.call(document.querySelectorAll(".hvx-apps a.hvx-i[href*='#']"));
+    subs.forEach(function (a) { var h = new URL(a.getAttribute("href"), location.origin); if (h.pathname !== path) return;
+      var grp = subs.filter(function (x) { return new URL(x.getAttribute("href"), location.origin).pathname === path; }), on = hash ? h.hash === hash : a === grp[0];
+      a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      var par = a.closest(".hvx-apps") && a.closest(".hvx-apps").previousElementSibling; if (par && par.classList.contains("hvx-i")) { par.classList.remove("on"); par.classList.add("hvx-pa"); par.removeAttribute("aria-current"); } });
+    if (window.__hvxTb) window.__hvxTb(); } catch (e) {} };
+  addEventListener("hashchange", function () { window.__hvxHash(location.pathname, location.hash); });
+  var put = function () { document.body.insertBefore(n, document.body.firstChild); document.body.appendChild(sh); setTimeout(function () { window.__hvxHash(location.pathname, location.hash); }, 0);
     /* the signed-in person and Sign out move up into this bar, so there is no second strip under it */
     var me = document.getElementById("me"), top = me && me.closest(".top");
     var so = document.getElementById("signOut");
@@ -501,6 +510,7 @@
         if (s > bl) { bl = s; best = a; } });
       links.forEach(function (a) { var on = a === best; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
       if (window.__hvxTb) window.__hvxTb();
+      sh.querySelectorAll(".hvx-pa").forEach(function (x) { x.classList.remove("hvx-pa"); }); window.__hvxHash(u.pathname, u.hash);
     };
     var drop = function (k) { var f = frames[k]; if (!f) return; f.el.remove(); delete frames[k]; order = order.filter(function (x) { return x !== k; }); };
     var show = function (k) {
