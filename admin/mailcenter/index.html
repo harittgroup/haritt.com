@@ -80,7 +80,7 @@ var CAT=[
 var GROUPS=[];CAT.forEach(function(c){if(GROUPS.indexOf(c[1])<0)GROUPS.push(c[1])});
 var CF={sw:{},roleMap:{},mute:{},add:{},never:[],people:[{e:"harsh.goyal@haritt.com",n:"Harsh",role:"owner"},{e:"pulkit.soni@haritt.com",n:"Pulkit",role:"cofounder"}]};
 var LS={},SESS=null,U=null,AP=null,auth=null,st={q:"",tab:"mails",open:{}},saveT=null,ANIM=true,ANIM_T=0,DRAWN=false,SEEN={};
-function toast(m){var t=$("toast");t.textContent=m;t.className="toast show";clearTimeout(toast._t);toast._t=setTimeout(function(){t.className="toast"},2200)}
+function toast(m){var t=$("toast");try{var fe=window.frameElement;if(fe){var fr=fe.getBoundingClientRect();t.style.top=Math.max(12,-fr.top+76)+"px"}}catch(e){}t.textContent=m;t.className="toast show";clearTimeout(toast._t);toast._t=setTimeout(function(){t.className="toast"},2200)}
 function ic(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||I.at)+'</svg>'}
 async function hdr(){var h={Authorization:"Bearer "+await auth.currentUser.getIdToken(),"Content-Type":"application/json"};if(AP){try{var t=await AP.getToken(false);if(t&&t.token)h["X-Firebase-AppCheck"]=t.token}catch(x){}}return h}
 async function jcall(a,b){var bd=Object.assign({action:a},b||{});if(window.joinFetch)return await window.joinFetch(bd);var r=await fetch(window.JOIN_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(bd)});return await r.json()}
