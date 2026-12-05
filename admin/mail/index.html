@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
-<title>Send email · Haritt Admin</title>
+<title>Team mail · Haritt Admin</title>
 <link rel="icon" href="/admin/haritt-icon.png" type="image/png">
 <script>/* Admin pages never run inside another site's frame (clickjacking). GitHub Pages can't send frame headers, so this does it. */
 if (window.top !== window.self) { var __ok = false; try { __ok = !!window.top.__hvxShell; } catch (e) {} if (!__ok) { document.documentElement.style.display = "none"; try { window.top.location = window.self.location.href; } catch (e) {} } }</script>
@@ -61,14 +61,48 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.ap .sd{display:none}ht
 .anst{font-size:12.5px;color:var(--soft);margin-left:4px}.anst.ok{color:var(--ok,#1F8F5F)}.anst.bad{color:var(--bad,#B42318)}.cmh{font-weight:400;color:var(--faint,#8C8579)}.cmsep{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:16px 0 10px;padding-top:14px;border-top:1px solid var(--line)}.cms{margin:0 0 10px}.cms .row{justify-content:space-between}.cmck{font-size:13px;margin:10px 0 4px;gap:8px}.cmck input{width:auto;min-height:0}
 .mseen{font-size:12px;color:var(--faint,#8C8579)}.mseen.op,.iv .mseen.op{color:#1F8F5F!important;opacity:1!important;font-weight:600;background:none!important;padding:0!important;text-transform:none!important;letter-spacing:0!important}html.adm-dark .mseen.op,html.adm-dark .iv .mseen.op{color:#3DD598!important}
 .asw{margin:-2px 0 10px}.asb{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:11px 13px;font-size:13px;background:var(--warnbg);color:var(--warn);margin-bottom:8px;animation:asIn .25s ease}.asb svg{flex:none;margin-top:1px}.asw[hidden]{display:none}@keyframes asIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}html.adm-dark .asb{background:#2A2210;color:#F5B63D}.outh{font-size:12.5px;color:var(--soft);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 11px;margin:-4px 0 10px}.outh[hidden]{display:none}.sby{display:inline-block;font-size:11.5px;font-weight:600;color:var(--acc);background:var(--accbg);border-radius:99px;padding:0 8px;margin-left:2px}
+
+@keyframes xpUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#tm .xhd{padding:22px 24px 0;border-radius:18px!important;overflow:visible;position:relative;z-index:25;animation:xpUp .5s var(--ease) both}
+#tm .xtop{display:flex;gap:16px;align-items:center;flex-wrap:wrap}#tm .xlogo{width:52px;height:52px;border-radius:50%;flex:none;box-shadow:0 6px 16px -8px rgba(139,13,13,.55)}
+#tm .xtt{flex:1;min-width:200px}#tm .xtt h1{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.2}#tm .xtt p{margin:4px 0 0;color:var(--soft);font-size:14.5px;line-height:1.5}
+#tm .xstat{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:99px;background:var(--okbg);color:var(--ok);font-size:13px;font-weight:700;white-space:nowrap}#tm .xstat i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:xpPing 2s infinite}#tm .xstat.bd{background:var(--badbg);color:var(--bad)}#tm .xstat.wn{background:var(--warnbg);color:var(--warn)}
+#tm .xs{display:grid;grid-template-columns:repeat(4,1fr);margin:20px -24px 0;border-top:1px solid var(--line)}
+#tm .xst{position:relative;padding:16px 24px 18px;border-left:1px solid var(--line);min-width:0;transition:background .2s;animation:xpUp .55s var(--ease) both}#tm .xst:first-child{border-left:0;border-bottom-left-radius:18px}#tm .xst:last-child{border-bottom-right-radius:18px}#tm .xst:hover{background:var(--sb)}
+#tm .xst:nth-child(2){animation-delay:.05s}#tm .xst:nth-child(3){animation-delay:.1s}#tm .xst:nth-child(4){animation-delay:.15s}
+#tm .xst .k{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}#tm .xst .k svg{width:15px;height:15px}
+#tm .xst b{display:block;margin-top:8px;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}#tm .xst b em{font-style:normal;font-size:14px;font-weight:600;color:var(--soft);letter-spacing:0;margin-left:4px}
+#tm .xst small{display:block;margin-top:5px;font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tm .xst.bd b{color:var(--bad)}#tm .xst.wn b{color:var(--warn)}#tm .xst.bd .k,#tm .xst.wn .k{color:inherit}
+#tm .xtabs{display:flex;gap:8px;margin:20px 0 16px;position:relative;z-index:20}
+#tm .xtab{position:relative;border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:99px;padding:8px 18px;font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;white-space:nowrap;display:inline-flex;gap:8px;align-items:center;transition:background .2s var(--ease),color .2s,border-color .2s,transform .15s}
+#tm .xtab:hover{color:var(--ink);transform:translateY(-1px)}#tm .xtab.on{background:var(--accbg);color:var(--accent);border-color:var(--accln)}
+#tm .xtab i{font-style:normal;font-size:12px;font-weight:700;min-width:20px;padding:1px 6px;border-radius:99px;background:var(--sb);color:var(--faint)}#tm .xtab.on i{background:var(--card);color:var(--accent)}#tm .xtab i.bd{background:var(--badbg);color:var(--bad)}
+@keyframes xpPing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+#tm .xlogo{border-radius:22%!important;background:var(--card)}
+@media(max-width:720px){#tm .xhd{padding:18px 18px 0}#tm .xs{grid-template-columns:repeat(2,1fr);margin:16px -18px 0}#tm .xst{padding:14px 18px 16px}#tm .xst:nth-child(3){border-left:0}#tm .xst:nth-child(n+3){border-top:1px solid var(--line)}#tm .xst:first-child{border-bottom-left-radius:0}#tm .xst:nth-child(3){border-bottom-left-radius:18px}#tm .xst b{font-size:24px}#tm .xst small{white-space:normal}#tm .xtt h1{font-size:23px}#tm .xlogo{width:44px;height:44px}#tm .xs .xst:nth-child(even)[data-tip]::after{left:auto;right:16px}#tm .xs .xst:nth-child(3)[data-tip]::after{left:16px;right:auto}}
+@media(max-width:720px){#tm [data-tip]:not(.qi)::after{display:none!important}#tm .xhd{padding:14px 14px 0}#tm .xtop{display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-areas:"l h s" "p p p";gap:4px 12px;align-items:center}#tm .xtt{display:contents}#tm .xlogo{grid-area:l;width:38px;height:38px}#tm .xtt h1{grid-area:h;font-size:19px}#tm .xtt p{grid-area:p;font-size:13px;line-height:1.45;margin:6px 0 0}#tm .xstat{grid-area:s;font-size:12.5px;padding:5px 10px}#tm .xs{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px -14px 0}#tm .xs .xst{padding:10px 8px 12px!important;border-left:1px solid var(--line)!important;border-top:0!important;text-align:center}#tm .xs .xst:first-child{border-left:0!important}#tm .xst .k{justify-content:center;font-size:9.5px!important;letter-spacing:.04em;line-height:1.25;min-height:24px;white-space:normal;text-align:center}#tm .xst .k svg{display:none}#tm .xst b{font-size:17px!important;margin-top:4px;white-space:nowrap}#tm .xst small{display:none!important}#tm .xtabs{position:sticky;top:var(--xtop,60px);z-index:30;background:var(--bg);margin:14px -16px 10px!important;padding:8px 16px!important;border-bottom:1px solid transparent;transition:border-color .2s}#tm .xtabs.stuck{border-bottom-color:var(--line)}#tm .xtab{flex:1 1 auto;justify-content:center;padding:7px 10px!important}#tm .xtab[data-tip]::after{display:none}}
+#tm .kd{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;margin:-4px 0 16px}#tm .kd>div{padding:12px 16px;font-size:13.5px}#tm .kd>div+div{border-left:1px solid var(--line)}#tm .kd b{font-size:14px;margin-left:6px}#tm .kd b a{color:inherit;text-decoration:underline;text-underline-offset:3px}#tm .kd small{display:block;color:var(--soft);font-size:12.5px;margin-top:4px}#tm .kt{display:inline-flex;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px}#tm .kt.t1{background:var(--accbg);color:var(--accent)}#tm .kt.t2{background:rgba(120,110,100,.12);color:var(--soft)}html.adm-dark #tm .kt.t2{background:rgba(255,255,255,.08)}#tm .mr .tg2{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:6px;margin-right:6px;background:var(--sb);color:var(--faint);vertical-align:1px}@media(max-width:640px){#tm .kd{grid-template-columns:1fr}#tm .kd>div+div{border-left:0;border-top:1px solid var(--line)}}
+#tm{margin-bottom:4px}#tm .xtabs{margin:18px 0 14px}#tm .xtab{font-family:inherit}
+#tm .kd b{font-family:inherit!important}
+.tp[hidden]{display:none!important}.tp{animation:xpUp .4s var(--ease,cubic-bezier(.2,.8,.2,1)) both}
+.tp .tf{display:block;width:100%;border:0;background:transparent;border-radius:16px;min-height:420px}
+.iv .tg2{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:6px;margin-right:6px;background:var(--sb,#F1EEE9);color:var(--faint);vertical-align:1px}
+body.tm-full #tm .xs,body.tm-full #tm .xtt p{display:none}body.tm-full #tm .xhd{padding-bottom:20px}body.tm-full #tm .kd{display:none}#tm .kd{padding:0}#app{padding-top:26px}@media(max-width:640px){#app{padding-top:14px}}
+@media(max-width:720px){body.tm-full #tm .xhd{padding-bottom:14px}}
+
 </style>
-<!--hvx--><meta name="format-detection" content="telephone=no,email=no,address=no"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com"><link rel="preconnect" href="https://identitytoolkit.googleapis.com"><link rel="preconnect" href="https://www.google.com"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"><link rel="stylesheet" href="/admin/theme.css?v=13"><style id="admPre">body:not(.hvx-on) header.nav,body:not(.hvx-on) header.anav,body:not(.hvx-on) .top:has(.brand){visibility:hidden}html.adm-dark{background:#0E0F12}</style><script>try{var t=localStorage.getItem("hv-adm-theme");if(t==="dark")document.documentElement.classList.add("adm-dark")}catch(e){}</script><script src="/admin/nav.js?v=71" defer></script><!--/hvx--></head>
+<!--hvx--><meta name="format-detection" content="telephone=no,email=no,address=no"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com"><link rel="preconnect" href="https://identitytoolkit.googleapis.com"><link rel="preconnect" href="https://www.google.com"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"><link rel="stylesheet" href="/admin/theme.css?v=13"><style id="admPre">body:not(.hvx-on) header.nav,body:not(.hvx-on) header.anav,body:not(.hvx-on) .top:has(.brand){visibility:hidden}html.adm-dark{background:#0E0F12}</style><script>try{var t=localStorage.getItem("hv-adm-theme");if(t==="dark")document.documentElement.classList.add("adm-dark")}catch(e){}</script><script src="/admin/nav.js?v=72" defer></script><!--/hvx--></head>
 <body>
 <main class="wrap" id="app">
   <section id="gate" class="card" hidden style="margin-top:40px;text-align:center"><h2>Send email</h2><p id="gateMsg" style="color:var(--soft)">Sign in with your Google account.</p><button class="btn" id="signIn">Sign in with Google</button></section>
   <section id="nope" class="card" hidden style="margin-top:40px;text-align:center"><h2>No access to Send email</h2><p style="color:var(--soft)">This account isn't allowed here. Ask the founder to give you access on the Team page.</p></section>
   <section id="dash" hidden>
-    <div class="hd"><h1>Send email</h1><p>Send emails from Haritt Group addresses or your own official ID, in the company design, with the CC you choose.</p></div>
+    <div id="tm"><div class="xhd card"><div class="xtop"><img class="xlogo" src="/admin/haritt-app.png" alt="" width="52" height="52"><div class="xtt"><h1>Team mail</h1><p>Emails to one person or the team, @haritt.com addresses, and emails the system sends by itself.</p></div><span class="xstat" id="tmSt"><i></i><span>Email working</span></span></div>
+<div class="xs"><div class="xst" data-tip="Emails sent in the last 7 days, from here and by the system."><span class="k">Sent this week</span><b id="tmS1">–</b><small id="tmS1s">&nbsp;</small></div><div class="xst" data-tip="How many were opened. Some apps block the tracking image, so the real number is higher."><span class="k">Opened</span><b id="tmS2">–</b><small id="tmS2s">&nbsp;</small></div><div class="xst" id="tmX3" data-tip="Emails that could not be delivered in the last 7 days."><span class="k">Not delivered</span><b id="tmS3">–</b><small id="tmS3s">&nbsp;</small></div><div class="xst" data-tip="The last email that went out."><span class="k">Last sent</span><b id="tmS4">–</b><small id="tmS4s">&nbsp;</small></div></div></div>
+<div class="xtabs" id="tmTabs"><button class="xtab on" data-p="write" data-tip="Write a new email in the Haritt design.">Write</button><button class="xtab" data-p="sent" data-tip="Every email Haritt sent, by people and by the system, with opened status.">Sent <i id="tmN">–</i></button><button class="xtab" data-p="addresses" data-tip="Team @haritt.com addresses and the Gmail each one lands in.">Addresses</button><button class="xtab" data-p="automatic" data-tip="Emails the system sends by itself. Turn each on or off and choose who gets it.">Automatic</button></div>
+<div class="kd card"><div><span class="kt t1">Team mail</span><b>This page</b><small>One person or the team. Official IDs, joining, meetings, login codes, alerts.</small></div><div><span class="kt t2">Marketing</span><b><a href="/admin/marketing/">Marketing emails</a></b><small>Bulk emails to customers, beta users and leads. Has unsubscribe.</small></div></div></div>
+<div class="tp" data-p="write">
     <div class="card" id="cmCard" style="margin-bottom:12px"><div class="row"><div style="flex:1"><h2>New email</h2><p style="margin:2px 0 0;color:var(--soft);font-size:13px">Any email in the Haritt Group design. You write the words; the layout is done for you.</p></div></div>
 <div id="cmBox" style="margin-top:14px">
 <label class="f"><b>Start from</b><select id="cmTpl"><option value="blank">Blank email</option><option value="official">Official email ID for a team member</option><option value="update">Team update or announcement</option><option value="meet">Haritt Meet invite</option></select></label>
@@ -88,7 +122,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.ap .sd{display:none}ht
 <div class="row" style="gap:8px;margin-top:6px"><button class="btn" id="cmSend">Send email</button><button class="btn ghost" id="cmPrev">Preview</button><button class="btn ghost" id="cmCancel" type="button">Clear</button></div>
 </div></div>
     <div class="card" id="gmCard" hidden style="margin-bottom:12px"><div class="row" style="gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h2>Gmail Sent folder</h2><p id="gmTx" style="margin:2px 0 0;color:var(--soft);font-size:13px">Emails sent here from your own official ID also show in your Gmail "Sent" folder.</p></div><button class="btn sm" id="gmBtn" type="button">Connect Gmail</button></div></div>
+    </div><div class="tp" data-p="sent" hidden>
     <div class="card"><div class="row" style="margin-bottom:6px"><div style="flex:1"><h2>All sent emails</h2><p style="margin:2px 0 0;color:var(--soft);font-size:13px">Every email Haritt Group sent: from here, onboarding and codes. "Opened" shows when the person opened it (when their app loads images). Tap View to see exactly what was sent.</p></div><button class="btn ghost sm" id="mlRl">Refresh</button></div><div class="fl" id="mlFl" style="margin-top:10px"></div><div id="mlList"><div class="empty">Loading…</div></div></div>
+    </div><div class="tp" data-p="addresses" hidden><iframe class="tf" data-tm="1" title="Addresses" data-src="/admin/addresses/"></iframe></div><div class="tp" data-p="automatic" hidden><iframe class="tf" data-tm="1" title="Automatic emails" data-src="/admin/mailcenter/"></iframe></div>
   </section>
 <div class="pv" id="ivPv" hidden><div class="pvb"><div class="pvh"><div style="min-width:0;flex:1"><b id="ivPvS"></b><div id="ivPvM" class="pvm"></div></div><button class="btn ghost sm" id="ivPvX">Close</button></div><iframe id="ivPvF" title="Email preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div></div>
 </main>
@@ -180,7 +216,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.ap .sd{display:none}ht
   async function loadSent() {
     var r = await admin("mails_list");
     if (!r.ok) { $("mlList").innerHTML = '<div class="empty">' + (r.error === "bad_action" ? "Paste the latest joining script (Rules and scripts) first." : "Couldn't load (" + esc(em(r)) + ").") + "</div>"; return; }
-    ML.rows = r.rows || []; paintSent();
+    ML.rows = r.rows || []; paintSent(); tmStats();
   }
   function grp(v) { return v.k === "compose" ? "me" : /code/i.test(v.subject || "") ? "code" : /haritt group|join@|hr@|simran|sanil|team@haritt|verify@/i.test((v.from || "") + " " + (v.subject || "")) || v.src === "script" ? "ob" : "other"; }
   function seenTx(v) { var one = function (lb, x) { return x.seen ? "<span class='mseen op'>" + lb + "opened " + fmt(x.seen) + (x.seenN > 1 ? " · " + x.seenN + " times" : "") + "</span>" : "<span class='mseen'>" + lb + "not opened yet</span>"; };
@@ -191,7 +227,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.ap .sd{display:none}ht
     ML.rows.forEach(function (v) { n[grp(v)]++; }); ML.f = ML.f || "all";
     $("mlFl").innerHTML = F.map(function (f) { return "<button data-mf='" + f[0] + "' class='" + (ML.f === f[0] ? "on" : "") + "'>" + f[1] + " " + n[f[0]] + "</button>"; }).join("");
     var rows = ML.rows.filter(function (v) { return ML.f === "all" || grp(v) === ML.f; });
-    $("mlList").innerHTML = rows.length ? rows.map(function (v) { var st = ML.st[v.status] || v.status || "Sent"; return "<div class='iv'><div class='mn'><b>" + esc(v.subject || "(no subject)") + "</b><div class='sb'>To " + esc(v.to) + (v.cc ? (v.cs ? " · Own copy to " : " · CC ") + esc(v.cc) : "") + "</div><div class='sb'>From " + esc(v.from) + (v.sb ? " <span class='sby'>Sent by " + esc(v.sb) + "</span>" : "") + " · " + fmt(v.at) + "</div><div class='sb'>" + seenTx(v) + "</div></div><div class='rt'><span class='kd'>" + esc(st) + "</span><button class='btn ghost sm' data-iv='" + esc(v.id) + "'>View</button></div></div>"; }).join("") : '<div class="empty">Nothing here yet.</div>';
+    $("mlList").innerHTML = rows.length ? rows.map(function (v) { var st = ML.st[v.status] || v.status || "Sent"; return "<div class='iv'><div class='mn'><b>" + esc(v.subject || "(no subject)") + "</b><div class='sb'><span class='tg2'>" + (v.k === "compose" ? "Written" : "Automatic") + "</span>To " + esc(v.to) + (v.cc ? (v.cs ? " · Own copy to " : " · CC ") + esc(v.cc) : "") + "</div><div class='sb'>From " + esc(v.from) + (v.sb ? " <span class='sby'>Sent by " + esc(v.sb) + "</span>" : "") + " · " + fmt(v.at) + "</div><div class='sb'>" + seenTx(v) + "</div></div><div class='rt'><span class='kd'>" + esc(st) + "</span><button class='btn ghost sm' data-iv='" + esc(v.id) + "'>View</button></div></div>"; }).join("") : '<div class="empty">Nothing here yet.</div>';
   }
   $("mlFl").onclick = function (ev) { var b = ev.target.closest("[data-mf]"); if (!b) return; ML.f = b.dataset.mf; paintSent(); };
   $("mlRl").onclick = loadSent;
@@ -251,6 +287,34 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.ap .sd{display:none}ht
     if (!t) { try { t = await gmConnect(); } catch (e) { if (!/popup-closed|cancelled-popup/.test(e && e.code || "")) gmPaint("Couldn't connect Gmail (" + (e && (e.code || e.message)) + ")."); return; } }
     gmSync(t);
   };
+
+  function tmStats() {
+    var R = ML.rows, now = Date.now(), wk = R.filter(function (v) { var t = Date.parse(v.at); return t && now - t < 7 * 864e5; });
+    var op = wk.filter(function (v) { return v.seen || v.status === "opened" || v.status === "clicked"; }).length, bad = wk.filter(function (v) { return /bounced|failed|complained/.test(v.status || ""); }).length, me = wk.filter(function (v) { return v.k === "compose"; }).length;
+    $("tmN").textContent = R.length; $("tmS1").textContent = wk.length; $("tmS1s").textContent = me + " written here";
+    $("tmS2").textContent = wk.length ? Math.round(op / wk.length * 100) + "%" : "–"; $("tmS2s").textContent = op + " of " + wk.length;
+    $("tmS3").textContent = bad; $("tmS3s").textContent = bad ? "Check Sent" : "All good"; $("tmX3").classList.toggle("bd", bad > 0);
+    var st = $("tmSt"); st.classList.toggle("bd", bad > 0); st.lastChild.textContent = bad ? bad + " not delivered" : "Email working";
+    var l = R.slice().sort(function (a, b) { return (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0); })[0];
+    if (l) { var m = Math.round((now - Date.parse(l.at)) / 6e4); $("tmS4").textContent = m < 60 ? Math.max(m, 1) + " min" : m < 1440 ? Math.round(m / 60) + " hr" : Math.round(m / 1440) + " d"; $("tmS4s").textContent = "to " + String(l.to || "").split(",")[0]; }
+  }
+  (function () {
+    var tabs = $("tmTabs"), P = ["write", "sent", "addresses", "automatic"];
+    function fit() { document.querySelectorAll(".tp:not([hidden]) .tf").forEach(function (f) { var t = f.getBoundingClientRect().top + scrollY; f.style.height = Math.max(420, innerHeight - (t - scrollY < 0 ? 0 : t - scrollY) - 16) + "px"; }); }
+    function set(p, noScroll) { if (P.indexOf(p) < 0) p = "write"; tabs.querySelectorAll(".xtab").forEach(function (b) { b.classList.toggle("on", b.dataset.p === p); });
+      document.querySelectorAll(".tp").forEach(function (x) { x.hidden = x.dataset.p !== p; });
+      var f = document.querySelector('.tp[data-p="' + p + '"] .tf'); document.body.classList.toggle("tm-full", !!f);
+      if (f && !f.src) f.src = f.dataset.src;
+      if (f) { scrollTo(0, 0); requestAnimationFrame(fit); }
+      if (location.hash !== "#" + p) history.replaceState(history.state, "", location.pathname + location.search + "#" + p); }
+    tabs.addEventListener("click", function (e) { var b = e.target.closest(".xtab"); if (b) set(b.dataset.p); });
+    function fromHash() { set((location.hash || "").slice(1) || "write"); }
+    addEventListener("hashchange", fromHash); addEventListener("popstate", fromHash); addEventListener("resize", fit);
+    document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="/admin/mail/#"]'); if (!a) return; setTimeout(fromHash, 0); }, true);
+    var dk = function () { var d = document.documentElement.classList.contains("adm-dark"); document.querySelectorAll(".tf").forEach(function (f) { try { f.contentDocument.documentElement.classList.toggle("adm-dark", d); } catch (e) {} }); };
+    new MutationObserver(dk).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); document.querySelectorAll(".tf").forEach(function (f) { f.addEventListener("load", function () { dk(); fit(); }); });
+    fromHash();
+  })();
   window.__loadInv = loadSent;
   async function start() {
     show("dash");
