@@ -293,9 +293,12 @@ html:has(.pv.on){overflow:hidden}
   document.addEventListener("change", function (ev) { var t = ev.target; if (!t.dataset || !t.dataset.fc) return; var me = sndMail(t.value); document.querySelectorAll("#" + t.dataset.fc + "Cc label").forEach(function (l) { var i = l.querySelector("input"), on = i.value === me; var was = i.disabled; l.classList.toggle("me", on); i.disabled = on; if (on) i.checked = false; else if (was) i.checked = i.dataset.d === "1"; }); asNote(t.dataset.fc); });
   var ML = { rows: [], st: { delivered: "Delivered", opened: "Opened", clicked: "Link clicked", sent: "Sent", sent_gmail: "Sent (Gmail)", queued: "Sending", delivery_delayed: "Delayed", bounced: "Bounced", complained: "Marked spam", failed: "Failed" } };
   async function loadSent() {
-    var r = await admin("mails_list");
+    if (!ML.rows.length) { try { var c = JSON.parse(localStorage.getItem("hv-ml-cache") || "null"); if (c && c.rows && c.rows.length) { ML.rows = c.rows; paintSent(); tmStats(); } } catch (e) {} }
+    var full = false;
+    (async function () { try { var tk = window.__HV_TEST_ADMIN ? "t" : await (await S.ready).getIdToken(); var q = await (await fetch("https://haritt-inbox.harittgroup.workers.dev", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ idToken: tk, action: "mails_rs" }) })).json(); if (!full && q && q.ok && q.rows && q.rows.length) { var have = {}; ML.rows.forEach(function (v) { if (v.rid) have[v.rid] = v; }); var add = q.rows.filter(function (v) { if (have[v.rid]) { have[v.rid].status = v.status; return false; } return true; }); ML.rows = ML.rows.concat(add).sort(function (a, b) { return String(a.at) < String(b.at) ? 1 : -1; }); paintSent(); tmStats(); } } catch (e) {} })();
+    var r = await admin("mails_list"); full = true;
     if (!r.ok) { $("mlList").innerHTML = '<div class="empty">' + (r.error === "bad_action" ? "Paste the latest joining script (Rules and scripts) first." : "Couldn't load (" + esc(em(r)) + ").") + "</div>"; return; }
-    ML.rows = r.rows || []; paintSent(); tmStats();
+    ML.rows = r.rows || []; paintSent(); tmStats(); try { localStorage.setItem("hv-ml-cache", JSON.stringify({ at: Date.now(), rows: ML.rows.slice(0, 250) })); } catch (e) {}
   }
   function grp(v) { return v.k === "compose" ? "me" : /code/i.test(v.subject || "") ? "code" : /haritt group|join@|hr@|simran|sanil|team@haritt|verify@/i.test((v.from || "") + " " + (v.subject || "")) || v.src === "script" ? "ob" : "other"; }
   function seenTx(v) { var one = function (lb, x) { return x.seen ? "<span class='mseen op'>" + lb + "opened " + fmt(x.seen) + (x.seenN > 1 ? " · " + x.seenN + " times" : "") + "</span>" : "<span class='mseen'>" + lb + "not opened yet</span>"; };

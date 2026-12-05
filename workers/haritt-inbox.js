@@ -349,6 +349,12 @@ export default {
       }
       return json({ ok: true, run: null });
     }
+    if (b.action === "mails_rs") {   /* Team mail header + Sent list, straight from Resend (fast); the page adds the full log from Apps Script after */
+      const ck = new Request("https://mailsrs.cache/v1"), hit = await caches.default.match(ck); if (hit) return json(await hit.json());
+      let rows = [];
+      try { const r = await fetch("https://api.resend.com/emails?limit=100", { headers: { Authorization: "Bearer " + env.RESEND } }); if (r.ok) rows = ((await r.json()).data || []).map(x => ({ id: "RS-" + x.id, rid: x.id, at: String(x.created_at || "").replace(" ", "T").replace(/\+00$/, "Z"), from: x.from || "", to: (x.to || []).join(", "), cc: (x.cc || []).join(", "), subject: x.subject || "", status: x.last_event || "sent", via: "resend", src: "resend" })); } catch (e) {}
+      const out = { ok: true, rows }; await caches.default.put(ck, new Response(JSON.stringify(out), { headers: { "Cache-Control": "max-age=20" } })); return json(out);
+    }
     if (b.action === "addr_list") return json(await addrList(env, ctx, adm, b));
     if (b.action === "team") {
       const out = {}; await Promise.all((Array.isArray(b.addrs) ? b.addrs : []).slice(0, 200).map(async a => { const x = String(a).toLowerCase(); if (!okAddr(x)) return; const [q, dv] = await Promise.all([getSeq(env, x), env.INBOX.get("dest:" + x)]); const l = dv ? { keys: [] } : await env.INBOX.list({ prefix: "q:" + x + ":", limit: 100 });   /* list calls are limited on the free plan: only count waiting mail for people who have no Gmail yet */ out[x] = { set: !!dv, gm: dv ? String(dv).split(",").map(z => adm.owner ? z.trim() : mask(z.trim())).join(", ") : "", waiting: l.keys.length, sent: (q.sent || []).map(m => ({ t: m.t, k: m.k })), known: !!q.to, done: q.done || "" }; }));
