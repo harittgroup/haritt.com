@@ -481,7 +481,7 @@ function shell_(label, title, inner) {
 function footV2_() {
   return '<div class="e-v" style="color:#3D3730;font-size:11px;font-weight:700;letter-spacing:.28em;line-height:1.4">HARITT GROUP</div>' +
     '<div class="e-s" style="color:#8F877C;font-size:12px;line-height:1.6;margin-top:8px">Jaipur &nbsp;&middot;&nbsp; Bharatpur &nbsp;&middot;&nbsp; <a class="e-s" href="https://haritt.com" style="color:#8F877C;text-decoration:none">haritt.com</a></div>' +
-    '<div class="e-k" style="color:#A39A8F;font-size:11px;line-height:1.6;margin-top:2px">Behind Shiva Talkies, Sahyog Nagar, <span style="white-space:nowrap">Bharatpur, Rajasthan 321001</span></div>' +
+    '<div class="e-k" style="color:#A39A8F;font-size:11px;line-height:1.6;margin-top:2px">Govind Vihar A, Vatika Road, Sachivalay Nagar, <span style="white-space:nowrap">Sitapura, Jaipur, Rajasthan 302022</span></div><div class="e-k" style="color:#A39A8F;font-size:11px;line-height:1.6">Behind Shiva Talkies, Sahyog Nagar, <span style="white-space:nowrap">Bharatpur, Rajasthan 321001</span></div>' +
     '<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:14px auto 12px"><tr><td class="e-bd" style="width:28px;border-top:1px solid #E3DBD1;font-size:0;line-height:0">&nbsp;</td></tr></table>' +
     '<div class="e-k" style="color:#A39A8F;font-size:10.5px;line-height:1.6">Private message from Haritt Group. Please do not forward.</div>';
 }
