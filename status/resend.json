@@ -1,5 +1,5 @@
 {
- "updated_ist": "05 Dec 2026, 04:42 PM IST",
+ "updated_ist": "06 Dec 2026, 04:25 PM IST",
  "domains": [
   {
    "name": "thehvverse.com",
@@ -17,6 +17,55 @@
   }
  },
  "recent": [
+  {
+   "t": "06 Dec, 03:02 AM",
+   "from": "verify@haritt.com",
+   "to": "h***@gmail.com",
+   "n": 1,
+   "s": "delivered"
+  },
+  {
+   "t": "06 Dec, 03:00 AM",
+   "from": "billing@haritt.com",
+   "to": "h***@gmail.com",
+   "n": 1,
+   "s": "delivered"
+  },
+  {
+   "t": "06 Dec, 12:54 AM",
+   "from": "forward@haritt.com",
+   "to": "h***@gmail.com",
+   "n": 1,
+   "s": "delivered"
+  },
+  {
+   "t": "06 Dec, 12:54 AM",
+   "from": "team@haritt.com",
+   "to": "s***@haritt.com",
+   "n": 1,
+   "s": "delivered"
+  },
+  {
+   "t": "06 Dec, 12:50 AM",
+   "from": "forward@haritt.com",
+   "to": "h***@gmail.com",
+   "n": 1,
+   "s": "delivered"
+  },
+  {
+   "t": "06 Dec, 12:50 AM",
+   "from": "forward@haritt.com",
+   "to": "h***@gmail.com",
+   "n": 1,
+   "s": "delivered"
+  },
+  {
+   "t": "06 Dec, 12:50 AM",
+   "from": "simran.jain@haritt.com",
+   "to": "h***@gmail.com",
+   "n": 1,
+   "s": "delivered"
+  },
   {
    "t": "04 Dec, 03:56 PM",
    "from": "forward@haritt.com",
@@ -387,56 +436,11 @@
    "to": "h***@gmail.com",
    "n": 1,
    "s": "delivered"
-  },
-  {
-   "t": "27 Nov, 12:36 AM",
-   "from": "team@haritt.com",
-   "to": "h***@gmail.com",
-   "n": 1,
-   "s": "delivered"
-  },
-  {
-   "t": "27 Nov, 12:34 AM",
-   "from": "forward@haritt.com",
-   "to": "h***@gmail.com",
-   "n": 1,
-   "s": "delivered"
-  },
-  {
-   "t": "27 Nov, 12:34 AM",
-   "from": "security@haritt.com",
-   "to": "h***@haritt.com",
-   "n": 1,
-   "s": "delivered"
-  },
-  {
-   "t": "27 Nov, 12:17 AM",
-   "from": "forward@haritt.com",
-   "to": "h***@gmail.com",
-   "n": 1,
-   "s": "delivered"
-  },
-  {
-   "t": "27 Nov, 12:17 AM",
-   "from": "security@haritt.com",
-   "to": "s***@haritt.com",
-   "n": 1,
-   "s": "delivered"
-  },
-  {
-   "t": "27 Nov, 12:15 AM",
-   "from": "forward@haritt.com",
-   "to": "h***@gmail.com",
-   "n": 1,
-   "s": "delivered"
-  },
-  {
-   "t": "27 Nov, 12:15 AM",
-   "from": "security@haritt.com",
-   "to": "s***@haritt.com",
-   "n": 1,
-   "s": "delivered"
   }
  ],
- "problems": []
+ "problems": [],
+ "tracking_off": [
+  "thehvverse.com",
+  "haritt.com"
+ ]
 }
