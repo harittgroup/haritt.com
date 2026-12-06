@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-06T08:40:24.229976Z",
+ "updated": "2026-12-06T10:37:43.397215Z",
  "sites": {
   "haritt.com": {
-   "reindexed": 0,
+   "reindexed": 3,
    "urls": 11,
    "sitemap": "submitted",
    "inspected": [
@@ -92,7 +92,8 @@
      "r": "ALLOWED",
      "i": "INDEXING_ALLOWED",
      "gc": "https://haritt.com/brand/",
-     "uc": "https://haritt.com/brand/"
+     "uc": "https://haritt.com/brand/",
+     "req": "requested"
     },
     {
      "u": "https://haritt.com/privacy/",
@@ -114,7 +115,8 @@
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
      "i": "INDEXING_STATE_UNSPECIFIED",
      "gc": "",
-     "uc": ""
+     "uc": "",
+     "req": "requested"
     },
     {
      "u": "https://haritt.com/playbooks/how-to-organise-a-job-search/",
@@ -125,7 +127,8 @@
      "r": "ALLOWED",
      "i": "INDEXING_STATE_UNSPECIFIED",
      "gc": "",
-     "uc": ""
+     "uc": "",
+     "req": "requested"
     }
    ],
    "counts": {
@@ -197,7 +200,7 @@
    }
   },
   "developers.haritt.com": {
-   "reindexed": 0,
+   "reindexed": 2,
    "urls": 21,
    "sitemap": "submitted",
    "inspected": [
@@ -298,7 +301,8 @@
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
      "i": "INDEXING_STATE_UNSPECIFIED",
      "gc": "",
-     "uc": ""
+     "uc": "",
+     "req": "requested"
     },
     {
      "u": "https://developers.haritt.com/services/digital-marketing/",
@@ -314,13 +318,14 @@
     {
      "u": "https://developers.haritt.com/services/partners-integrations/",
      "v": "NEUTRAL",
-     "c": "Discovered - currently not indexed",
+     "c": "URL is unknown to Google",
      "t": "",
      "f": "PAGE_FETCH_STATE_UNSPECIFIED",
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
      "i": "INDEXING_STATE_UNSPECIFIED",
      "gc": "",
-     "uc": ""
+     "uc": "",
+     "req": "requested"
     },
     {
      "u": "https://developers.haritt.com/how-we-work/",
