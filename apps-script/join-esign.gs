@@ -414,6 +414,7 @@ function finalHtml_(d) {
 function mail_(to, sub, text, o) {
   o = o || {}; to = rcF_(to); if (!String(to).trim()) return;
   if (!o.noalias) to = alias_(to);
+  if (o.htmlBody && !/display:none;max-height:0/.test(o.htmlBody)) { var ph = '<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:transparent">' + esc(String(text || sub).replace(/\s+/g, " ").trim().slice(0, 140)) + "&nbsp;" + new Array(60).join("&#847;&zwnj;&nbsp;") + "</div>"; o.htmlBody = /<body[^>]*>/i.test(o.htmlBody) ? o.htmlBody.replace(/<body[^>]*>/i, function (m) { return m + ph; }) : ph + o.htmlBody; }   // preview line: Gmail shows the message, not the header text
   var lid = mlId_(), hpx = o.htmlBody && o.notrack ? o.htmlBody : o.htmlBody ? (/<\/body>/i.test(o.htmlBody) ? o.htmlBody.replace(/<\/body>/i, pixel_(lid) + "</body>") : o.htmlBody + pixel_(lid)) : "";
   var key = prop_("RESEND_KEY"), reply = prop_("FOUNDER_EMAIL") || "team@haritt.com";
   if (key) {
