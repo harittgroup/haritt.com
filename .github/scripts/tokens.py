@@ -1,5 +1,5 @@
 """Token expiry check + reminder mails (60/30/14/7/3/1 days). Writes status/tokens.json"""
-import sys, json, os, datetime, time, urllib.request
+import sys, json, os, re, datetime, time, urllib.request
 NOW = datetime.datetime.now(datetime.timezone.utc)
 UA = {"User-Agent": "haritt-tokens/1.0"}
 def get(url, tok):
@@ -91,7 +91,7 @@ def mail(k, d, level, meta, to):
             '<p style="margin:18px 0 0;color:#98939E;font-size:12px">%s</p></div></div></div>'
             % (what, msg, ("%d days left" % d) if d > 0 else "Expired", tr, btn, "You get this mail every day until it is renewed." if d <= 30 else "You will get this mail daily once 30 days are left."))
     body = {"from": "Haritt Alerts <alerts@haritt.com>", "to": [to],
-            "subject": ("DANGER: %s expires in %d day%s" % (k, d, "" if d == 1 else "s")) if d > 0 else "DANGER: %s needs attention now" % k, "html": html}
+            "subject": ("DANGER: %s expires in %d day%s" % (k, d, "" if d == 1 else "s")) if d > 0 else "DANGER: %s needs attention now" % k, "html": html, "text": re.sub(r"<[^>]+>", " ", html), "headers": {"Auto-Submitted": "auto-generated"}}
     r = urllib.request.Request("https://api.resend.com/emails", data=json.dumps(body).encode(), headers=dict(UA, Authorization="Bearer " + RK, **{"Content-Type": "application/json"}))
     urllib.request.urlopen(r, timeout=20)
 if due and RK and os.environ.get("SEND_REMINDERS") == "1":
@@ -157,7 +157,7 @@ if hi and RK and os.environ.get("SEND_REMINDERS") == "1" and rem.get("_limit_day
     try:   # free plan 80% alert, once a day, to the Owner
         lines = "".join("<li><b>%s</b>: %s of %s (%s%%)</li>" % (l["name"], l["used"], l["max"], l["pct"]) for l in hi)
         html = ('<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;border:2px solid #B3001B;border-radius:14px;overflow:hidden"><div style="background:#B3001B;color:#fff;padding:14px 22px;font-weight:800">DANGER: FREE LIMIT NEARLY FULL</div><div style="padding:22px;color:#1B1A1C"><p>These are over 80% of the free plan limit:</p><ul>%s</ul><p style="color:#64606A;font-size:13px">If a limit is full, new mail may be delayed. Team mail uses a free backup path meanwhile.</p><a href="https://haritt.com/admin/expiry/" style="color:#B3001B;font-weight:700">Open Expiry</a></div></div>' % lines)
-        body = {"from": "Haritt Alerts <alerts@haritt.com>", "to": ["harsh.goyal@haritt.com"], "subject": "DANGER: free plan limit over 80%", "html": html}
+        body = {"from": "Haritt Alerts <alerts@haritt.com>", "to": ["harsh.goyal@haritt.com"], "subject": "DANGER: free plan limit over 80%", "html": html, "text": re.sub(r"<[^>]+>", " ", html), "headers": {"Auto-Submitted": "auto-generated"}}
         r = urllib.request.Request("https://api.resend.com/emails", data=json.dumps(body).encode(), headers=dict(UA, Authorization="Bearer " + RK, **{"Content-Type": "application/json"}))
         urllib.request.urlopen(r, timeout=20); rem["_limit_day"] = TODAY; print("limit alert sent")
     except Exception as e: print("limit alert failed", str(e)[:60])
