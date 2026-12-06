@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T19:46:35.728052Z",
+ "updated": "2026-12-06T08:04:07.654377Z",
  "sites": {
   "haritt.com": {
    "reindexed": 0,
@@ -10,7 +10,7 @@
      "u": "https://haritt.com/",
      "v": "PASS",
      "c": "Submitted and indexed",
-     "t": "2026-11-29T07:19:26Z",
+     "t": "2026-12-06T02:28:47Z",
      "f": "SUCCESSFUL",
      "r": "ALLOWED",
      "i": "INDEXING_ALLOWED",
@@ -108,7 +108,7 @@
     {
      "u": "https://haritt.com/playbooks/category/career/",
      "v": "NEUTRAL",
-     "c": "URL is unknown to Google",
+     "c": "Discovered - currently not indexed",
      "t": "",
      "f": "PAGE_FETCH_STATE_UNSPECIFIED",
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -135,16 +135,16 @@
    "indexnow": "pinged 200",
    "property": "sc-domain:haritt.com",
    "perf": {
-    "from": "2026-11-06",
-    "to": "2026-12-03",
-    "clicks": 2,
-    "impressions": 171,
-    "ctr": 1.2,
-    "pos": 6.5,
+    "from": "2026-11-07",
+    "to": "2026-12-04",
+    "clicks": 1,
+    "impressions": 175,
+    "ctr": 0.6,
+    "pos": 6.6,
     "queries": [
      {
       "q": "haritt",
-      "c": 2,
+      "c": 1,
       "i": 142,
       "p": 3.9
      },
@@ -170,8 +170,8 @@
     "pages": [
      {
       "u": "https://haritt.com/",
-      "c": 2,
-      "i": 89
+      "c": 1,
+      "i": 90
      },
      {
       "u": "https://haritt.com/about/",
@@ -181,7 +181,7 @@
      {
       "u": "https://haritt.com/ai/",
       "c": 0,
-      "i": 5
+      "i": 6
      },
      {
       "u": "https://haritt.com/contact/",
@@ -314,7 +314,7 @@
     {
      "u": "https://developers.haritt.com/services/partners-integrations/",
      "v": "NEUTRAL",
-     "c": "Discovered - currently not indexed",
+     "c": "URL is unknown to Google",
      "t": "",
      "f": "PAGE_FETCH_STATE_UNSPECIFIED",
      "r": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -440,18 +440,18 @@
    "indexnow": "key file missing on site",
    "property": "sc-domain:haritt.com",
    "perf": {
-    "from": "2026-11-06",
-    "to": "2026-12-03",
+    "from": "2026-11-07",
+    "to": "2026-12-04",
     "clicks": 1,
-    "impressions": 54,
-    "ctr": 1.9,
-    "pos": 6.5,
+    "impressions": 51,
+    "ctr": 2.0,
+    "pos": 6.6,
     "queries": [
      {
       "q": "haritt",
       "c": 0,
-      "i": 26,
-      "p": 4.1
+      "i": 24,
+      "p": 4.3
      },
      {
       "q": "lodha developers",
@@ -464,7 +464,7 @@
      {
       "u": "https://developers.haritt.com/",
       "c": 1,
-      "i": 45
+      "i": 42
      },
      {
       "u": "https://developers.haritt.com/about/",
@@ -655,12 +655,12 @@
    "indexnow": "pinged 200",
    "property": "sc-domain:thehvverse.com",
    "perf": {
-    "from": "2026-11-06",
-    "to": "2026-12-03",
+    "from": "2026-11-07",
+    "to": "2026-12-04",
     "clicks": 1,
-    "impressions": 222,
-    "ctr": 0.5,
-    "pos": 10.7,
+    "impressions": 225,
+    "ctr": 0.4,
+    "pos": 10.8,
     "queries": [
      {
       "q": "hv hunt",
@@ -673,6 +673,12 @@
       "c": 0,
       "i": 1,
       "p": 53
+     },
+     {
+      "q": "h verse",
+      "c": 0,
+      "i": 1,
+      "p": 62
      },
      {
       "q": "h-verse",
@@ -689,8 +695,8 @@
      {
       "q": "hv ai",
       "c": 0,
-      "i": 5,
-      "p": 5.4
+      "i": 3,
+      "p": 5.3
      },
      {
       "q": "hv app",
@@ -715,12 +721,6 @@
       "c": 0,
       "i": 18,
       "p": 6.4
-     },
-     {
-      "q": "hv my",
-      "c": 0,
-      "i": 1,
-      "p": 5
      }
     ],
     "pages": [
@@ -737,7 +737,7 @@
      {
       "u": "https://thehvverse.com/assess/",
       "c": 0,
-      "i": 2
+      "i": 1
      },
      {
       "u": "https://thehvverse.com/beta-lab/",
