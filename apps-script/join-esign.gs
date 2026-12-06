@@ -610,7 +610,7 @@ function mlPut_(n, v) { var f = mlFile_(n), t = JSON.stringify(v); if (f) f.setC
 function mlId_() { return "ML-" + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 1296).toString(36).toUpperCase(); }
 // "Seen": a 1px image in each HTML email points back to this script (?o=<log id>). First open time, last open and count are saved in mail-log.json.
 // Limits: shows only when the reader's app loads images; Apple Mail may load it on delivery (privacy feature), so "Opened" is a strong hint, not proof.
-function pixel_(id) { var u = ""; try { u = ScriptApp.getService().getUrl() || ""; } catch (e) {} u = prop_("PIXEL_URL") || u; return u ? '<img src="' + u + "?o=" + id + '" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0;opacity:0">' : ""; }
+function pixel_(id) { return ""; var u = ""; try { u = ScriptApp.getService().getUrl() || ""; } catch (e) {} u = prop_("PIXEL_URL") || u; return u ? '<img src="' + u + "?o=" + id + '" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0;opacity:0">' : ""; }
 function seen_(id) {
   if (!/^ML-[A-Z0-9]{6,20}$/.test(id)) return; var lock = LockService.getScriptLock(); if (!lock.tryLock(8000)) return;
   try { var l = mlRead_("mail-log.json", []), x = l.filter(function (r) { return r.id === id; })[0], t = now_();
