@@ -9,7 +9,7 @@
 h1{font-size:26px;letter-spacing:-.02em;margin:18px 0 4px}p.l{color:var(--sub);margin:0 0 26px}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:20px}
 .sec h2{font-size:17px;margin:0 0 4px}.sec .d{color:var(--sub);margin:0 0 16px;font-size:14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:10px}
 .b .tag{background:var(--badb);color:var(--bad)}.a .tag{background:var(--okb);color:var(--ok)}
 iframe{width:100%;height:760px;border:1px solid var(--line);border-radius:12px;background:#fff}
@@ -19,11 +19,14 @@ iframe{width:100%;height:760px;border:1px solid var(--line);border-radius:12px;b
 .rt .s{color:var(--ink)}.b .rt .p{color:var(--bad)}.a .rt .p{color:var(--ok)}
 ul{margin:0;padding:0;list-style:none}li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}li:first-child{border-top:0}
 li .k{flex:0 0 180px;font-weight:600}li .v{color:var(--sub)}
-@media (max-width:760px){.two{grid-template-columns:1fr}iframe{height:640px}li{flex-direction:column;gap:2px}li .k{flex:none}}
+@media (max-width:760px){.two,.three{grid-template-columns:1fr}iframe{height:640px}li{flex-direction:column;gap:2px}li .k{flex:none}}
 </style></head><body><div class="w">
 <div class="top"><img src="/admin/haritt-icon.png" alt=""><b>Haritt Admin</b></div>
 <h1>Mail changes: before and after</h1>
 <p class="l">Only what changed today (6 Dec) so mails land in Primary, not Promotions. Covers Haritt Group, Haritt Developers and HV Verse.</p>
+
+<div class="sec"><h2>New: Jaipur + Bharatpur address</h2><p class="d">Both addresses are now in every mail footer and on bills. Jaipur first, then Bharatpur. Scroll each box down to see the footer.</p>
+<div class="two"><div><span class="tag" style="background:var(--okb);color:var(--ok)">Haritt Group mail</span><iframe src="addr-group.html" title="Haritt Group mail" style="height:620px"></iframe></div><div><span class="tag" style="background:var(--okb);color:var(--ok)">Haritt Developers mail</span><iframe src="addr-dev.html" title="Haritt Developers mail" style="height:620px"></iframe></div></div><div style="margin-top:16px"><span class="tag" style="background:var(--okb);color:var(--ok)">Bill / receipt PDF (top)</span><iframe src="addr-bill.html" title="Bill" style="height:420px"></iframe></div></div>
 
 <div class="sec"><h2>1. Invitation to apply mail</h2><p class="d">The big picture banner at the top is gone. A large image at the top is one of Gmail's strongest Promotions signals. It now opens with the small logo, like our other mails.</p>
 <div class="two"><div class="b"><span class="tag">Before</span><iframe src="invite-before.html" title="Before"></iframe></div><div class="a"><span class="tag">After</span><iframe src="invite-after.html" title="After"></iframe></div></div></div>
